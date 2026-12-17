@@ -334,6 +334,7 @@ button:disabled{opacity:.45;cursor:default}
 .lstage #nBonus *,.lstage #nFriends *,.lstage #nLobby *,.lstage #nTrophy *,.lstage #nChest *{visibility:hidden}
 .lstage .lpos:active{background:#ffffff14!important}
 #lobby.staged.hidden{display:none!important}
+.lstage #chipTxt{overflow:hidden;justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -1133,6 +1134,7 @@ $('lTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;lTab=b.da
 $('nLobby').onclick=()=>{lTab='all';[...$('lTabs').children].forEach((x,i)=>x.classList.toggle('on',i===0));lobby();scrollTo({top:0,behavior:'smooth'})};
 $('nFriends').onclick=()=>toast('Rooms with friends are coming soon');
 (function(){const L=$('lobby'),st=document.createElement('div');st.className='lstage';L.appendChild(st);const P={".prof": "left:2.447%;top:8.229%;width:13.793%;height:7.086%", "#chipTxt": "left:27.586%;top:9.714%;width:32.481%;height:2.514%", "#lvlTxt": "left:21.802%;top:12.800%;width:10.234%;height:1.600%", ".lLvl .bar": "left:32.481%;top:13.200%;width:26.251%;height:0.686%", "#bonusBtn": "left:63.960%;top:10.286%;width:15.907%;height:3.314%", "#helpBtn": "left:83.426%;top:10.400%;width:5.784%;height:2.971%", "#muteBtn": "left:90.768%;top:10.400%;width:5.784%;height:2.971%", "#lTabs": "left:10.234%;top:17.143%;width:79.644%;height:4.229%", "#machines": "left:0.000%;top:22.743%;width:100.000%;height:47.429%", "#promoBtn": "left:63.960%;top:79.886%;width:30.812%;height:4.000%", "#nBonus": "left:1.112%;top:91.429%;width:19.577%;height:7.714%", "#nFriends": "left:20.690%;top:91.429%;width:19.577%;height:7.714%", "#nLobby": "left:40.267%;top:90.857%;width:19.577%;height:8.571%", "#nTrophy": "left:59.844%;top:91.429%;width:19.800%;height:7.714%", "#nChest": "left:79.644%;top:91.429%;width:19.355%;height:7.714%"};for(const k in P){const e=L.querySelector(k);if(e){e.classList.add('lpos');e.setAttribute('style',(e.getAttribute('style')||'')+';'+P[k]);st.appendChild(e)}}L.classList.add('staged')})();
+(function(){const c=$('chipTxt');if(!c)return;const fit=()=>{c.style.fontSize='';let f=parseFloat(getComputedStyle(c).fontSize);while(c.scrollWidth>c.clientWidth+1&&f>8){f-=.5;c.style.fontSize=f+'px'}};new MutationObserver(fit).observe(c,{childList:true,characterData:true,subtree:true});addEventListener('resize',fit);setTimeout(fit,50)})();
 
 $('nTrophy').onclick=()=>toast('Ranking is coming soon');
 $('nChest').onclick=()=>toast('Rewards are coming soon');
