@@ -157,22 +157,22 @@ body.ingame .top{display:none}
 #chatLog{font-size:14px;line-height:1.3;max-height:38px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 #chatLog p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ffe3ef}
 #chatLog p b{color:#ff8fc0}
-.bottom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:linear-gradient(#fff3f8,#ffd0e4);border-radius:18px;padding:8px;box-shadow:0 -2px 0 #ffffff80 inset,0 8px 20px #0006}
+.bottom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:linear-gradient(#2a4fd6,#13287f 55%,#0b1a5c);border:2.5px solid #ffd23d;border-radius:20px;padding:8px;box-shadow:0 2px 0 #ffffff40 inset,0 8px 20px #0008}
 .me{display:grid;justify-items:center;gap:2px;position:relative}
 .me .ring{width:64px;aspect-ratio:1;border-radius:50%;padding:3px;background:linear-gradient(#ffe27a,#d99a1c);box-shadow:0 3px 6px #0004}
 .me .face{width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 35%,#ffe3ef,#ffb0d4);display:grid;place-items:center;color:#c2306b;font-weight:800;font-size:24px}
 .me .face img{width:100%;height:100%;object-fit:cover}
 .lvlStar{position:absolute;left:-6px;top:-6px;width:30px;height:30px;display:grid;place-items:center;font-family:"Lilita One";font-size:12px;color:#6a3300;background:#ffd23d;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-.me b{font-family:"Lilita One";font-weight:400;font-size:16px;color:#1f9e46;line-height:1}
-.me small{font-size:10px;font-weight:800;color:#7d1747;line-height:1}
+.me b{font-family:"Lilita One";font-weight:400;font-size:16px;color:#5dff8a;line-height:1;text-shadow:0 1px 0 #000a}
+.me small{font-size:10px;font-weight:800;color:#ffe27a;line-height:1}
 .mid{display:grid;gap:6px}
 .bal{display:flex;align-items:center;gap:6px}
 .bal .cb{min-width:38px;min-height:38px;padding:0;font-size:22px}
-.bal b{font-family:"Lilita One";font-weight:400;font-size:clamp(18px,5vw,24px);color:#5a1645}
+.bal b{font-family:"Lilita One";font-weight:400;font-size:clamp(18px,5vw,24px);color:#fff;text-shadow:0 2px 0 #0007}
 .betRow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;align-items:center}
-.betRow .cb{padding:0;font-size:24px}
-.betMid{text-align:center;background:#5a1645;border-radius:10px;padding:1px 4px;line-height:1.1}
-.betMid small{display:block;font-size:10px;font-weight:800;color:#ffd0e4}
+.betRow .cb{padding:0;font-size:24px;background:linear-gradient(#4f8bff,#1d4fd0);box-shadow:0 4px 0 #0b2a80,inset 0 2px 0 #ffffff70}
+.betMid{text-align:center;background:#06103a;border:1.5px solid #ffd23d80;border-radius:10px;padding:1px 4px;line-height:1.1}
+.betMid small{display:block;font-size:10px;font-weight:800;color:#b9c6ff}
 .betMid b{font-family:"Lilita One";font-weight:400;font-size:20px;color:#ffe27a}
 .spin{width:96px;height:96px;border-radius:22px;border:4px solid #ffe27a;background:linear-gradient(#ff6fa8,#e0306f 60%,#a3124f);box-shadow:0 6px 0 #7d1747,0 10px 18px #0006;font-family:"Lilita One";font-size:30px;color:#fff;display:grid;place-content:center;line-height:1;text-shadow:0 2px 0 #7d1747;touch-action:none;user-select:none;-webkit-user-select:none}
 .spin small{font-family:Nunito,sans-serif;font-size:11px;font-weight:800;opacity:.9;margin-top:4px;text-shadow:none}
@@ -503,7 +503,6 @@ body.ingame .top{display:none}
 .chatLog{font-size:13px;line-height:1.35;max-height:56px;overflow:auto;color:#dbe4ff}
 .chatLog p{margin:0}
 .chatLog b{color:#ffe27a}
-.onl .bottom{background:linear-gradient(#1c3594,#0b1a5c);border:2px solid #ffe27a}
 .onl .bal b{color:#fff}
 .mcard .gen svg{width:70%}
 .live{position:absolute;left:8px;top:8px;background:#e0303b;color:#fff;font-weight:800;font-size:12px;border-radius:6px;padding:2px 8px;animation:glowP 1s infinite alternate}
@@ -1242,8 +1241,9 @@ function renderOnline(){
   <div class="modeBox" id="onMode"></div>
   <div class="reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"><span>Scatters pay everyone in the room!</span></div></div>
   <div class="chat onChat"><div id="onLog" class="chatLog"></div><div class="quick">${QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="chatIn" id="onChatF"><input id="onChatI" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="cb gold">Send</button></form></div>
-  <div class="bottom"><div class="mid" style="grid-column:1/3"><div class="bal"><img src="assets/ic-coins.webp" alt="" style="width:34px"><b id="onBal">0</b></div><div class="betRow"><button class="cb" id="onDown">−</button><div class="betMid"><small>TOTAL BET</small><b id="onBet">0</b><small>10 lines</small></div><button class="cb" id="onUp">+</button></div></div><button class="spin" id="onSpin">SPIN<small>hold = auto</small></button></div>`;
+  <div class="bottom"><div class="me"><div class="ring"><div class="face">${faceHTML()}</div></div><span class="lvlStar">${S.level}</span><b id="onWon">0</b><small>WON TODAY</small></div><div class="mid"><div class="bal"><button class="cb gold" id="onAdd" aria-label="Shop">+</button><b id="onBal">0</b></div><div class="betRow"><button class="cb" id="onDown">−</button><div class="betMid"><small>TOTAL BET</small><b id="onBet">0</b><small>10 lines</small></div><button class="cb" id="onUp">+</button></div></div><button class="spin" id="onSpin">SPIN<small>hold = auto</small></button></div>`;
   ov.querySelector('#onBack').onclick=leaveOnline;
+  ov.querySelector('#onAdd').onclick=()=>typeof openShop==='function'?openShop():toast('Shop coming soon');
   ov.querySelector('#onFr').onclick=openFriends;
   ov.querySelector('#onCq').onclick=openCheques;
   ov.querySelector('.quick').onclick=e=>{const b=e.target.closest('[data-q]');if(b)sendChat(b.dataset.q)};
@@ -1278,7 +1278,7 @@ async function refreshSeats(){
   el.innerHTML=[0,1,2,3,4].map(i=>{const r=by[i];if(!r)return `<button class="seat empty" data-inv="1"><div class="ring"><div class="face">+</div></div><small>Invite</small></button>`;
     const mine=r.player_id===OL.meId;
     return `<button class="seat ${mine?'me':''}" id="seat${i}" data-p="${r.player_id}"><div class="glow"></div><div class="ring"><div class="face">${mine?faceHTML():`<b class="ini"></b>`}</div></div><div class="gb" id="gb${i}"></div><small class="nm"></small><small class="wt"></small></button>`}).join('');
-  [0,1,2,3,4].forEach(i=>{const r=by[i];if(!r)return;const e2=$('seat'+i),nm=(r.lumora_players&&r.lumora_players.name)||'Player';e2.querySelector('.nm').textContent=r.player_id===OL.meId?'You':nm;e2.querySelector('.wt').textContent=short(r.won_today);const ini=e2.querySelector('.ini');if(ini)ini.textContent=nm.slice(0,1).toUpperCase()});
+  [0,1,2,3,4].forEach(i=>{const r=by[i];if(!r)return;const e2=$('seat'+i),nm=(r.lumora_players&&r.lumora_players.name)||'Player';e2.querySelector('.nm').textContent=r.player_id===OL.meId?'You':nm;e2.querySelector('.wt').textContent=short(r.won_today);if(r.player_id===OL.meId&&$('onWon'))$('onWon').textContent=short(r.won_today);const ini=e2.querySelector('.ini');if(ini)ini.textContent=nm.slice(0,1).toUpperCase()});
   el.onclick=e=>{if(e.target.closest('[data-inv]')){toast('Share your friend code '+(S.fcode||'')+' to invite friends');return}const b=e.target.closest('[data-p]');if(b&&b.dataset.p!==OL.meId)openCard(b.dataset.p)};
   refreshGifts();
 }
