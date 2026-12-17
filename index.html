@@ -27,7 +27,9 @@ button:disabled{opacity:.45;cursor:default}
 .onl .seat .face{font-size:22px;background:radial-gradient(circle at 40% 35%,#1f6f78,#0b2f3a);color:#fff}
 .onl .seat.empty .face{background:radial-gradient(circle at 40% 35%,#1f6f78,#0b2f3a);color:#ffe27a;font-size:28px}
 .onl .seat .gb{transform:scale(.8);transform-origin:top right}.onl .seat small{background:#06262dcc;border:1.5px solid #ffd23d;font-size:10px;padding:0 4px;max-width:100%;margin-top:-10px;position:relative}
-.onl .seat .wt{margin-top:0;border:0}
+.onl .seat .wt{display:none!important}
+.onl .seat{position:relative;align-self:start}
+.onl .seat .gb{position:absolute;top:-4px;right:-2px}
 .onMenuB,.onShop{height:44px;border-radius:14px;border:2px solid #ffd23d;background:linear-gradient(#0f4f5a,#06262d);color:#ffe27a;font-weight:800;box-shadow:0 4px 10px #0007}
 .onMenuB{width:44px;height:52px!important;font-size:24px;position:relative}
 .onShop{display:grid;place-items:center;width:52px;height:52px!important;padding:2px 0;font-size:11px;line-height:1}.onShop img{width:24px}
@@ -1337,7 +1339,7 @@ async function refreshSeats(){
   el.innerHTML=[0,1,2,3,4].map(i=>{const r=by[i];if(!r)return `<button class="seat empty" data-inv="1"><div class="ring"><div class="face">+</div></div><small>Invite</small></button>`;
     const mine=r.player_id===OL.meId;
     return `<button class="seat ${mine?'me':''}" id="seat${i}" data-p="${r.player_id}"><div class="glow"></div><div class="ring"><div class="face">${mine?faceHTML():`<b class="ini"></b>`}</div></div><div class="gb" id="gb${i}"></div><small class="nm"></small><small class="wt"></small></button>`}).join('');
-  [0,1,2,3,4].forEach(i=>{const r=by[i];if(!r)return;const e2=$('seat'+i),nm=(r.lumora_players&&r.lumora_players.name)||'Player';e2.querySelector('.nm').textContent=r.player_id===OL.meId?'You':nm;e2.querySelector('.wt').textContent=short(r.won_today);if(r.player_id===OL.meId&&$('onWon'))$('onWon').textContent=short(r.won_today);const ini=e2.querySelector('.ini');if(ini)ini.textContent=nm.slice(0,1).toUpperCase()});
+  [0,1,2,3,4].forEach(i=>{const r=by[i];if(!r)return;const e2=$('seat'+i),nm=(r.lumora_players&&r.lumora_players.name)||'Player';e2.querySelector('.nm').textContent=nm;e2.querySelector('.wt').textContent=short(r.won_today);if(r.player_id===OL.meId&&$('onWon'))$('onWon').textContent=short(r.won_today);const ini=e2.querySelector('.ini');if(ini)ini.textContent=nm.slice(0,1).toUpperCase()});
   el.onclick=e=>{if(e.target.closest('[data-inv]')){toast('Share your friend code '+(S.fcode||'')+' to invite friends');return}const b=e.target.closest('[data-p]');if(b&&b.dataset.p!==OL.meId)openCard(b.dataset.p)};
   refreshGifts();
 }
