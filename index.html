@@ -429,6 +429,26 @@ button:disabled{opacity:.45;cursor:default}
 .pkI b{display:block;font:700 20px Georgia,serif;color:#ffe9a8}.pkI s{font-size:11px;color:#9d927a;margin-right:6px}.pkI small{font-size:11px;color:#9fe0a0;font-weight:800}
 .pkB{background:radial-gradient(ellipse at 50% 25%,#fff6cf,#f0cf6a 40%,#c08a2a 80%);color:#2a1600;font:700 16px Georgia,serif;border:2px solid #fff0b0;border-radius:999px;padding:8px 14px;box-shadow:0 4px 0 #5a3a08;white-space:nowrap;min-height:0}
 .pkB:active{transform:translateY(2px);box-shadow:0 2px 0 #5a3a08}
+.shTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0 10px;padding:4px;border-radius:14px;background:#0008;border:1px solid #d9b25c55}
+.shTabs button{min-height:0;padding:8px 2px;border:0;border-radius:10px;background:none;color:#cdb98d;font:700 13px system-ui,sans-serif}
+.shTabs button.on{background:linear-gradient(#ffe18a,#c58a1c);color:#3a2300;box-shadow:0 2px 6px #0008}
+.ofLoad{padding:30px 10px;text-align:center;color:#d8c59a;font-size:14px}
+.ofHead{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#2a1d06,#120c03);border:1px solid #d9b25c}
+.ofHead small{display:block;font-size:10px;letter-spacing:.08em;color:#c9a95e}.ofHead b{display:block;font:700 20px Georgia,serif;color:#ffe08a}.ofHead em{font-style:normal;font-size:11px;color:#d8c59a}.ofHead em i{font-style:normal;color:#7dff9a}
+.ofClock{text-align:right}.ofClock b{font-variant-numeric:tabular-nums}
+.offers{display:grid;gap:10px}
+.of{position:relative;padding:12px 12px 10px;border-radius:18px;background:linear-gradient(150deg,#3b1d55,#150a24 75%);border:2px solid #d9b25c;box-shadow:0 8px 18px #000a,inset 0 0 22px #b77cff22;overflow:hidden}
+.of2{background:linear-gradient(150deg,#123d5c,#07182a 75%)}.of3{background:linear-gradient(150deg,#5a1414,#1d0606 75%);border-color:#ffd45a;box-shadow:0 8px 22px #000a,0 0 18px #ffcf4a55}
+.of h4{margin:0 0 6px;font:700 18px Georgia,serif;color:#ffe9b0}
+.ofTag{position:absolute;right:10px;top:10px;padding:3px 8px;border-radius:99px;background:#2fd27a;color:#05240f;font:800 11px system-ui,sans-serif}
+.of ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:5px}
+.of li{display:grid;grid-template-columns:34px auto 1fr;align-items:center;gap:6px;font-size:13px}
+.of li small{color:#cdbf9c;font-size:11px;text-align:right}
+.ofCoin{width:30px;height:30px;object-fit:contain}.ofC b{font:700 18px Georgia,serif;color:#ffe08a}
+.ofI{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:radial-gradient(#ffe7a0,#b07a16);color:#3a2300;font-weight:900}
+.ofCh{width:30px;height:30px;object-fit:contain}
+.ofB{width:100%;padding:10px!important;font-size:17px!important}
+.of.done{filter:saturate(.4) brightness(.8)}
 .shH{font:700 18px Georgia,serif!important;color:#e7c47a;margin:14px 2px 6px!important}
 .mems{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mem{display:grid;gap:4px;padding:10px;border-radius:16px;border:1.5px solid #d9b25c;text-align:center}.mem.v{background:linear-gradient(135deg,#2a2c7a,#0d0f30)}.mem.u{background:linear-gradient(135deg,#5a4520,#1b140a)}
@@ -1280,8 +1300,10 @@ function hud(){
   sp.disabled=fsLeft>0||(busy&&auto===0);
   sp.classList.toggle('auto',auto>0);
   sp.classList.toggle('fs',fsLeft>0);sp.innerHTML=auto>0?'STOP<small>auto</small>':fsLeft>0?'FREE<small>'+fsLeft+' left</small>':'SPIN<small>hold = auto</small>';
-  $('fsBar').classList.toggle('hidden',fsLeft<=0);
-  $('fsBar').textContent='Free spins: '+fsLeft+'  ·  wins x2  ·  '+short(fsWin);
+  const dd=DS[slotKey()],dn=fsLeft<=0&&dd&&dd.spins>0;
+  $('fsBar').classList.toggle('hidden',fsLeft<=0&&!dn);
+  $('fsBar').textContent=fsLeft>0?'Free spins: '+fsLeft+'  ·  wins x2  ·  '+short(fsWin):dn?'Deal spins: '+dd.spins:'';$('msg').style.visibility=(fsLeft>0||dn)&&$('game').classList.contains('staged')?'hidden':'';
+  if(dn&&!auto){sp.classList.add('fs');sp.innerHTML='<span style="font-size:.82em">DEAL</span><small>'+dd.spins+' left</small>';$('betTxt').textContent=short(dd.bet)}
   const cm=isCandy();
   $('cFeat').classList.toggle('hidden',!cm);
   if(cm){$('potTxt').textContent=fmt(C.pots[room]);$('potLbl').textContent='FACTORY POT · '+ROOMS[room].name.toUpperCase();$('trailTxt').textContent='Lap '+C.laps;$('keyTxt').textContent=C.keys+'/'+KEY_NEED;
@@ -1420,28 +1442,69 @@ function radPaint(){const i=radLv();document.body.dataset.rad=i;document.documen
 function addLumens(bet){const before=radLv();S.lumens=(S.lumens||0)+bet/1000;const after=radLv();if(after>before){radPaint();toast('Your glow is now '+RAD[after].n+'! +'+RAD[after].b+'% on your next purchase')}}
 const PACKS=[{p:'€0,99',c:2e6},{p:'€1,99',c:4.5e6},{p:'€4,99',c:12.5e6},{p:'€9,99',c:28e6},{p:'€19,99',c:65e6,best:1},{p:'€49,99',c:180e6}];
 const coinStack=n=>`<span class="csk">${Array.from({length:n},(_,k)=>`<img src="assets/ic-coins.webp" alt="" style="--k:${k}">`).join('')}</span>`;
-function openShop(){
+const SLOTK={'Candy Works':'cw','Tulip Fields':'tf','Cosmic Voyage':'cv','Neon Fruit':'nf'};
+const slotKey=()=>SLOTK[M[mi].name]||'sl'+mi;
+let DS={},BQ={},bqT=null;
+let TOK0=null;async function tok0(){if(TOK0)return TOK0;try{TOK0=await ensureAuth();return TOK0}catch(e){return null}}
+async function loadDeals(){const t=await tok0();if(!t)return;try{DS=await rpc('lumora_deal_get',{p_token:t})||{}}catch(e){}}
+function useDeal(k){tok0().then(t=>t&&rpc('lumora_deal_use',{p_token:t,p_slot:k}).catch(()=>{}))}
+function trackBet(k,b){const q=BQ[k]||(BQ[k]={t:0,n:0});q.t+=b;q.n++;if(!bqT)bqT=setTimeout(flushBets,8000)}
+async function flushBets(){clearTimeout(bqT);bqT=null;const q=BQ;BQ={};const ks=Object.keys(q);if(!ks.length)return;const t=await tok0();if(!t){for(const k of ks){const o=BQ[k]||(BQ[k]={t:0,n:0});o.t+=q[k].t;o.n+=q[k].n}return}
+  for(const k of ks){try{await rpc('lumora_track_bets',{p_token:t,p_slot:k,p_total:Math.round(q[k].t),p_spins:q[k].n})}catch(e){if(!/bad_/.test(e.message)){const o=BQ[k]||(BQ[k]={t:0,n:0});o.t+=q[k].t;o.n+=q[k].n}}}}
+addEventListener('visibilitychange',()=>{if(document.hidden)flushBets()});addEventListener('pagehide',()=>flushBets());
+const CHN={s:'Silver chest',g:'Gold chest',b:'Bronze chest'};
+let SHTAB='offers';
+function openShop(tab){
+  if(tab)SHTAB=tab;
   document.getElementById('shopOv')?.remove();
   const i=radLv(),r=RAD[i],nx=RAD[i+1],L=S.lumens||0,pct=nx?Math.min(100,(L-r.l)/(nx.l-r.l)*100):100,bonus=radBonus();
   const ov=document.createElement('div');ov.id='shopOv';ov.className='shopOv';
-  ov.innerHTML=`<div class="shp"><button class="shX" aria-label="Close">✕</button>
-  <h2 class="shT">Lumora Shop</h2>
-  <div class="radBox"><div class="radOrb" style="--c:${r.c}"></div><div class="radTx"><small>YOUR RADIANCE</small><b>${r.n}</b><div class="radBar"><i style="width:${pct}%"></i></div><em>${nx?Math.ceil(nx.l-L).toLocaleString('en-US')+' Lumens to '+nx.n:'Maximum glow'}</em></div><div class="radBn"><b>+${bonus}%</b><small>on your next purchase</small></div></div>
+  const coinsHTML=`<div class="radBox"><div class="radOrb" style="--c:${r.c}"></div><div class="radTx"><small>YOUR RADIANCE</small><b>${r.n}</b><div class="radBar"><i style="width:${pct}%"></i></div><em>${nx?Math.ceil(nx.l-L).toLocaleString('en-US')+' Lumens to '+nx.n:'Maximum glow'}</em></div><div class="radBn"><b>+${bonus}%</b><small>on your next purchase</small></div></div>
   <div class="radStars">${Array.from({length:10},(_,k)=>`<i class="${k<(S.stars||0)?'on':''}">★</i>`).join('')}<small>Stars: +${starPct()}% forever</small></div>
   <p class="shNote">Play to fill your glow. A purchase uses your glow bonus and your glow starts again at Spark. Buying at Sun or higher earns a permanent star.</p>
-  <div class="packs">${PACKS.map((p,k)=>`<div class="pk ${p.best?'best':''}">${p.best?'<span class="bv">BEST VALUE</span>':''}${coinStack(Math.min(5,k+1))}<div class="pkI"><b>${fmt(p.c*(1+bonus/100))}</b>${bonus?`<s>${fmt(p.c)}</s><small>+${bonus}% Radiance</small>`:'<small>chips</small>'}</div><button class="pkB" data-k="${k}">${p.p}</button></div>`).join('')}</div>
-  <h3 class="shH">Memberships</h3>
-  <div class="mems"><div class="mem v"><b>VIP</b><small>VIP rooms · higher daily bonus · forever</small><button class="pkB" data-m="vip">€15 one-time</button></div><div class="mem u"><b>Ultra VIP</b><small>All rooms · highest bonus · forever</small><button class="pkB" data-m="ultra">€35 one-time</button></div></div>
+  <div class="packs">${PACKS.map((p,k)=>`<div class="pk ${p.best?'best':''}">${p.best?'<span class="bv">BEST VALUE</span>':''}${coinStack(Math.min(5,k+1))}<div class="pkI"><b>${fmt(p.c*(1+bonus/100))}</b>${bonus?`<s>${fmt(p.c)}</s><small>+${bonus}% Radiance</small>`:'<small>chips</small>'}</div><button class="pkB" data-k="${k}">${p.p}</button></div>`).join('')}</div>`;
+  const memHTML=`<div class="mems"><div class="mem v"><b>VIP</b><small>VIP rooms · higher daily bonus · forever</small><button class="pkB" data-m="vip">€15 one-time</button></div><div class="mem u"><b>Ultra VIP</b><small>All rooms · highest bonus · forever</small><button class="pkB" data-m="ultra">€35 one-time</button></div></div>`;
+  ov.innerHTML=`<div class="shp"><button class="shX" aria-label="Close">✕</button>
+  <h2 class="shT">Lumora Shop</h2>
+  <div class="shTabs" role="tablist"><button data-t="offers" class="${SHTAB==='offers'?'on':''}">Special offers</button><button data-t="coins" class="${SHTAB==='coins'?'on':''}">Coins</button><button data-t="mem" class="${SHTAB==='mem'?'on':''}">Membership</button></div>
+  <div class="shBody">${SHTAB==='coins'?coinsHTML:SHTAB==='mem'?memHTML:'<div class="ofLoad">Loading today\u2019s deals…</div>'}</div>
   <p class="shTest">Test mode: nothing is charged.</p></div>`;
   document.body.appendChild(ov);
-  ov.querySelector('.shX').onclick=()=>ov.remove();
-  ov.onclick=e=>{if(e.target===ov)ov.remove();const b=e.target.closest('.pkB');if(!b)return;
-    if(b.dataset.m){S.member=b.dataset.m;save();toast((b.dataset.m==='ultra'?'Ultra VIP':'VIP')+' active (test)');ov.remove();openShop();return}
+  const close=()=>{clearInterval(ov._t);ov.remove()};
+  ov.querySelector('.shX').onclick=close;
+  if(SHTAB==='offers')loadOffers(ov);
+  ov.onclick=async e=>{if(e.target===ov){close();return}
+    const tb=e.target.closest('.shTabs button');if(tb){close();openShop(tb.dataset.t);return}
+    const ob=e.target.closest('[data-of]');if(ob){buyOffer(ov,+ob.dataset.of,ob);return}
+    const b=e.target.closest('.pkB');if(!b)return;
+    if(b.dataset.m){S.member=b.dataset.m;save();toast((b.dataset.m==='ultra'?'Ultra VIP':'VIP')+' active (test)');close();openShop('mem');return}
     const p=PACKS[+b.dataset.k],lv=radLv(),bn=radBonus(),amt=Math.round(p.c*(1+bn/100));
     S.chips+=amt;if(typeof OL!=='undefined'&&OL){OL.chips+=amt}
-    const star=lv>=4;S.lumens=0;if(star)S.stars=Math.min(10,(S.stars||0)+1);save();radPaint();hud();if(typeof onHud==='function')onHud();chime();coins(40);
-    ov.remove();modal('Purchase complete (test)',`<p>You received <b>${fmt(amt)}</b> chips${bn?` including your +${bn}% Radiance bonus`:''}.</p>${star?'<p>You earned a permanent <b>star</b>! All future bonuses get +2%.</p>':''}<p class="small">Your glow starts again at Spark. Keep playing to fill it.</p>`,'Great');}
+    const star=lv>=4;S.lumens=0;if(star)S.stars=Math.min(10,(S.stars||0)+1);save();radPaint();hud();if(typeof onHud==='function'&&OL)onHud();chime();coins(40);
+    close();modal('Purchase complete (test)',`<p>You received <b>${fmt(amt)}</b> chips${bn?` including your +${bn}% Radiance bonus`:''}.</p>${star?'<p>You earned a permanent <b>star</b>! All future bonuses get +2%.</p>':''}<p class="small">Your glow starts again at Spark. Keep playing to fill it.</p>`,'Great');}
 }
+const eur=v=>'€'+Number(v).toFixed(2).replace('.',',');
+function hms(ms){ms=Math.max(0,ms);const h=ms/36e5|0,m=ms/6e4%60|0,s=ms/1e3%60|0;return h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+async function loadOffers(ov){const body=ov.querySelector('.shBody');
+  const t=await tok0();if(!t){body.innerHTML='<div class="ofLoad">Special offers need a connection to the game server. Try again in the online version of Lumora.</div>';return}
+  await flushBets();let o;try{o=await rpc('lumora_offers',{p_token:t})}catch(e){body.innerHTML='<div class="ofLoad">Could not load the deals. Try again.</div>';return}
+  if(!ov.isConnected)return;ov._o=o;const end=new Date(o.ends_at).getTime();
+  body.innerHTML=`<div class="ofHead"><div><small>YOUR BETS TODAY</small><b>${short(+o.today_total)}</b><em>${o.today_spins} spins${o.boost_pct>0?` · <i>+${o.boost_pct}% extra chips</i>`:''}</em></div><div class="ofClock"><small>NEW DEALS IN</small><b id="ofT">${hms(end-Date.now())}</b></div></div>
+  <p class="shNote">${o.basis==='today'?'These deals are made for you, based on how you play today. The more you bet today, the bigger your chips (up to +50%).':o.basis==='week'?'Based on how you played this week. Play today and the deals grow with your bets.':'Play a few spins and your deals grow to match your bets.'}</p>
+  <div class="offers">${o.offers.map(f=>`<div class="of of${f.idx} ${f.bought?'done':''}"><span class="ofTag">+${f.value_pct}% value</span><h4>${f.name}</h4>
+   <ul><li class="ofC"><img class="ofCoin" src="assets/ic-coins.webp" alt=""><b>${fmt(+f.chips)}</b><small>chips</small></li>
+   <li><span class="ofI">↻</span><b>${f.spins} free spins</b><small>${f.slot_name} · ${short(+f.spin_bet)} each</small></li>
+   <li><span class="ofI">★</span><b>XP boost</b><small>${Math.round(f.xp_pct*100)}% of your level</small></li>
+   ${f.chest?`<li><img class="ofCh" src="assets/ch-${f.chest}.webp" alt=""><b>${CHN[f.chest]}</b></li>`:''}</ul>
+   <button class="pkB ofB" data-of="${f.idx}" ${f.bought?'disabled':''}>${f.bought?'Bought today ✓':eur(f.eur)}</button></div>`).join('')}</div>`;
+  clearInterval(ov._t);ov._t=setInterval(()=>{const el=ov.querySelector('#ofT');if(!el){clearInterval(ov._t);return}const left=end-Date.now();el.textContent=hms(left);if(left<=0){clearInterval(ov._t);loadOffers(ov)}},1000)}
+async function buyOffer(ov,idx,btn){btn.disabled=true;const t=await tok0();let f;try{f=await rpc('lumora_offer_buy',{p_token:t,p_idx:idx})}catch(e){btn.disabled=false;toast(e.message==='bought'?'You already bought this deal today':'Could not complete, try again');return}
+  const c=+f.chips;S.chips+=c;if(typeof OL!=='undefined'&&OL)OL.chips+=c;
+  const xp=Math.round(xpNeed(S.level)*f.xp_pct);if(f.chest)giveChest(f.chest);
+  await loadDeals();if(typeof OL!=='undefined'&&OL){OL.deal=(DS.sp||{}).spins||0;onHud()}
+  save();hud();chime();coins(50);clearInterval(ov._t);ov.remove();
+  await modal('Deal unlocked (test)',`<p>You received:</p><div class="big">+${fmt(c)}</div><p><b>${f.spins} free spins</b> on <b>${f.slot_name}</b> at ${short(+f.spin_bet)} each. Open ${f.slot_name} to play them.</p><p>XP boost: +${fmt(xp)} XP${f.chest?' · '+CHN[f.chest]+' added to Rewards':''}.</p>`,'Great');
+  await addXP(xp);save();hud()}
 radPaint();
 
 (function(){const L=$('lobby'),st=document.createElement('div');st.className='lstage';st.innerHTML='<div class="lsTop"></div><div class="lsMid"></div><div class="lsBot"></div>';L.appendChild(st);const put=(P,box)=>{for(const k in P){const e=L.querySelector(k);if(e){e.classList.add('lpos');e.setAttribute('style',(e.getAttribute('style')||'')+';'+P[k]);box.appendChild(e)}}};put({".prof": "left:2.447%;top:4.247%;width:13.793%;height:47.876%", "#chipTxt": "left:27.586%;top:14.286%;width:32.481%;height:16.988%", "#lvlTxt": "left:21.802%;top:35.135%;width:10.234%;height:10.811%", ".lLvl .bar": "left:32.481%;top:37.838%;width:26.251%;height:4.633%", "#bonusBtn": "left:63.960%;top:18.147%;width:15.907%;height:22.394%", "#lTabs": "left:10.234%;top:64.479%;width:79.644%;height:28.571%"},st.children[0]);put({"#promoBtn": "left:63.960%;top:32.046%;width:30.812%;height:13.514%", "#nBonus": "left:1.112%;top:71.042%;width:19.577%;height:26.062%", "#nFriends": "left:20.690%;top:71.042%;width:19.577%;height:26.062%", "#nLobby": "left:40.267%;top:69.112%;width:19.577%;height:28.958%", "#nTrophy": "left:59.844%;top:71.042%;width:19.800%;height:26.062%", "#nChest": "left:79.644%;top:71.042%;width:19.355%;height:26.062%"},st.children[2]);const mc=$('machines');mc.classList.add('lpos');st.children[1].appendChild(mc);const g=document.createElement('div');g.className='lgearW';g.setAttribute('style','left:85.206%;top:15.058%;width:10.011%;height:28.571%');g.innerHTML='<button class="lgear" id="lGear" aria-label="Settings" aria-expanded="false"><img src="assets/sp-gear.webp" alt=""></button><div class="lgMenu hidden" id="lgMenu"><button data-a="snd"><span class="lgI">♪</span><b>Sound</b><em id="lgSnd"></em></button><button data-a="prof"><span class="lgI">☺</span><b>Profile</b></button><button data-a="help"><span class="lgI">?</span><b>Help</b></button><button data-a="rg"><span class="lgI">♡</span><b>Responsible play</b></button><div class="lgSep">Account</div><button data-a="google" class="lgAcc"><span class="lgI g">G</span><b>Connect with Google</b></button><button data-a="facebook" class="lgAcc"><span class="lgI fb">f</span><b>Connect with Facebook</b></button></div>';st.children[0].appendChild(g);const gm=$('lgMenu'),gb=$('lGear'),upd=()=>{$('lgSnd').textContent=S.muted?'Off':'On'};gb.onclick=e=>{e.stopPropagation();upd();const h=gm.classList.toggle('hidden');gb.setAttribute('aria-expanded',String(!h))};document.addEventListener('click',e=>{if(!e.target.closest('.lgearW'))gm.classList.add('hidden')});gm.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='snd'){S.muted=!S.muted;muteIcon();save();upd();return}gm.classList.add('hidden');if(a==='google'||a==='facebook'){const n=a==='google'?'Google':'Facebook';modal('Connect with '+n,'<p>Link your game to your '+n+' account so you never lose your chips, level, cheques and friends. On a new phone you simply sign in again and your game comes back.</p><p class="small">This option is being set up and will be available soon.</p>','OK');return}if(a==='prof')openProfile();else openHelp()};L.classList.add('staged')})();
@@ -1532,7 +1595,7 @@ function openMachine(i,r='n'){
   setMsg('<span>Good luck!</span>');
   document.body.classList.add('ingame');seats();$('chatLog').innerHTML='';say('Welcome to <b>'+m.name+'</b> · '+ROOMS[r].name+' room! Seats fill up when rooms go online.');
   $('lobby').classList.add('hidden');g.classList.remove('hidden');stageGame(m);seats();
-  scrollTo(0,0);hud();
+  scrollTo(0,0);hud();loadDeals().then(hud);
 }
 function toLobby(){if(busy||fsLeft>0||auto>0)return;unstageGame();clearWins();document.body.classList.remove('ingame');$('gbg').classList.remove('on');$('game').classList.add('hidden');$('lobby').classList.remove('hidden');lobby();hud()}
 const setMsg=h=>$('msg').innerHTML=h;
@@ -1945,7 +2008,7 @@ async function openOnline(i,rtype){
     const me=await rpc('lumora_profile',{p_token:tok});
     const inf=await rpc('lumora_info',{p_token:tok});
     OL={tok,room:j.room,seat:j.seat,rtype,bets:ROOMS[rtype].bets,bi:0,chips:+me.chips,me:me.name,meId:me.id,busy:false,grid:Array.from({length:5},()=>[0,1,2].map(()=>rsym())),free:0,auto:0,coins:inf.me.coins||0,cheques:inf.me.cheques||{},blocks:new Set(inf.blocks||[]),friends:inf.friends||[],seatsBy:{},gifts:{}};
-    listenGlobal();renderOnline();await refreshSeats();
+    listenGlobal();renderOnline();await refreshSeats();loadDeals().then(()=>{if(OL){OL.deal=(DS.sp||{}).spins||0;onHud()}});
   }catch(e){
     ov.innerHTML=`<div class="onLoad"><h2>Live rooms</h2><p>${/script|fetch|Failed|network/i.test(e.message)?'This preview can\u2019t reach the game server. Live rooms work in the online version of Lumora.':e.message==='members_only'?'This room is for members.':'Could not join: '+e.message}</p><button class="ok" id="onX">Back</button></div>`;
     ov.querySelector('#onX').onclick=()=>ov.remove();
@@ -1997,9 +2060,9 @@ function renderOnline(){
 }
 function onHud(){document.querySelectorAll('.xpRing').forEach(r=>r.style.setProperty('--p',xpPct()+'%'));
   if(!$('on'))return;
-  $('onBal').textContent=short(OL.chips);const cs=$('coinSlots');if(cs)cs.innerHTML=[0,1,2].map(i=>`<i class="${i<OL.coins?'on':''}">${coinTok}</i>`).join('');$('onBet').textContent=OL.free>0?'FREE':short(OL.bets[OL.bi]);
+  $('onBal').textContent=short(OL.chips);const cs=$('coinSlots');if(cs)cs.innerHTML=[0,1,2].map(i=>`<i class="${i<OL.coins?'on':''}">${coinTok}</i>`).join('');$('onBet').textContent=OL.free>0?'FREE':OL.deal>0?'DEAL '+short((DS.sp||{}).bet||0):short(OL.bets[OL.bi]);
   const sp=$('onSpin');sp.classList.toggle('auto',OL.auto>0);sp.disabled=OL.busy&&OL.auto===0;
-  sp.innerHTML=OL.auto>0?'STOP<small>auto · '+(OL.autoN||0)+'</small>':OL.free>0?'FREE<small>'+OL.free+' left</small>':'SPIN<small>hold = auto</small>';
+  sp.innerHTML=OL.auto>0?'STOP<small>auto · '+(OL.autoN||0)+'</small>':OL.free>0?'FREE<small>'+OL.free+' left</small>':OL.deal>0?'DEAL<small>'+OL.deal+' left</small>':'SPIN<small>hold = auto</small>';
 }
 let jpCur=0,jpRaf=0;
 function jpTo(v){const el=$('onJp');if(!el)return;if(!jpCur){jpCur=v;el.textContent=fmt(v);return}const a=jpCur,t0=performance.now(),D=900;cancelAnimationFrame(jpRaf);
@@ -2135,14 +2198,14 @@ function onlineAnimate(grid,quick){
 }
 async function onSpin(){
   if(OL.busy)return;const bet=OL.bets[OL.bi];
-  if(OL.free<=0&&OL.chips<bet){OL.auto=0;onHud();toast('Not enough chips for this bet');return}
+  if(OL.free<=0&&!(OL.deal>0)&&OL.chips<bet){OL.auto=0;onHud();toast('Not enough chips for this bet');return}
   glow(OL.seat,'spin');
   OL.busy=true;onHud();$('onLines').innerHTML='';$('onWin').className='winBig';document.querySelectorAll('#onReels .cell.win').forEach(c=>c.classList.remove('win'));
-  if(OL.free<=0)OL.chips-=bet;onHud();snd(220,.12,'sawtooth',.03);
+  if(OL.free<=0&&!(OL.deal>0))OL.chips-=bet;onHud();snd(220,.12,'sawtooth',.03);
   let r;
   try{r=await rpc('lumora_spin',{p_token:OL.tok,p_bet:bet})}catch(e){OL.busy=false;OL.auto=0;const me=await rpc('lumora_profile',{p_token:OL.tok}).catch(()=>null);if(me)OL.chips=+me.chips;onHud();toast(e.message==='no_chips'?'Not enough chips':'Connection problem, try again');return}
   await onlineAnimate(r.grid,OL.auto>0||r.free);
-  OL.chips=+r.chips;OL.free=r.free_spins;OL.room.state=r.state;onMode();if(!r.free)addLumens(+r.bet||0);try{rwEvent({bet:+r.bet||0,win:+r.total||0,scat:+r.scatters||0,slot:'Summer Paradise'})}catch(e){}
+  OL.chips=+r.chips;OL.free=r.free_spins;OL.deal=+r.deal_left||0;if(DS.sp)DS.sp.spins=OL.deal;OL.room.state=r.state;onMode();if(!r.free)addLumens(+r.bet||0);try{rwEvent({bet:+r.bet||0,win:+r.total||0,scat:+r.scatters||0,slot:'Summer Paradise'})}catch(e){}
   const cellAt2=(c,row)=>$('onReels').children[c].firstElementChild.children[row];
   r.wins.forEach((w,i)=>{const ln=OLINES[w.line];for(let c=0;c<w.n;c++)cellAt2(c,ln[c]).classList.add('win');$('onLines').innerHTML+=`<polyline points="${ln.map((row,c)=>(c*100+50)+','+(row*100+50)).join(' ')}" fill="none" stroke="${LCOL[i%5]}" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`});
   if(r.scatters>=3)r.grid.forEach((v,i)=>{if(v===10)cellAt2(Math.floor(i/3),i%3).classList.add('win')});
@@ -2212,15 +2275,16 @@ async function leaveOnline(){if(OL&&OL.busy)return;try{await rpc('lumora_leave',
 /* ---------- spin ---------- */
 async function doSpin(){
   if(busy)return;
-  const cm=isCandy(),free=fsLeft>0,bet=BETS[S.betIdx],nl=lines().length;
-  if(!free){
+  const sk=slotKey(),dl=DS[sk],cm=isCandy(),free=fsLeft>0,deal=!free&&!!dl&&dl.spins>0,bet=deal?dl.bet:BETS[S.betIdx],nl=lines().length;
+  if(deal){dl.spins--;useDeal(sk)}
+  else if(!free){
     if(S.chips<bet){auto=0;hud();if(S.chips<BETS[0])rescue();else toast('Not enough chips for this bet');return}
-    S.chips-=bet;S.wagered=(S.wagered||0)+bet;addLumens(bet);
+    S.chips-=bet;S.wagered=(S.wagered||0)+bet;addLumens(bet);trackBet(sk,bet);
   }else fsLeft--;
   busy=true;clearWins();
   if(cm){C.avgs[room]=C.avgs[room]?C.avgs[room]*.9+bet*.1:bet;C.pots[room]+=Math.round(bet*.03)}
   hud();snd(220,.12,'sawtooth',.03);
-  setMsg(free?'<span>Free spin…</span>':'<span>Good luck!</span>');
+  setMsg(free?'<span>Free spin…</span>':deal?'<span>Deal spin…</span>':'<span>Good luck!</span>');
   const grid=cm?cSpinGrid():spinGrid(),res=cm?cEvaluate(grid,bet/nl):evaluate(grid,bet/nl),nk=cm?cKeys():0;
   await animateReels(grid,auto>0||free);
   if(nk)await placeKeys(nk);
@@ -2230,7 +2294,7 @@ async function doSpin(){
   if(win>0)showWinBig(win,bet);if(win>=bet*100)S.stats.big=(S.stats.big||0)+1;
   if(win>0||shown.length){credit(win);if(win>=bet*5)say('<b>You</b> won '+short(win)+'!');hud();showWins(shown.map(w=>w.trail?{...w,scatter:false,cells:w.cells}:w),win,free);if(win>=bet*15)await bigWin(win,bet);else if(win>0)chime()}
   else setMsg('<span>No win – spin again</span>');
-  if(!free)await addXP(5+5*S.betIdx+(room==='u'?20:room==='v'?10:0));
+  if(!free&&!deal)await addXP(5+5*S.betIdx+(room==='u'?20:room==='v'?10:0));
   if(res.jackpot){const p=C.pots[room];C.pots[room]=ROOMS[room].seed;credit(p);S.stats.pot=(S.stats.pot||0)+1;say('<b>You</b> hit the FACTORY POT: '+short(p)+'!');hud();fanfare();coins(70);await modal('FACTORY POT!',`<p>5 Factory Bosses on a line!</p><div class="big">+${fmt(p)}</div>`,'Collect')}
   if(cm&&res.trail){await sleep(500);clearWins();await runTrail()}
   if(cm&&C.keys>=KEY_NEED){C.keys-=KEY_NEED;hud();await modal('Vault Deal!','<p>You collected '+KEY_NEED+' keys. Time to crack some vaults.</p>','Start');await runVault()}
