@@ -47,6 +47,10 @@ button:disabled{opacity:.45;cursor:default}
 .cpLbl{color:#ffe27a;font-weight:800;font-size:12px}
 .chatPop .quick button{border-color:#ffd23d;color:#fff;background:#06262d}
 .onl{position:fixed}
+.jpPlaque{align-self:center;width:fit-content;min-width:200px;display:grid;justify-items:center;margin:0 auto -14px;position:relative;z-index:3;background:linear-gradient(#14606c,#06262d);border:3px solid #ffd23d;border-radius:16px;padding:2px 22px 4px;box-shadow:0 0 0 3px #8a5a12,0 8px 20px #0009}
+.jpPlaque small{font-family:"Lilita One",sans-serif;font-size:18px;color:#ffe27a;letter-spacing:.06em;line-height:1}
+.jpPlaque b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:28px;color:#fff;text-shadow:0 2px 0 #000a;line-height:1.1}
+.jpTxt{color:#ffd23d;font-size:11px}
 </style>
 </head>
 <body>
@@ -264,7 +268,7 @@ body.ingame .top{display:none}
 .iSub{text-align:center;margin:0 0 10px!important;color:#b9c6ff;font-size:13px}
 .iLogo{width:64px;display:block;margin:-6px auto 0;filter:drop-shadow(0 4px 8px #0008)}
 .iX{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;background:#0006;border:2px solid var(--gold);color:#fff;font-size:18px;z-index:2}
-.iTabs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding-bottom:6px;flex:none}
+.iTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding-bottom:6px;flex:none}
 .iTabs button{padding:7px 2px;border-radius:999px;background:#ffffff14;color:#dbe4ff;font-weight:700;font-size:13px}
 .iTabs button.on{background:var(--gold);color:#3a2200}
 .iBody{overflow-y:auto;flex:1;min-height:0;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
@@ -1258,6 +1262,7 @@ function globalBanner(t){const b=document.createElement('div');b.className='gBan
 function listenGlobal(){
   if(listenGlobal.on)return;listenGlobal.on=true;
   SB.channel('lumora-events').on('postgres_changes',{event:'INSERT',schema:'public',table:'lumora_events'},({new:e})=>{
+    if(e.kind==='jackpot'&&!e.room_id){const p=e.payload;globalBanner(`<b>${esc(p.name)}</b> hit the <b>JACKPOT</b> of ${short(p.amount)} in Room ${p.room_no} of <b>Summer Paradise</b>!`)}
     if(e.kind==='coinman'&&!e.room_id){const p=e.payload;globalBanner(`<img src="assets/coinman.webp" alt="">The Coinman just visited <b>Room ${p.room_no}</b> of <b>Summer Paradise</b>!`);if(OL&&OL.room.id===p.room_id&&p.name!==OL.me)coinmanShow(p.amount,p.name)}
     else if(e.kind==='dm'&&OL&&e.payload.to===OL.meId){if(OL.thread&&OL.thread.pid===e.payload.from)OL.thread.load();else{$('frDot')?.classList.remove('hidden');toast('New message from a friend')}}
     else if(e.kind==='friend'&&OL&&e.payload.to===OL.meId){$('frDot')?.classList.remove('hidden');toast(e.payload.from_name+' wants to be friends')}
@@ -1283,7 +1288,7 @@ function renderOnline(){
   ov.innerHTML=`<div class="onTop"><div class="onMenuW"><button class="onMenuB" id="onMenu" aria-label="Menu" aria-expanded="false">☰<i id="frDot" class="dot2 hidden"></i></button>
    <div class="onMenu hidden" id="onMenuL"><button id="onBack"><b class="iIc">‹</b>Leave room</button><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div>
    <div class="seats" id="onSeats"></div><button class="onShop" id="onShop"><img src="assets/ic-coins.webp" alt="">Shop</button></div>
-  <div class="onGap"></div>
+  <div class="onGap"></div><div class="jpPlaque"><small>JACKPOT</small><b id="onJp">–</b></div>
   <div class="modeBox" id="onMode"></div>
   <div class="reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"><span>Scatters pay everyone in the room!</span></div></div>
   <div class="onGap2"></div><div class="chatBar" id="chatBar"><b class="slotTag">Slot</b><span id="chatLast">Tap here to chat</span><small>Tap here to chat</small></div>
@@ -1318,7 +1323,7 @@ function onHud(){
   sp.innerHTML=OL.auto>0?'STOP<small>auto · '+(OL.autoN||0)+'</small>':OL.free>0?'FREE<small>'+OL.free+' left</small>':'SPIN<small>hold = auto</small>';
 }
 function onMode(){
-  const s=OL.room.state,m=OL.room.mode,el=$('onMode');if(!el)return;
+  const s=OL.room.state||{},m=OL.room.mode,el=$('onMode');if($('onJp'))$('onJp').textContent=fmt(+s.jp||({n:1e7,v:2.5e8,u:5e9})[OL.rtype]);if(!el)return;
   if(!MODES[m]){el.style.display='none';return}el.style.display='';
   if(m==='team')el.innerHTML=`<b>TEAM METER</b><div class="mBar"><i style="width:${Math.min(100,s.meter/s.target*100)}%"></i><span>${s.meter} / ${s.target} scatters</span></div><small>Fill it together: everyone who played in the last 2 minutes gets 10 free spins.</small>`;
   else if(m==='pool')el.innerHTML=`<b>JACKPOT POOL · ${fmt(s.pool)}</b><div class="mBar"><i style="width:${Math.min(100,s.meter/s.target*100)}%"></i><span>${s.meter} / ${s.target} scatters</span></div><small>The scatter that fills the meter wins half the pool. The rest is shared by everyone who added scatters.</small>`;
@@ -1455,6 +1460,7 @@ async function onSpin(){
   if(r.scatter_prize){onLog('You hit <b>'+r.scatters+' scatters</b>: +'+short(r.scatter_prize)+' and the room gets '+short(r.share)+' each!');coins(24)}
   if(r.mode&&r.mode.event){modeEvent(r.mode,true);if(r.mode.event!=='team_full')OL.free=r.free_spins}
   if(r.coinman){await coinmanShow(r.coinman,OL.me)}
+  if(r.jackpot>0){onLog('<b>JACKPOT!</b> You won '+short(r.jackpot)+'!');fanfare();coins(60);await bigWin(r.jackpot,bet)}
   if(r.total>=bet*15&&!r.coinman)await bigWin(r.total,bet);
   OL.busy=false;onHud();
   if(OL.auto>0)OL.autoN=(OL.autoN||0)+1;
@@ -1471,13 +1477,13 @@ function coinmanShow(amount,who){
   });
 }
 function onlinePay(){
-  const bet=OL.bets[OL.bi],lb=bet/10;const P=[[8,26,84],[9,31,105],[15,42,147],[18,52,178],[26,73,262],[37,105,367],[52,178,524],[89,262,891],[178,524,1782],[340,1000,3400],[0,0,0],[230,680,2300]];
+  const bet=OL.bets[OL.bi],lb=bet/10;const P=[[8,26,82],[9,30,103],[15,41,144],[18,51,175],[26,72,257],[36,103,360],[51,175,515],[87,257,875],[175,515,1750],[340,1000,3400],[0,0,0],[226,668,0]];
   const cm={n:2.5e9,v:5e10,u:2.5e12},rn={n:'Normal',v:'VIP',u:'Ultra VIP'};
   const mini=L=>`<svg viewBox="0 0 50 30">${[0,1,2,3,4].map(c=>[0,1,2].map(r=>`<rect x="${c*10+1}" y="${r*10+1}" width="8" height="8" rx="2" fill="${L[c]===r?'#ffd23d':'#ffffff22'}"/>`).join('')).join('')}<polyline points="${L.map((r,c)=>`${c*10+5},${r*10+5}`).join(' ')}" fill="none" stroke="#ffd23d" stroke-width="1.6"/></svg>`;
   const tabs={
    sym:`<p class="iLead">Get 3, 4 or 5 of the same symbol on a line, starting from the <b>left reel</b>. Prizes below are for your current bet of <b>${fmt(bet)}</b>.</p>
     <div class="iCard wildC">${svg('@sp-wild')}<div><b>Wild Sun</b><small>Stands in for every symbol except the Treasure Chest. Wilds on their own also pay:</small><em>3× ${short(P[9][0]*lb)} · 4× ${short(P[9][1]*lb)} · 5× ${short(P[9][2]*lb)}</em></div></div>
-    <div class="iGrid">${[11,8,7,6,5,4,3,2,1,0].map(x=>`<div>${svg(OSYMS[x])}<b>${ONAMES[x]}</b><small>3× ${short(P[x][0]*lb)}</small><small>4× ${short(P[x][1]*lb)}</small><small>5× ${short(P[x][2]*lb)}</small></div>`).join('')}</div>`,
+    <div class="iGrid">${[11,8,7,6,5,4,3,2,1,0].map(x=>`<div>${svg(OSYMS[x])}<b>${ONAMES[x]}</b><small>3× ${short(P[x][0]*lb)}</small><small>4× ${short(P[x][1]*lb)}</small><small>5× ${x===11?'<b class="jpTxt">JACKPOT</b>':short(P[x][2]*lb)}</small></div>`).join('')}</div>`,
    sc:`<div class="iCard">${svg('@sp-scat')}<div><b>Treasure Chest = Scatter</b><small>Counts <b>anywhere</b> on the reels. It does not need a line.</small></div></div>
     <div class="iTbl"><div><span>3 chests</span><b>5× bet</b><i>${short(bet*5)}</i></div><div><span>4 chests</span><b>25× bet</b><i>${short(bet*25)}</i></div><div><span>5 chests</span><b>100× bet</b><i>${short(bet*100)}</i></div><div class="cmRow"><span>6+ chests</span><b>The Coinman!</b><i>see Coinman tab</i></div></div>
     <h3>Sharing at the table</h3>
@@ -1496,7 +1502,11 @@ function onlinePay(){
     <ul class="iList"><li>Collect <b>3 coins</b> and you get a <b>cheque</b> automatically.</li><li>The cheque is worth <b>50× your average bet</b> on the spins where you found the 3 coins.</li><li>Your coins are kept, also when you change room.</li></ul>
     <h3>Using cheques</h3>
     <ul class="iList"><li>Tap <b>Cheques</b> to cash one in for chips.</li><li>Or give cheques away: tap a player and choose <b>Send gift → Cheques</b>, or give to the whole table. You choose how many.</li><li>Only cheques you collected yourself can be given.</li></ul>`};
-  const names={sym:'Symbols',sc:'Scatters',cm:'Coinman',ln:'Lines',ch:'Cheques'};
+  tabs.jp=`<div class="iCard">${svg('@sp-case')}<div><b>Room Jackpot</b><small>Every room has its own jackpot. It grows with 1% of every bet at the table.</small></div></div>
+    <ul class="iList"><li>Land <b>5 Travel Cases</b> on a win line. The <b>Wild Sun</b> counts as a Travel Case.</li><li>Every bet has the <b>same chance</b> to hit it.</li><li>You win a share of the jackpot that matches your bet: at the <b>highest bet</b> of the room you win <b>100%</b>, at half of that 50%, and so on.</li><li>Whatever you don't win stays in the jackpot for the next winner.</li><li>The jackpot goes only to the player who hits it.</li></ul>
+    <div class="iTbl">${['n','v','u'].map(k=>`<div${k===OL.rtype?' class="me"':''}><span>${rn[k]} rooms</span><b>starts at ${short({n:1e7,v:2.5e8,u:5e9}[k])}</b><i>${k===OL.rtype?'this room · now '+short(+(OL.room.state||{}).jp||0):''}</i></div>`).join('')}</div>
+    <p class="iEx">Example: in a Normal room the highest bet is ${short(ROOMS.n.bets[9])}. With a bet of ${short(ROOMS.n.bets[4])} you win ${Math.round(ROOMS.n.bets[4]/ROOMS.n.bets[9]*100)}% of the jackpot.</p>`;
+  const names={sym:'Symbols',jp:'Jackpot',sc:'Scatters',cm:'Coinman',ln:'Lines',ch:'Cheques'};
   openOv(`<button class="iX" id="iX" aria-label="Close">✕</button><img class="iLogo" src="assets/sp-wild.webp" alt=""><h2>Summer Paradise</h2><p class="iSub">Coinman's Fortune · how to play</p>
    <div class="iTabs">${Object.keys(names).map((k,i)=>`<button data-t="${k}"${i?'':' class="on"'}>${names[k]}</button>`).join('')}</div>
    <div class="iBody" id="iBody">${tabs.sym}</div><button class="ok iClose" id="iClose">Close</button>`,true);
