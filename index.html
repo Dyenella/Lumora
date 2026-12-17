@@ -1345,6 +1345,16 @@ html body .sr .sr-frame .msg{display:none!important}
 .tmPawn svg{width:100%;height:100%;fill:#2fd27a;stroke:#fff;stroke-width:2}
 .tmCtl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
 .tmCtl p{margin:0!important;font:700 var(--fs-sm)/1.25 var(--lm-font);text-align:left}
+
+/* LobbyCard: one uniform style for image cards and generated cards */
+html body #lobby .lstage .mcard:not(.lc){border:.55cqw solid #e7c47a!important;border-radius:3.2cqw!important;overflow:hidden;background:var(--c,#13287f)!important;box-shadow:inset 0 0 0 .5cqw #e7c47a,0 1cqw 2.4cqw #000a!important}
+html body #lobby .lstage .mcard:not(.lc) .gen{position:absolute;inset:0 0 26% 0!important;display:grid;place-content:center;gap:2cqw;padding:6cqw!important}
+html body #lobby .lstage .mcard:not(.lc) .gen svg,html body #lobby .lstage .mcard:not(.lc) .gen img{width:22cqw!important;height:auto;margin:0 auto}
+html body #lobby .lstage .mcard:not(.lc) .ttl{position:absolute;left:.5cqw;right:.5cqw;bottom:.5cqw;top:auto;padding:4cqw 2cqw 3cqw!important;border-radius:0 0 2.8cqw 2.8cqw;background:linear-gradient(#0000,#0d0c18f0 38%)!important;text-align:center;display:grid;gap:1cqw}
+html body #lobby .lstage .mcard:not(.lc) .ttl b{font:700 clamp(12px,5.2cqw,24px)/1.05 Georgia,"Times New Roman",serif!important;color:#f6e7c4!important;-webkit-text-stroke:0!important;text-shadow:0 .3cqw .6cqw #000!important;white-space:nowrap;overflow:hidden}
+html body #lobby .lstage .mcard:not(.lc) .ttl small{display:flex!important;align-items:center;justify-content:center;gap:1.5cqw;font:600 clamp(8px,2.8cqw,13px)/1.1 var(--lm-font)!important;color:#e9dcc0!important;white-space:nowrap;overflow:hidden}
+html body #lobby .lstage .mcard:not(.lc) .ttl small::before,html body #lobby .lstage .mcard:not(.lc) .ttl small::after{content:"";flex:0 1 6cqw;height:1px;background:#e7c47a99}
+html body #lobby .lstage .mcard:not(.lc) .fav{right:2.2cqw!important;top:2.2cqw!important;width:7cqw!important;height:7cqw!important;padding:1.4cqw!important;background:#0009!important;border:1px solid #e7c47a88!important;border-radius:50%}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
@@ -1396,14 +1406,14 @@ const M=[
  {name:'Candy Works',card:'card-candy',lcard:'sp-card-candy',lvl:1,bg:'#e4589a',win:'rgba(70,10,50,.55)',acc:'#ffd23d',special:'candy',tag:'Trail · Vault Deal · Factory Pot',
   syms:['@hard','@marsh','@licorice','@lolly','@waffle','@choco','@boss','@wild','@trail'],
   names:['Hard candy','Marshmallow','Licorice','Lollipop','Stroopwafel','Choco letter','Factory Boss','Wild','Trail']},
- {name:'Tulip Fields',bgimg:'tl-bg',lcard:'sp-card-tulip',lvl:1,bg:'#1f6b3a',win:'#0f3a21',acc:'#e0303b',tag:'5 reels · 20 lines · free spins',
+ {name:'Tulip Fields',bgimg:'tl-bg',lcard:'sp-card-tulip',lvl:1,bg:'#1f6b3a',win:'#0f3a21',acc:'#e0303b',tag:'5 reels · free spins',
   syms:['@tl-red','@tl-yellow','@tl-purple','@tl-pink','@tl-can','@tl-basket','@tl-cheese','@tl-clogs','@tl-bike','@tl-mill','@tl-wild','@tl-scat'],
   names:['Red Tulips','Yellow Tulips','Purple Tulips','Pink Tulips','Watering Can','Tulip Basket','Cheese','Clogs','Bicycle','Windmill','Golden Tulip Wild','Tulip Vase Scatter'],
   eng:{pay:[[0,0,0,12,35,120],[0,0,0,14,40,140],[0,0,0,16,45,160],[0,0,0,19,60,190],[0,0,0,30,95,300],[0,0,0,35,120,350],[0,0,0,45,190,600],[0,0,0,70,275,950],[0,0,0,120,475,1900],[0,0,0,170,700,2800],[0,0,0,225,950,4700]],w:[26,24,21,18,14,11,8,6,4,3,3.6,3.9],wild:10,scat:11}},
- {name:'Cosmic Voyage',lvl:4,bg:'#1d3f86',win:'#0b1d44',acc:'#4fc1ff',tag:'5 reels · 20 lines · free spins',
+ {name:'Cosmic Voyage',lvl:4,bg:'#1d3f86',win:'#0b1d44',acc:'#4fc1ff',tag:'5 reels · free spins',
   syms:[moon,planet,star('#ffd23d'),rocket,gem('#4fc1ff'),seven('#4fc1ff'),wildOf(rocket),scatter],
   names:['Moon','Planet','Star','Rocket','Blue gem','Blue 7','Wild','Bonus']},
- {name:'Neon Fruit',lvl:8,bg:'#8a1f52',win:'#3d0d26',acc:'#ffd23d',tag:'5 reels · 20 lines · free spins',
+ {name:'Neon Fruit',lvl:8,bg:'#8a1f52',win:'#3d0d26',acc:'#ffd23d',tag:'5 reels · free spins',
   syms:[lemon,cherry,bell,bar('#2c7be5'),gem('#2fd27a'),seven('#ffd23d'),wildOf(cherry),scatter],
   names:['Lemon','Cherry','Bell','Bar','Green gem','Gold 7','Wild','Bonus']}
 ];
@@ -1505,7 +1515,7 @@ function hud(){
   $('lvlStar').textContent=S.level;if($('lStar'))$('lStar').textContent=S.level;
   $('wonTxt').textContent=short(today().won);
   $('betTxt').textContent=fmt(BETS[S.betIdx]);
-  $('betLbl').textContent=lines().length+' lines';
+  $('betLbl').textContent='';
   $('betDown').disabled=busy||fsLeft>0||auto>0||S.betIdx===0;
   $('betUp').disabled=busy||fsLeft>0||auto>0||S.betIdx>=maxBetIdx();
   const sp=$('spinBtn');
@@ -2160,7 +2170,7 @@ const HELP=[
  ['Getting started',[
   ['What is Lumora?','Lumora is a social casino game with slot machines. You play with free virtual chips only. Chips have no money value, can never be cashed out and cannot be exchanged for prizes.'],
   ['How do I play a slot?','Pick a slot in the lobby, choose a room, set your total bet with − and + and tap SPIN. Hold SPIN to start 25 automatic spins; tap again to stop.'],
-  ['What are paylines?','Wins are counted from left to right on fixed lines across the reels. Candy Works has 9 lines, the other slots have 20. Open Menu → Paytable to see every symbol and what it pays at your current bet.'],
+  ['What are paylines?','Wins are counted from left to right on fixed lines across the reels. Open Menu → Paytable to see every symbol and what it pays at your current bet.'],
   ['What does Wild do?','Wild replaces any symbol on a line, except special symbols such as Trail or Bonus.'],
   ['How fair are the slots?','Every result is random. Over a very long time each slot returns about 95% of all chips bet, so you win some and lose some. Past spins never predict the next one.']]],
  ['Rooms & bets',[
@@ -2529,7 +2539,7 @@ function onlinePay(){
     <p class="iEx">The Coinman prize is the same for every player at the table, whatever they bet. He is very rare: the Coinman visits Lumora at most once a day.</p>`,
    ln:`<p class="iLead">10 fixed lines. A win counts from the <b>left reel</b> to the right, with no gaps. Only the best win on each line pays; wins on different lines add up.</p>
     <div class="iLines">${OLINES.map((L,k)=>`<div>${mini(L)}<small>Line ${k+1}</small></div>`).join('')}</div>
-    <p class="iEx">Your total bet is split over the 10 lines. Free spins use the bet you had when you got them.</p>`,
+    <p class="iEx">Your total bet is split over the paylines. Free spins use the bet you had when you got them.</p>`,
    ch:`<div class="iCard"><div class="iCoin">${coinTok}</div><div><b>Gold coins</b><small>Every spin has the same small chance to find a gold coin, at any bet.</small></div></div>
     <ul class="iList"><li>Collect <b>3 coins</b> and you get a <b>cheque</b> automatically.</li><li>The cheque is worth <b>50× your average bet</b> on the spins where you found the 3 coins.</li><li>Your coins are kept, also when you change room.</li></ul>
     <h3>Using cheques</h3>
@@ -2618,7 +2628,7 @@ function showPay(){
   const m=M[mi],nl=lines().length,lb=BETS[S.betIdx]/nl;
   if(m.special){
     const rows=[7,6,5,4,3,2,1,0].map(s=>`<div>${svg(m.syms[s])}<div><b>${m.names[s]}</b><small>3x ${short(CPAY[s][3]*lb)} · 4x ${short(CPAY[s][4]*lb)} · 5x ${s===C_BOSS?'FACTORY POT':short(CPAY[s][5]*lb)}</small></div></div>`).join('');
-    modal('Paytable',`<p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins pay left to right on 9 lines. Wild replaces every symbol except Trail.</p><div class="pt">
+    modal('Paytable',`<p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins pay left to right on the paylines. Wild replaces every symbol except Trail.</p><div class="pt">
       <div>${svg('@boss')}<div><b>Factory Pot</b><small>5 Factory Bosses on a line win the whole pot. The pot grows with every spin.</small></div></div>
       <div>${svg('@trail')}<div><b>Candy Trail</b><small>3+ Trail symbols anywhere: roll the die and move. Star fields pay 3x the star prize; passing START pays a lap bonus.</small></div></div>
       <div>${svg('@key')}<div><b>Vault Deal</b><small>Keys can appear on any symbol. Collect ${KEY_NEED} to play: keep one of 16 vaults, open the others in 4 rounds, and take the keeper's offer or play on.</small></div></div>
@@ -2626,7 +2636,7 @@ function showPay(){
     return;
   }
   const rows=E.pay.map((_,i)=>E.pay.length-1-i).map(s=>`<div>${svg(m.syms[s])}<div><b>${m.names[s]}</b><small>3x ${short(E.pay[s][3]*lb)} · 4x ${short(E.pay[s][4]*lb)} · 5x ${short(E.pay[s][5]*lb)}</small></div></div>`).join('');
-  modal('Paytable',`<p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins pay left to right on 20 lines. Wild replaces every symbol except Bonus.</p><div class="pt"><div>${svg(scatter)}<div><b>Bonus</b><small>3, 4 or 5 anywhere: 10, 15 or 20 free spins (wins x2) plus 2x, 10x or 50x your bet</small></div></div>${rows}</div>`,'Close');
+  modal('Paytable',`<p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins pay left to right on the paylines. Wild replaces every symbol except Bonus.</p><div class="pt"><div>${svg(scatter)}<div><b>Bonus</b><small>3, 4 or 5 anywhere: 10, 15 or 20 free spins (wins x2) plus 2x, 10x or 50x your bet</small></div></div>${rows}</div>`,'Close');
 }
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!$('game').classList.contains('hidden')&&$('ov').classList.contains('hidden')){e.preventDefault();if(!$('spinBtn').disabled)doSpin()}});
 
