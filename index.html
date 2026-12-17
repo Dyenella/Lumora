@@ -213,7 +213,8 @@ button:disabled{opacity:.45;cursor:default}
 /* seats: 5 circles */
 .sSeats{left:0;top:0;width:100%;height:100%;display:block!important;pointer-events:none;z-index:2}
 .stage .sSeats>.seat{position:absolute!important;width:11.14%!important;height:5.71%!important;transform:translate(-50%,-50%)!important;top:15.87%!important;pointer-events:auto;margin:0!important;animation:none!important;display:grid!important;place-items:center!important;padding:0!important;background:none!important;border:0!important;align-self:auto!important}
-.sSeats>.seat:nth-child(1){left:19.27%}.sSeats>.seat:nth-child(2){left:34.63%}.sSeats>.seat:nth-child(3){left:50%}.sSeats>.seat:nth-child(4){left:65.26%}.sSeats>.seat:nth-child(5){left:80.51%}
+.sSeats>.seat:nth-child(1){left:19.49%;top:17.75%!important}.sSeats>.seat:nth-child(2){left:34.63%;top:16.45%!important}.sSeats>.seat:nth-child(3){left:50%;top:15.75%!important}.sSeats>.seat:nth-child(4){left:65.37%;top:16.45%!important}.sSeats>.seat:nth-child(5){left:80.51%;top:17.75%!important}
+.stage .sSeats>.seat{width:13.8%!important;height:7.08%!important;background:url(assets/sp-seat.webp) center/100% 100% no-repeat!important;border-radius:50%}.stage .sSeats .seat .face{inset:8%!important;position:absolute!important;width:84%!important;height:84%!important;overflow:hidden}
 .stage .sSeats .seat .ring{position:absolute!important;inset:0;width:100%!important;max-width:none!important;height:100%!important;aspect-ratio:auto!important;padding:0!important;background:none!important;box-shadow:none!important;animation:none!important}
 .stage .sSeats .seat .face{width:100%!important;height:100%!important;border-radius:50%;background:transparent!important;display:grid!important;place-items:center!important;align-content:center!important;border:0!important;font-family:Georgia,serif;color:#fff;font-size:5cqw}
 .sSeats .seat small,.sSeats .seat .glow{display:none!important}
@@ -246,8 +247,8 @@ button:disabled{opacity:.45;cursor:default}
 .sFace{border-radius:50%;overflow:hidden;display:grid;place-items:center;z-index:2}
 .sFace img,.sFace svg{width:100%;height:100%;object-fit:cover}
 .sLvl{display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:2.6cqw;color:#3a2200;padding-top:.3cqw;z-index:3}
-.sBal,.sBet{display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#f6dc98;text-shadow:0 .3cqw 0 #000;z-index:2;white-space:nowrap}
-.sBal{font-size:5cqw;justify-items:start}.sBet{font-size:5cqw}
+.sBal,.sBet{display:grid;place-items:center;font-family:Nunito,sans-serif;font-weight:800;overflow:hidden;color:#f6dc98;text-shadow:0 .3cqw 0 #000;z-index:2;white-space:nowrap}
+.sBal{font-size:clamp(10px,3.5cqw,21px);justify-items:center}.sBet{font-size:clamp(9px,3.1cqw,19px);padding-top:1.2cqw!important;align-items:end!important;line-height:1.05}.sBet::before{content:"TOTAL BET";position:absolute;top:6%;left:0;right:0;text-align:center;font:800 clamp(6px,1.7cqw,10px) Nunito,sans-serif;letter-spacing:.12em;color:#d6b26c;text-shadow:none}
 .sSpin{background:transparent!important;border:0!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;animation:none!important;border-radius:999px!important;z-index:3}
 .sSpin small{color:transparent!important}
 .sSpin:active{background:radial-gradient(#ffffff40,transparent 70%)!important}
@@ -262,7 +263,7 @@ button:disabled{opacity:.45;cursor:default}
 .stage .invT{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:Georgia,"Times New Roman",serif;line-height:1}
 .stage .invT b{font-weight:300;font-size:6.6cqw;line-height:.85}
 .stage .invT small{font-size:3cqw;margin-top:.4cqw}
-.stage .sJp b{font-size:6.5cqw!important}
+.stage .sJp b{display:block;width:100%;text-align:center;white-space:nowrap;font-size:clamp(12px,5cqw,30px)!important}
 .stage #onSeats.sSeats{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;display:block!important;gap:0!important}
 .stage .seat.empty .invT small{display:block!important}
 .stage .invT small{background:none!important;border:0!important;padding:0!important;font-weight:400!important;color:#fff!important;font-family:Georgia,"Times New Roman",serif!important;font-size:3cqw!important;margin:0!important;position:static!important;max-width:none!important}
@@ -520,7 +521,7 @@ body[data-rad="1"] #lobby .lstage .prof,body[data-rad="2"] #lobby .lstage .prof,
 #game.staged .invT b{font-weight:300;font-size:6cqw;line-height:.85}#game.staged .invT small{font-size:2.9cqw;background:none!important;border:0!important;padding:0!important;color:#fff!important;font-weight:400!important}
 #game.staged #potLbl{display:grid;place-items:center;font:700 3.6cqw Georgia,serif;color:#5a1a2a;letter-spacing:.04em;white-space:nowrap}
 #game.staged #potTxt{display:grid;place-items:center;font:700 8cqw Georgia,serif;line-height:1;white-space:nowrap;background:linear-gradient(#fff8d6,#f6d77e 40%,#c9902a 75%,#f8e3a0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .3cqw 0 #5a1020)}
-#game.staged .keyRow>b{display:grid;place-items:center;font:700 3.7cqw Georgia,serif;color:#ffe9a8;white-space:nowrap}
+#game.staged .gstage>b.gpos{display:flex;align-items:center;justify-content:center;gap:1.2cqw;font:800 clamp(8px,3.3cqw,18px) Nunito,sans-serif;color:#ffe9a8;white-space:nowrap}
 #game.staged #slots{display:grid!important;grid-template-columns:repeat(10,1fr);grid-template-rows:1fr 1fr;place-items:center;gap:0!important;padding:0!important;background:none!important}
 #game.staged #slots img{width:70%;height:auto;max-height:90%;opacity:.35;filter:grayscale(.6)}#game.staged #slots img.on{opacity:1;filter:drop-shadow(0 0 4px #ffd23d)}
 #game.staged #reels{border:0!important;background:none!important;box-shadow:none!important;border-radius:1.6cqw!important;overflow:hidden;gap:0!important;padding:0!important}
@@ -616,6 +617,20 @@ body[data-rad="1"] #lobby .lstage .prof,body[data-rad="2"] #lobby .lstage .prof,
 .clClaim b{font:700 15px Georgia,serif;color:#ffe9a8}.clClaim span{font:700 19px Georgia,serif;color:#ffd56a;grid-row:2}.clClaim .pkB{grid-row:1/3;grid-column:2}
 .clRanks{display:grid;gap:6px;margin:6px 0}.clRanks>div{padding:8px 10px;border-radius:12px;border:1.5px solid var(--rc);background:#ffffff08}.clRanks b{font:700 15px Georgia,serif;color:var(--rc)}.clRanks span{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:4px}.clRanks i{font-style:normal;font-size:10.5px;color:#e8dcc0;text-align:center}
 .act{color:#3fe08a;font-style:normal;font-size:10px}
+
+/* ===== unified room typography ===== */
+html body #game#game#game,html body #game#game#game *:not(svg):not(svg *),html body .onl.onl.onl,html body .onl.onl.onl *:not(svg):not(svg *){font-family:Nunito,system-ui,sans-serif!important}
+#betLbl{display:none!important}
+#game.staged #balTxt{font-size:clamp(10px,4.4cqw,24px)!important}#game.staged #betTxt{font-size:clamp(10px,4.2cqw,22px)!important}
+#game.staged #chatLog{font-size:clamp(9px,3.4cqw,17px)!important}
+#game.staged #msg,#game.staged #fsBar{font-size:clamp(9px,3.8cqw,20px)!important;white-space:nowrap;overflow:hidden}
+#game.staged #potLbl,#game.staged .gstage>b.gpos{white-space:nowrap;overflow:hidden}
+#game:not(.staged) .seats{align-items:start}
+#game:not(.staged) .seats>.seat:nth-child(1),#game:not(.staged) .seats>.seat:nth-child(5){transform:translateY(16px)}
+#game:not(.staged) .seats>.seat:nth-child(2),#game:not(.staged) .seats>.seat:nth-child(4){transform:translateY(6px)}
+#game:not(.staged) #balTxt{overflow:hidden;white-space:nowrap}
+#game:not(.staged) .seats{padding-bottom:18px}
+#game:not(.staged) #gName{white-space:nowrap;overflow:hidden;font-size:clamp(14px,5vw,24px)}
 </style>
 </head>
 <body>
@@ -1330,10 +1345,10 @@ function hud(){
   $('lvlTxt').textContent='Level '+S.level;
   $('xpBar').style.width=xpPct()+'%';document.querySelectorAll('.xpRing').forEach(r=>r.style.setProperty('--p',xpPct()+'%'));
   if(S.betIdx>maxBetIdx())S.betIdx=maxBetIdx();
-  $('balTxt').textContent=$('game').classList.contains('staged')?fmt(S.chips):short(S.chips);if($('game').classList.contains('staged'))requestAnimationFrame(()=>{fitOne($('balTxt'));fitOne($('betTxt'))});
+  $('balTxt').textContent=fmt(S.chips);requestAnimationFrame(()=>{['balTxt','betTxt','msg','potLbl','potTxt','gName'].forEach(id=>{const e=$(id);if(e&&e.offsetParent)fitOne(e)});document.querySelectorAll('#game .gstage>b.gpos').forEach(fitOne)});
   $('lvlStar').textContent=S.level;if($('lStar'))$('lStar').textContent=S.level;
   $('wonTxt').textContent=short(today().won);
-  $('betTxt').textContent=short(BETS[S.betIdx]);
+  $('betTxt').textContent=fmt(BETS[S.betIdx]);
   $('betLbl').textContent=lines().length+' lines';
   $('betDown').disabled=busy||fsLeft>0||auto>0||S.betIdx===0;
   $('betUp').disabled=busy||fsLeft>0||auto>0||S.betIdx>=maxBetIdx();
@@ -1344,7 +1359,7 @@ function hud(){
   const dd=DS[slotKey()],dn=fsLeft<=0&&dd&&dd.spins>0;
   $('fsBar').classList.toggle('hidden',fsLeft<=0&&!dn);
   $('fsBar').textContent=fsLeft>0?'Free spins: '+fsLeft+'  ·  wins x2  ·  '+short(fsWin):dn?'Deal spins: '+dd.spins:'';$('msg').style.visibility=(fsLeft>0||dn)&&$('game').classList.contains('staged')?'hidden':'';
-  if(dn&&!auto){sp.classList.add('fs');sp.innerHTML='<span style="font-size:.82em">DEAL</span><small>'+dd.spins+' left</small>';$('betTxt').textContent=short(dd.bet)}
+  if(dn&&!auto){sp.classList.add('fs');sp.innerHTML='<span style="font-size:.82em">DEAL</span><small>'+dd.spins+' left</small>';$('betTxt').textContent=fmt(dd.bet)}
   const cm=isCandy();
   $('cFeat').classList.toggle('hidden',!cm);
   if(cm){$('potTxt').textContent=fmt(C.pots[room]);$('potLbl').textContent='FACTORY POT · '+ROOMS[room].name.toUpperCase();$('trailTxt').textContent='Lap '+C.laps;$('keyTxt').textContent=C.keys+'/'+KEY_NEED;
@@ -1562,6 +1577,7 @@ radPaint();
 
 $('nTrophy').onclick=()=>openCollections();
 
+document.fonts&&document.fonts.ready.then(()=>{try{hud();if(typeof OL!=='undefined'&&OL)onHud()}catch(e){}});addEventListener('resize',()=>{try{if(!$('game').classList.contains('hidden'))hud();if(typeof OL!=='undefined'&&OL)onHud()}catch(e){}});
 /* typable chat in local rooms */
 $('chatLog').addEventListener('click',()=>{const l=$('chatLog');if(l.querySelector('input'))return;const inp=document.createElement('input');inp.className='chatIn';inp.maxLength=80;inp.placeholder='Say something…';inp.setAttribute('enterkeyhint','send');l.appendChild(inp);inp.focus();
   let fin=false;const done=send=>{if(fin)return;fin=true;const v=inp.value.trim();inp.remove();if(send&&v)say('<b>You:</b> '+esc(v))};
@@ -1975,7 +1991,7 @@ function openProfile(){
   };
   draw();document.body.appendChild(ov);requestAnimationFrame(()=>ov.querySelectorAll('.pfNm,.pfCh,.pfTi,.pfStat,.pfPill').forEach(fitOne));
 }
-function fitOne(el){el.style.fontSize='';const f=parseFloat(getComputedStyle(el).fontSize),r=document.createRange();r.selectNodeContents(el);const tw=r.getBoundingClientRect().width,aw=el.clientWidth-4;if(tw>aw&&aw>0)el.style.fontSize=Math.max(6,f*aw/tw)+'px'}
+function fitOne(el){if(!el)return;el.style.removeProperty('font-size');const f=parseFloat(getComputedStyle(el).fontSize),r=document.createRange();r.selectNodeContents(el);const tw=r.getBoundingClientRect().width,aw=el.clientWidth-6;if(tw>aw&&aw>0)el.style.setProperty('font-size',Math.max(6,f*aw/tw*.98)+'px','important')}
 
 
 /* ---------- help center (original Lumora text) ---------- */
@@ -2123,10 +2139,10 @@ function renderOnline(){
   ${''}<div class="chatPop hidden" id="chatPop"><div class="cpHead"><b>Chat options</b><button class="cpX" id="cpX" aria-label="Close chat">✕</button></div><div class="cpSeg"><button type="button" id="cpClub">Club Chat</button><button type="button" class="on">Slot Chat ✓</button></div><div id="onLog" class="chatLog"></div><small class="cpLbl">Quick replies</small><div class="quick">${QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="chatIn" id="onChatF"><input id="onChatI" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="cb gold">Send</button></form></div>
   <div class="sFace" style="left:2.895%;top:87.386%;width:12.027%;height:6.164%">${faceHTML()}</div><b class="sLvl" style="left:12.249%;top:91.610%;width:4.454%;height:2.283%">${S.level}</b><b class="meWon" id="onWon" hidden>0</b>
   <button class="hit" id="onAdd" aria-label="Get chips" style="left:20.713%;top:88.584%;width:5.791%;height:3.196%"></button>
-  <b class="sBal" id="onBal" style="left:26.726%;top:88.813%;width:12.472%;height:2.797%">0</b>
-  <button class="hit round" id="onDown" aria-label="Lower bet" style="left:42.873%;top:88.356%;width:7.127%;height:3.653%"></button>
-  <b class="sBet" id="onBet" style="left:51.448%;top:88.527%;width:12.918%;height:2.683%">0</b>
-  <button class="hit round" id="onUp" aria-label="Higher bet" style="left:65.479%;top:88.356%;width:7.127%;height:3.653%"></button>
+  <b class="sBal" id="onBal" style="left:27.617%;top:86.872%;width:44.098%;height:2.511%">0</b>
+  <button class="hit round" id="onDown" aria-label="Lower bet" style="left:21.381%;top:90.240%;width:6.904%;height:3.539%"></button>
+  <b class="sBet" id="onBet" style="left:30.290%;top:90.411%;width:32.962%;height:3.196%">0</b>
+  <button class="hit round" id="onUp" aria-label="Higher bet" style="left:65.033%;top:90.240%;width:6.904%;height:3.539%"></button>
   <button class="spin sSpin" id="onSpin" style="left:76.281%;top:87.043%;width:21.715%;height:6.450%">SPIN<small>hold = auto</small></button>
   </div>`;
   const mL=ov.querySelector('#onMenuL'),mB=ov.querySelector('#onMenu'),mClose=()=>{mL.classList.add('hidden');mB.setAttribute('aria-expanded','false')};
@@ -2154,14 +2170,14 @@ function renderOnline(){
 }
 function onHud(){document.querySelectorAll('.xpRing').forEach(r=>r.style.setProperty('--p',xpPct()+'%'));
   if(!$('on'))return;
-  $('onBal').textContent=short(OL.chips);const cs=$('coinSlots');if(cs)cs.innerHTML=[0,1,2].map(i=>`<i class="${i<OL.coins?'on':''}">${coinTok}</i>`).join('');$('onBet').textContent=OL.free>0?'FREE':OL.deal>0?'DEAL '+short((DS.sp||{}).bet||0):short(OL.bets[OL.bi]);
+  $('onBal').textContent=fmt(OL.chips);requestAnimationFrame(()=>{fitOne($('onBal'));fitOne($('onBet'))});const cs=$('coinSlots');if(cs)cs.innerHTML=[0,1,2].map(i=>`<i class="${i<OL.coins?'on':''}">${coinTok}</i>`).join('');$('onBet').textContent=OL.free>0?'FREE':OL.deal>0?'DEAL '+fmt((DS.sp||{}).bet||0):fmt(OL.bets[OL.bi]);
   const sp=$('onSpin');sp.classList.toggle('auto',OL.auto>0);sp.disabled=OL.busy&&OL.auto===0;
   sp.innerHTML=OL.auto>0?'STOP<small>auto · '+(OL.autoN||0)+'</small>':OL.free>0?'FREE<small>'+OL.free+' left</small>':OL.deal>0?'DEAL<small>'+OL.deal+' left</small>':'SPIN<small>hold = auto</small>';
 }
 let jpCur=0,jpRaf=0;
-function jpTo(v){const el=$('onJp');if(!el)return;if(!jpCur){jpCur=v;el.textContent=fmt(v);return}const a=jpCur,t0=performance.now(),D=900;cancelAnimationFrame(jpRaf);
+function jpTo(v){const el=$('onJp');if(!el)return;if(!jpCur){jpCur=v;el.textContent=fmt(v);requestAnimationFrame(()=>fitOne(el));return}const a=jpCur,t0=performance.now(),D=900;cancelAnimationFrame(jpRaf);
   if(v>a){el.parentNode.classList.remove('bump');void el.offsetWidth;el.parentNode.classList.add('bump')}
-  const st=t=>{const p=Math.min(1,(t-t0)/D),e=1-(1-p)**3;el.textContent=fmt(a+(v-a)*e);if(p<1)jpRaf=requestAnimationFrame(st);else jpCur=v};jpRaf=requestAnimationFrame(st)}
+  const st=t=>{const p=Math.min(1,(t-t0)/D),e=1-(1-p)**3;el.textContent=fmt(a+(v-a)*e);if(p<1)jpRaf=requestAnimationFrame(st);else{jpCur=v;fitOne(el)}};jpRaf=requestAnimationFrame(st)}
 function onMode(){
   const s=OL.room.state||{},m=OL.room.mode,el=$('onMode');if($('onJp'))jpTo(+s.jp||({n:1e7,v:2.5e8,u:5e9})[OL.rtype]);if(!el)return;
   if(!MODES[m]){el.style.display='none';return}el.style.display='';
