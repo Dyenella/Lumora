@@ -480,11 +480,11 @@ body.ingame .top{display:none}
 .tools label{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#dbe4ff;font-weight:800}
 .tools select{font:inherit;background:#0b1a5c;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:4px}
 .brk{display:flex;gap:8px;flex-wrap:wrap}
-.onl{position:fixed;inset:0;z-index:50;overflow:auto;background:linear-gradient(#0b1a5cf0,#050c30f5),#0b1a5c url(assets/lobby-bg.webp) center/cover;padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px}
+.onl{position:fixed;inset:0;z-index:50;overflow:auto;background:linear-gradient(#0b1a5c40,#0b1a5c26 30%,#0b1a5c33),#f6b48a url(assets/sp-bg.webp) center/cover;padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px}
 .onl>*{width:100%;max-width:600px;margin-inline:auto}
 .onLoad{margin:auto;text-align:center;color:#fff;font-weight:800;display:grid;gap:12px;max-width:340px}
 .onLoad h2{color:#ffe27a;font-size:32px}
-.onT{flex:1;text-align:center;display:grid}
+.onT{text-shadow:0 2px 6px #0009;flex:1;text-align:center;display:grid}
 .onT b{font-family:"Lilita One";font-weight:400;font-size:24px;color:#ffe27a}
 .onT small{color:#dbe4ff;font-weight:800;font-size:12px}
 .onl .reels{background:#0b1a5c}
@@ -606,7 +606,7 @@ const trailSym=`<circle cx="32" cy="32" r="26" fill="#fff"/><circle cx="32" cy="
 const keySvg=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="#f4c542" stroke-width="3"/><path d="M11.5 11.5L21 21M17 17l2.5-2.5M19.5 19.5l2-2" stroke="#f4c542" stroke-width="3" stroke-linecap="round"/></svg>`;
 const vaultSvg=`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="6" width="56" height="50" rx="8" fill="#7d8ca3" stroke="#dfe7f2" stroke-width="3"/><circle cx="32" cy="31" r="13" fill="#5b6a80" stroke="#dfe7f2" stroke-width="3"/><path d="M32 21v20M22 31h20" stroke="#dfe7f2" stroke-width="3"/><rect x="9" y="56" width="8" height="5" fill="#5b6a80"/><rect x="47" y="56" width="8" height="5" fill="#5b6a80"/></svg>`;
 const svg=s=>s[0]==='@'?`<img src="assets/${s.slice(1)}.webp" alt="" draggable="false">`:`<svg viewBox="0 0 64 64" aria-hidden="true">${s}</svg>`;
-const IMGS=['logo','seat0','seat1','seat2','seat3','char-gummy','char-choco','char-marsh','char-lico','char-lolly','char-waffle','hard','marsh','licorice','lolly','waffle','choco','boss','wild','trail','key','vault','candy-bg'];
+const IMGS=['logo','seat0','seat1','seat2','seat3','char-gummy','char-choco','char-marsh','char-lico','char-lolly','char-waffle','hard','marsh','licorice','lolly','waffle','choco','boss','wild','trail','key','vault','candy-bg','sp-bg'];
 
 const M=[
  {name:"Summer Paradise",sub:"Coinman's Fortune",lvl:1,bg:'#13287f',win:'#0b1a5c',acc:'#f4c542',special:'online',tag:'LIVE 5-player rooms · The Coinman',syms:[],names:[]},
@@ -614,8 +614,9 @@ const M=[
   syms:['@hard','@marsh','@licorice','@lolly','@waffle','@choco','@boss','@wild','@trail'],
   names:['Hard candy','Marshmallow','Licorice','Lollipop','Stroopwafel','Choco letter','Factory Boss','Wild','Trail']},
  {name:'Tulip Fields',lvl:1,bg:'#1f6b3a',win:'#0f3a21',acc:'#e0303b',tag:'5 reels · 20 lines · free spins',
-  syms:[cheese,clog,windmill,tulip('#e0303b'),gem('#ff5fa2'),seven('#e0303b'),wildOf(tulip('#e0303b')),scatter],
-  names:['Cheese','Clog','Windmill','Tulip','Pink gem','Red 7','Wild','Bonus']},
+  syms:['@tl-red','@tl-yellow','@tl-purple','@tl-pink','@tl-can','@tl-basket','@tl-cheese','@tl-clogs','@tl-bike','@tl-mill','@tl-wild','@tl-scat'],
+  names:['Red Tulips','Yellow Tulips','Purple Tulips','Pink Tulips','Watering Can','Tulip Basket','Cheese','Clogs','Bicycle','Windmill','Golden Tulip Wild','Tulip Vase Scatter'],
+  eng:{pay:[[0,0,0,12,35,120],[0,0,0,14,40,140],[0,0,0,16,45,160],[0,0,0,19,60,190],[0,0,0,30,95,300],[0,0,0,35,120,350],[0,0,0,45,190,600],[0,0,0,70,275,950],[0,0,0,120,475,1900],[0,0,0,170,700,2800],[0,0,0,225,950,4700]],w:[26,24,21,18,14,11,8,6,4,3,3.6,3.9],wild:10,scat:11}},
  {name:'Cosmic Voyage',lvl:4,bg:'#1d3f86',win:'#0b1d44',acc:'#4fc1ff',tag:'5 reels · 20 lines · free spins',
   syms:[moon,planet,star('#ffd23d'),rocket,gem('#4fc1ff'),seven('#4fc1ff'),wildOf(rocket),scatter],
   names:['Moon','Planet','Star','Rocket','Blue gem','Blue 7','Wild','Bonus']},
@@ -628,9 +629,10 @@ const M=[
 const LINES=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,1,1,0],[2,1,1,1,2],[1,0,1,2,1],[1,2,1,0,1],[0,1,0,1,0],[2,1,2,1,2],[1,1,0,1,1],[1,1,2,1,1],[0,2,0,2,0],[2,0,2,0,2],[0,2,2,2,0]];
 const PAY=[[0,0,0,6,20,60],[0,0,0,8,25,75],[0,0,0,10,30,100],[0,0,0,12,50,150],[0,0,0,20,80,300],[0,0,0,35,150,750],[0,0,0,60,300,1500]];
 const WEIGHTS=[30,27,23,19,13,8,3.4,3.3];
-const WILD=6,SCAT=7,WTOT=WEIGHTS.reduce((a,b)=>a+b,0);
+const ENG_STD={pay:PAY,w:WEIGHTS,wild:6,scat:7};let E=ENG_STD,WILD=6,SCAT=7,WTOT=WEIGHTS.reduce((a,b)=>a+b,0);
+function setEng(m){E=m&&m.eng||ENG_STD;WILD=E.wild;SCAT=E.scat;WTOT=E.w.reduce((a,b)=>a+b,0)}
 const SCATPAY={3:2,4:10,5:50},FREE={3:10,4:15,5:20};
-const pick=()=>{let x=Math.random()*WTOT;for(let i=0;i<8;i++){x-=WEIGHTS[i];if(x<0)return i}return 0};
+const pick=()=>{let x=Math.random()*WTOT;for(let i=0;i<E.w.length;i++){x-=E.w[i];if(x<0)return i}return 0};
 const spinGrid=()=>[0,1,2,3,4].map(()=>[pick(),pick(),pick()]);
 function evaluate(grid,lineBet){
   const wins=[];let total=0;
@@ -639,7 +641,7 @@ function evaluate(grid,lineBet){
     let base=-1;for(const v of s){if(v===SCAT)break;if(v!==WILD){base=v;break}}
     let wn=0;while(wn<5&&s[wn]===WILD)wn++;
     let n=0;if(base>=0){while(n<5&&(s[n]===base||s[n]===WILD))n++}
-    const pb=base>=0&&n>=3?PAY[base][n]:0,pw=wn>=3?PAY[WILD][wn]:0;
+    const pb=base>=0&&n>=3?E.pay[base][n]:0,pw=wn>=3?E.pay[WILD][wn]:0;
     if(pb||pw){const best=pb>=pw?{sym:base,n}:{sym:WILD,n:wn};const amt=Math.max(pb,pw)*lineBet;total+=amt;wins.push({line:li,sym:best.sym,n:best.n,amt})}
   });
   const sc=[];grid.forEach((col,c)=>col.forEach((v,r)=>{if(v===SCAT)sc.push([c,r])}));
@@ -786,7 +788,7 @@ function lobby(){
   const fav=S.favs||[];
   const list=M.map((m,i)=>({m,i})).filter(x=>lTab==='all'||fav.includes(x.i));
   $('machines').innerHTML=list.length?list.map(({m,i})=>{
-    const locked=S.level<m.lvl,art=m.special==='online'?`<div class="gen" style="background:radial-gradient(circle at 50% 35%,#2b4fd1,#0b1a5c)">${coinmanSvg}<span class="live">LIVE</span></div>`:m.card?`<img class="art" src="assets/${m.card}.webp" alt="">`:`<div class="gen" style="background:radial-gradient(circle at 50% 35%,${m.bg},#0b1a5c)">${svg(m.syms[6])}${svg(m.syms[5])}</div>`;
+    const locked=S.level<m.lvl,art=m.special==='online'?`<div class="gen" style="background:radial-gradient(circle at 50% 35%,#2b4fd1,#0b1a5c)">${coinmanSvg}<span class="live">LIVE</span></div>`:m.card?`<img class="art" src="assets/${m.card}.webp" alt="">`:`<div class="gen" style="background:radial-gradient(circle at 50% 35%,${m.bg},#0b1a5c)">${m.eng?svg(m.syms[9])+svg(m.syms[10]):svg(m.syms[6])+svg(m.syms[5])}</div>`;
     return `<button class="mcard" data-i="${i}" ${locked?'disabled':''}>${art}<span class="fav ${fav.includes(i)?'on':''}" data-f="${i}" role="button" aria-label="Favorite"><img src="assets/ic-heart.webp" alt=""></span><div class="ttl"><b>${m.name}</b><small>${m.tag}</small></div>${locked?`<div class="lock">Level ${m.lvl}</div>`:''}</button>`;
   }).join(''):'<p class="lNote" style="width:100%">Tap the heart on a slot to add it to your favorites.</p>';
   bonusTick();
@@ -811,7 +813,7 @@ $('helpBtn').onclick=()=>openHelp();
 const cellHTML=v=>`<div class="cell">${svg(M[mi].syms[v])}</div>`;
 const fillPick=()=>isCandy()?cpick():pick();
 function openMachine(i,r='n'){
-  mi=i;room=r;BETS=ROOMS[r].bets;S.betIdx=0;const m=M[i],g=$('game');
+  mi=i;room=r;BETS=ROOMS[r].bets;S.betIdx=0;const m=M[i],g=$('game');setEng(m);
   g.style.setProperty('--mbg',m.bg);g.style.setProperty('--win',m.win);g.style.setProperty('--acc',m.acc);
   $('gName').textContent=m.name;
   g.classList.toggle('candy',!!m.special);$('gbg').classList.toggle('on',!!m.special);
@@ -1527,7 +1529,7 @@ function showPay(){
       ${rows}</div>`,'Close');
     return;
   }
-  const rows=[6,5,4,3,2,1,0].map(s=>`<div>${svg(m.syms[s])}<div><b>${m.names[s]}</b><small>3x ${short(PAY[s][3]*lb)} · 4x ${short(PAY[s][4]*lb)} · 5x ${short(PAY[s][5]*lb)}</small></div></div>`).join('');
+  const rows=E.pay.map((_,i)=>E.pay.length-1-i).map(s=>`<div>${svg(m.syms[s])}<div><b>${m.names[s]}</b><small>3x ${short(E.pay[s][3]*lb)} · 4x ${short(E.pay[s][4]*lb)} · 5x ${short(E.pay[s][5]*lb)}</small></div></div>`).join('');
   modal('Paytable',`<p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins pay left to right on 20 lines. Wild replaces every symbol except Bonus.</p><div class="pt"><div>${svg(scatter)}<div><b>Bonus</b><small>3, 4 or 5 anywhere: 10, 15 or 20 free spins (wins x2) plus 2x, 10x or 50x your bet</small></div></div>${rows}</div>`,'Close');
 }
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('game').classList.contains('hidden')&&$('ov').classList.contains('hidden')){e.preventDefault();if(!$('spinBtn').disabled)doSpin()}});
