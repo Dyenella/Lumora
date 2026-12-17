@@ -55,6 +55,45 @@ button:disabled{opacity:.45;cursor:default}
 .jpPlaque small{font-family:"Lilita One",sans-serif;font-size:18px;color:#ffe27a;letter-spacing:.06em;line-height:1}
 .jpPlaque b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:28px;color:#fff;text-shadow:0 2px 0 #000a;line-height:1.1}
 .jpTxt{color:#ffd23d;font-size:11px}
+
+/* ===== Lumora room look (mockup) ===== */
+.bottom{grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr) auto!important;grid-template-rows:auto auto;gap:4px 6px!important;padding:6px 6px 6px 4px!important;border-radius:22px!important}
+.bottom .me{grid-row:1/3}
+.bottom .me .ring{width:62px;padding:3px;background:linear-gradient(#fff3b0,#e0a92a 50%,#9c6a10)}
+.meInfo{grid-column:2;grid-row:1;display:flex;align-items:center;gap:3px;min-width:0}
+.meInfo .lvlStar{position:static;flex:none;width:26px;height:26px;font-size:11px}
+.wonPill{display:grid;justify-items:center;line-height:1.05;background:#041a1f;border:1.5px solid #ffd23d;border-radius:10px;padding:2px 6px;color:#fff;font-size:8px;font-weight:800;white-space:nowrap;min-width:0}
+.wonPill b{color:#5dff8a;font-family:"Lilita One",sans-serif;font-weight:400;font-size:14px}
+.balPill{grid-column:3;grid-row:1;display:flex;align-items:center;gap:3px;background:linear-gradient(#0d3a42,#041a1f);border:2px solid #ffd23d;border-radius:999px;padding:1px 2px 1px 4px;min-width:0}
+.balPill .bcoin{width:22px;flex:none}
+.balPill b{flex:1;min-width:0;font-family:"Lilita One",sans-serif;font-weight:400;font-size:clamp(15px,4.4vw,20px);color:#fff;text-shadow:0 2px 0 #0008;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plus{flex:none;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff3b0,#f4c542 45%,#b9851a);color:#3a2200;font-weight:900;font-size:20px;line-height:1;display:grid;place-items:center;box-shadow:0 2px 0 #6a4300}
+.betBox{grid-column:2/4;grid-row:2;display:grid;grid-template-columns:30px minmax(0,1fr) 30px;grid-template-rows:auto auto;align-items:center;gap:0 4px}
+.betBox .rnd{width:30px;height:30px;border-radius:50%;background:linear-gradient(#14606c,#06262d);border:1.5px solid #ffd23d;color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;padding:0}
+.betBox .betMid{grid-column:2;background:#041a1f!important;border:1.5px solid #ffd23d!important;border-radius:12px!important;padding:0 4px!important}
+.betBox .betMid small{color:#fff!important;font-size:9px!important}
+.betBox .betMid b{color:#fff!important;font-size:17px!important}
+.betBox .betLines{grid-column:2;justify-self:center;margin-top:2px;background:#041a1f;border:1.5px solid #ffd23d80;border-radius:999px;padding:0 10px;color:#fff;font-size:10px;font-weight:800}
+.bottom .spin{grid-column:4;grid-row:1/3;width:80px!important;height:84px!important;border-radius:22px!important;border:3px solid #ffd23d!important;background:linear-gradient(#1ec98c,#0f8f63 55%,#0a6347)!important;box-shadow:0 5px 0 #04412f,0 0 0 2px #0a6347,0 10px 18px #0007!important;font-size:28px!important;text-shadow:0 2px 0 #04412f!important}
+/* header */
+.onShop{width:auto!important;height:44px!important;display:flex!important;flex-direction:row;gap:4px;padding:0 10px!important;font-size:15px!important;border-radius:14px}
+.onMenuB{height:44px!important}
+.onl .seat.empty .face{background:radial-gradient(circle at 40% 35%,#1f6f78,#0b2f3a)}
+/* jackpot plaque */
+.jpPlaque{position:relative;align-self:center;width:min(76%,360px)!important;min-width:0!important;margin:0 auto -6px!important;padding:16px 8px 8px!important;border:0!important;border-radius:14px!important;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 9px),linear-gradient(#a66a33,#7a4a22 50%,#5a3418)!important;box-shadow:0 0 0 2px #3a1f0a,inset 0 2px 0 #ffffff30,0 10px 20px #0009!important;display:block!important}
+.jpTab{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:linear-gradient(#14606c,#06262d);border:2.5px solid #ffd23d;border-radius:12px 12px 6px 6px;padding:0 18px;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.06em;font-size:18px;color:#ffe27a;text-shadow:0 1px 0 #000;white-space:nowrap}
+.jpIn{background:linear-gradient(#0f4f5a,#06262d);border:3px solid #ffd23d;border-radius:12px;text-align:center;padding:2px 6px;box-shadow:inset 0 2px 8px #0008}
+.jpIn b{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(24px,8vw,34px);color:#ffe9a8;text-shadow:0 2px 0 #000,0 0 10px #ffd23d55}
+.jpFl{position:absolute;bottom:-6px;width:34%;max-width:120px;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 4px #0008)}
+.jpFl.l{left:-17%}.jpFl.r{right:-17%;transform:scaleX(-1)}
+/* reels: water tiles with gold grid */
+.onl .reels{gap:0}
+.onl .cell{background:url(assets/sp-water.webp) center/180% auto!important;border:1px solid #ffd23d66!important;border-radius:0!important;margin:0!important;box-shadow:inset 0 0 14px #0008!important}
+/* chat popup like mockup */
+.chatPop{right:auto!important;width:min(78%,340px);bottom:160px!important}
+.cpSeg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #ffd23d;border-radius:999px;overflow:hidden}
+.cpSeg button{padding:6px 0;background:#041a1f;color:#fff;font-weight:800;font-size:13px}
+.cpSeg button.on{background:linear-gradient(#1f8f9c,#0e5a64)}
 </style>
 </head>
 <body>
@@ -243,11 +282,10 @@ body.ingame .top{display:none}
     <div id="chatLog"></div>
   </div>
   <div class="bottom">
-    <div class="me"><div class="ring"><div class="face" id="meFace"></div></div><span class="lvlStar" id="lvlStar">1</span><b id="wonTxt">0</b><small>WON TODAY</small></div>
-    <div class="mid">
-      <div class="bal"><button class="cb gold" id="addBtn" aria-label="Free chips">+</button><b id="balTxt">0</b></div>
-      <div class="betRow"><button class="cb" id="betDown" aria-label="Lower bet">−</button><div class="betMid"><small>TOTAL BET</small><b id="betTxt">0</b><small id="betLbl">9 lines</small></div><button class="cb" id="betUp" aria-label="Higher bet">+</button></div>
-    </div>
+    <div class="me"><div class="ring"><div class="face" id="meFace"></div></div></div>
+    <div class="meInfo"><span class="lvlStar" id="lvlStar">1</span><small class="wonPill"><b id="wonTxt">0</b> WON TODAY</small></div>
+    <div class="balPill"><img class="bcoin" src="assets/ic-coins.webp" alt=""><b id="balTxt">0</b><button class="plus" id="addBtn" aria-label="Get chips">+</button></div>
+    <div class="betBox"><button class="rnd" id="betDown" aria-label="Lower bet">−</button><div class="betMid"><small>TOTAL BET</small><b id="betTxt">0</b></div><button class="rnd" id="betUp" aria-label="Higher bet">+</button><small class="betLines" id="betLbl">9 lines</small></div>
     <button class="spin" id="spinBtn">SPIN<small>hold = auto</small></button>
   </div>
   <input type="file" id="photoIn" accept="image/*" class="hidden">
@@ -768,7 +806,7 @@ function hud(){
   $('lvlTxt').textContent='Level '+S.level;
   $('xpBar').style.width=Math.min(100,S.xp/xpNeed(S.level)*100)+'%';
   if(S.betIdx>maxBetIdx())S.betIdx=maxBetIdx();
-  $('balTxt').textContent=fmt(S.chips);
+  $('balTxt').textContent=short(S.chips);
   $('lvlStar').textContent=S.level;
   $('wonTxt').textContent=short(today().won);
   $('betTxt').textContent=short(BETS[S.betIdx]);
@@ -1290,13 +1328,17 @@ function renderOnline(){
   const ov=$('on'),R=OL.room;
   ov.innerHTML=`<div class="onTop"><div class="onMenuW"><button class="onMenuB" id="onMenu" aria-label="Menu" aria-expanded="false">☰<i id="frDot" class="dot2 hidden"></i></button>
    <div class="onMenu hidden" id="onMenuL"><button id="onBack"><b class="iIc">‹</b>Leave room</button><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div>
-   <div class="seats" id="onSeats"></div><button class="onShop" id="onShop"><img src="assets/ic-coins.webp" alt="">Shop</button></div>
-  <div class="onGap"></div><div class="jpPlaque"><small>JACKPOT</small><b id="onJp">–</b></div>
+   <div class="seats" id="onSeats"></div><button class="onShop" id="onShop"><svg viewBox="0 0 24 24" width="22"><path d="M2 3h3l2.6 11.2a2 2 0 0 0 2 1.5h8.2a2 2 0 0 0 1.9-1.4L22 7H6" fill="none" stroke="#ffd23d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="20" r="1.8" fill="#ffd23d"/><circle cx="18" cy="20" r="1.8" fill="#ffd23d"/></svg>Shop</button></div>
+  <div class="onGap"></div><div class="jpPlaque"><img class="jpFl l" src="assets/sp-flower.webp" alt=""><img class="jpFl r" src="assets/sp-flower.webp" alt=""><div class="jpTab">JACKPOT</div><div class="jpIn"><b id="onJp">–</b></div></div>
   <div class="modeBox" id="onMode"></div>
   <div class="reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"><span>Scatters pay everyone in the room!</span></div></div>
   <div class="onGap2"></div><div class="chatBar" id="chatBar"><b class="slotTag">Slot</b><span id="chatLast">Tap here to chat</span><small>Tap here to chat</small></div>
-  <div class="chatPop hidden" id="chatPop"><div class="cpHead"><b>Slot chat</b><button class="cpX" id="cpX" aria-label="Close chat">✕</button></div><div id="onLog" class="chatLog"></div><small class="cpLbl">Quick replies</small><div class="quick">${QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="chatIn" id="onChatF"><input id="onChatI" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="cb gold">Send</button></form></div>
-  <div class="bottom"><div class="me"><div class="ring"><div class="face">${faceHTML()}</div></div><span class="lvlStar">${S.level}</span><b id="onWon">0</b><small>WON TODAY</small></div><div class="mid"><div class="bal"><button class="cb gold" id="onAdd" aria-label="Shop">+</button><b id="onBal">0</b></div><div class="betRow"><button class="cb" id="onDown">−</button><div class="betMid"><small>TOTAL BET</small><b id="onBet">0</b><small>10 lines</small></div><button class="cb" id="onUp">+</button></div></div><button class="spin" id="onSpin">SPIN<small>hold = auto</small></button></div>`;
+  <div class="chatPop hidden" id="chatPop"><div class="cpHead"><b>Chat options</b><button class="cpX" id="cpX" aria-label="Close chat">✕</button></div><div class="cpSeg"><button type="button" id="cpClub">Club Chat</button><button type="button" class="on">Slot Chat ✓</button></div><div id="onLog" class="chatLog"></div><small class="cpLbl">Quick replies</small><div class="quick">${QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="chatIn" id="onChatF"><input id="onChatI" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="cb gold">Send</button></form></div>
+  <div class="bottom"><div class="me"><div class="ring"><div class="face">${faceHTML()}</div></div></div>
+  <div class="meInfo"><span class="lvlStar">${S.level}</span><small class="wonPill"><b id="onWon">0</b> WON TODAY</small></div>
+  <div class="balPill"><img class="bcoin" src="assets/ic-coins.webp" alt=""><b id="onBal">0</b><button class="plus" id="onAdd" aria-label="Shop">+</button></div>
+  <div class="betBox"><button class="rnd" id="onDown" aria-label="Lower bet">−</button><div class="betMid"><small>TOTAL BET</small><b id="onBet">0</b></div><button class="rnd" id="onUp" aria-label="Higher bet">+</button><small class="betLines">10 lines</small></div>
+  <button class="spin" id="onSpin">SPIN<small>hold = auto</small></button></div>`;
   const mL=ov.querySelector('#onMenuL'),mB=ov.querySelector('#onMenu'),mClose=()=>{mL.classList.add('hidden');mB.setAttribute('aria-expanded','false')};
   mB.onclick=e=>{e.stopPropagation();const h=mL.classList.toggle('hidden');mB.setAttribute('aria-expanded',String(!h))};
   ov.addEventListener('click',e=>{if(!e.target.closest('.onMenuW'))mClose()});
@@ -1305,7 +1347,7 @@ function renderOnline(){
   ov.querySelector('#onAdd').onclick=()=>typeof openShop==='function'?openShop():toast('Shop coming soon');
   ov.querySelector('#onFr').onclick=()=>{mClose();openFriends()};
   ov.querySelector('#onCq').onclick=()=>{mClose();openCheques()};
-  const cp=ov.querySelector('#chatPop');ov.querySelector('#chatBar').onclick=()=>{cp.classList.toggle('hidden');const lg=$('onLog');lg.scrollTop=lg.scrollHeight};ov.querySelector('#cpX').onclick=()=>cp.classList.add('hidden');
+  const cp=ov.querySelector('#chatPop');ov.querySelector('#chatBar').onclick=()=>{cp.classList.toggle('hidden');const lg=$('onLog');lg.scrollTop=lg.scrollHeight};ov.querySelector('#cpX').onclick=()=>cp.classList.add('hidden');ov.querySelector('#cpClub').onclick=()=>toast('Club chat comes with Clubs');
   new MutationObserver(()=>{const lg=$('onLog'),l=lg&&lg.lastElementChild;if(l)$('chatLast').innerHTML=l.innerHTML}).observe(ov.querySelector('#onLog'),{childList:true});
   ov.querySelector('.quick').onclick=e=>{const b=e.target.closest('[data-q]');if(b)sendChat(b.dataset.q)};
   ov.querySelector('#onChatF').onsubmit=e=>{e.preventDefault();const i=$('onChatI');sendChat(i.value);i.value=''};
@@ -1336,7 +1378,7 @@ async function refreshSeats(){
   const {data}=await SB.from('lumora_seats').select('seat,player_id,won_today,lumora_players(name)').eq('room_id',OL.room.id);
   const by={};(data||[]).forEach(r=>by[r.seat]=r);OL.seatsBy=by;
   const el=$('onSeats');if(!el)return;
-  el.innerHTML=[0,1,2,3,4].map(i=>{const r=by[i];if(!r)return `<button class="seat empty" data-inv="1"><div class="ring"><div class="face">+</div></div><small>Invite</small></button>`;
+  el.innerHTML=[0,1,2,3,4].map(i=>{const r=by[i];if(!r)return `<button class="seat empty" data-inv="1"><div class="ring"><div class="face"><svg viewBox="0 0 24 24" width="60%"><circle cx="9" cy="8" r="4" fill="#ffd23d"/><path d="M1.5 21c0-4.4 3.4-7.5 7.5-7.5s7.5 3.1 7.5 7.5z" fill="#ffd23d"/><path d="M19 7v8M15 11h8" stroke="#ffd23d" stroke-width="2.4" stroke-linecap="round"/></svg></div></div><small>Invite</small></button>`;
     const mine=r.player_id===OL.meId;
     return `<button class="seat ${mine?'me':''}" id="seat${i}" data-p="${r.player_id}"><div class="glow"></div><div class="ring"><div class="face">${mine?faceHTML():`<b class="ini"></b>`}</div></div><div class="gb" id="gb${i}"></div><small class="nm"></small><small class="wt"></small></button>`}).join('');
   [0,1,2,3,4].forEach(i=>{const r=by[i];if(!r)return;const e2=$('seat'+i),nm=(r.lumora_players&&r.lumora_players.name)||'Player';e2.querySelector('.nm').textContent=nm;e2.querySelector('.wt').textContent=short(r.won_today);if(r.player_id===OL.meId&&$('onWon'))$('onWon').textContent=short(r.won_today);const ini=e2.querySelector('.ini');if(ini)ini.textContent=nm.slice(0,1).toUpperCase()});
