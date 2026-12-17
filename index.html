@@ -34,8 +34,9 @@ button:disabled{opacity:.45;cursor:default}
 .onMenu{left:0;right:auto!important}
 .onl .onGap{flex:2 1 0;min-height:24px}.onl .onGap2{flex:1 1 0;min-height:8px}
 .onl .reelWrap{border:4px solid #ffd23d;border-radius:20px;background:#06262d;box-shadow:0 0 0 3px #8a5a12,0 12px 30px #000a}
-.onl .reels{background:linear-gradient(#0f4f5a,#08343d)}
-.onl .reel{border-right:1px solid #ffd23d40}
+.onl .reels{background:linear-gradient(#0f4f5a,#08343d) padding-box,linear-gradient(180deg,#fff6c4,#f4c542 35%,#a8740f 60%,#ffe27a 85%,#c8901a) border-box!important}
+.onl .cell{background:radial-gradient(circle at 50% 40%,#1d7480,#0b3d47 75%);box-shadow:inset 0 0 0 1px #ffd23d33;border-radius:8px;margin:2px}
+.onl .reel{border-left:1px solid #ffd23d55}
 .chatBar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:#06262de6;border:1.5px solid #ffd23d80;border-radius:999px;padding:4px 12px 4px 4px;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
 .chatBar #chatLast{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chatBar small{color:#9fc7cc;font-size:12px;white-space:nowrap;border-left:1px solid #ffffff40;padding-left:8px}
@@ -521,7 +522,6 @@ body.ingame .top{display:none}
 .onT{text-shadow:0 2px 6px #0009;flex:1;text-align:center;display:grid}
 .onT b{font-family:"Lilita One";font-weight:400;font-size:24px;color:#ffe27a}
 .onT small{color:#dbe4ff;font-weight:800;font-size:12px}
-.onl .reels{background:#0b1a5c}
 .seat .ini{font-family:"Lilita One";font-weight:400;font-size:28px;color:#fff}
 .seat.flash .ring{animation:seatF .9s}
 @keyframes seatF{30%{transform:scale(1.15);box-shadow:0 0 24px #ffe27a}}
