@@ -523,6 +523,13 @@ body[data-rad="1"] #lobby .lstage .prof,body[data-rad="2"] #lobby .lstage .prof,
 .rwSet{color:#ffd56a;font-weight:800}
 .rwDot{position:absolute;top:2px;right:18%;min-width:18px;height:18px;border-radius:999px;background:#e0303b;color:#fff;font:800 11px Nunito,sans-serif;place-items:center;padding:0 4px;visibility:visible!important;z-index:2;border:2px solid #fff}
 .chImg{width:100%;height:auto;display:block}.rwC .chImg{width:92px}.rwAll .chImg{width:56px}.rwChestBig .chImg{width:170px;filter:drop-shadow(0 0 24px #ffd23d)}
+.rwIt span img{width:100%;height:46px;object-fit:contain;display:block}
+.rwIt span{width:100%;font-size:0!important}
+.rwIt:not(.on) span img{filter:grayscale(1) brightness(.3)}
+.rwGot span img{width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 0 12px #ffd23d)}
+.rwBadge{width:80px;margin-top:6px;filter:drop-shadow(0 0 12px #ffd23d)}
+.rwBdg{width:20px;vertical-align:-4px;margin-right:5px}
+.rwMH{display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:center;margin-bottom:6px}.rwMH img{width:54px}.rwMH .rwLead{margin:0!important}
 </style>
 </head>
 <body>
@@ -1334,9 +1341,9 @@ const MPOOL=[
  {k:'slot',n:[20],t:n=>`Spin ${n} times in Candy Works`,slot:'Candy Works'},
  {k:'slot',n:[20],t:n=>`Spin ${n} times in Summer Paradise`,slot:'Summer Paradise'}];
 const CHEST={b:{n:'Bronze',h:1,cost:60,mult:2,col:.35,c:'#c9874a'},s:{n:'Silver',h:3,cost:150,mult:6,col:.65,c:'#cfd6e0'},g:{n:'Gold',h:8,cost:400,mult:15,col:1,c:'#f2c14e'}};
-const COLL={sp:{n:'Summer Paradise',it:['Starfish','Conch Shell','Scallop','Oyster Pearl','Message Bottle','Gold Compass'],ic:['⭐','🐚','🦪','⚪','🍾','🧭'],prize:25e6},
- cw:{n:'Candy Works',it:['Lollipop','Striped Candy','Truffle','Macaron','Gummy Bear','Cupcake'],ic:['🍭','🍬','🍫','🍪','🧸','🧁'],prize:25e6},
- tf:{n:'Tulip Fields',it:['Red Tulip','Yellow Tulip','Purple Tulip','White Tulip','Pink Tulip','Golden Tulip'],ic:['🌷','🌼','🪻','🤍','🌸','🏵️'],prize:25e6}};
+const COLL={sp:{n:'Summer Paradise',it:['Starfish','Conch Shell','Scallop','Oyster Pearl','Message Bottle','Gold Compass'],ic:['co-sp0','co-sp1','co-sp2','co-sp3','co-sp4','co-sp5'],prize:25e6},
+ cw:{n:'Candy Works',it:['Lollipop','Striped Candy','Truffle','Macaron','Gummy Bear','Cupcake'],ic:['co-cw0','co-cw1','co-cw2','co-cw3','co-cw4','co-cw5'],prize:25e6},
+ tf:{n:'Tulip Fields',it:['Red Tulip','Yellow Tulip','Purple Tulip','White Tulip','Pink Tulip','Golden Tulip'],ic:['co-tf0','co-tf1','co-tf2','co-tf3','co-tf4','co-tf5'],prize:25e6}};
 function rwState(){const d=dstr(new Date());S.rw=S.rw||{};const W=S.rw;W.chests=W.chests||[];W.coll=W.coll||{sp:[0,0,0,0,0,0],cw:[0,0,0,0,0,0],tf:[0,0,0,0,0,0]};W.sets=W.sets||{};W.spins=W.spins||0;
   if(W.day!==d){W.day=d;const pool=[...MPOOL].sort(()=>Math.random()-.5).slice(0,3);W.m=pool.map((p,i)=>({k:p.k,slot:p.slot||null,goal:p.n[Math.min(p.n.length-1,i)],t:p.t(p.n[Math.min(p.n.length-1,i)]),p:0,done:false,cl:false}));W.allCl=false}
   return W}
@@ -1349,8 +1356,8 @@ function rwEvent(e){const W=rwState();let ch=false;
 function giveChest(t){const W=rwState();if(W.chests.length>=4){S.chips+=freeAmt()*CHEST[t].mult;toast('Chest slots full: chips added instead');return}W.chests.push({t,until:Date.now()+CHEST[t].h*3600e3});save();rwDot()}
 function rwDot(){const W=S.rw;if(!W)return;const n=(W.m||[]).filter(m=>m.done&&!m.cl).length+(W.chests||[]).filter(c=>c.until<=Date.now()).length;let d=$('rwDot');const b=$('nChest');if(!b)return;if(!d){d=document.createElement('i');d.id='rwDot';d.className='rwDot';b.appendChild(d)}d.textContent=n||'';d.style.display=n?'grid':'none'}
 function openChestReward(t){const C=CHEST[t],chips=Math.round(freeAmt()*C.mult*(1+radBonus()/100));S.chips+=chips;let got='';
-  if(Math.random()<C.col){const keys=Object.keys(COLL),k=keys[Math.floor(Math.random()*3)],i=Math.floor(Math.random()*6);S.rw.coll[k][i]++;got=`<div class="rwGot"><span>${COLL[k].ic[i]}</span><b>${COLL[k].it[i]}</b><small>${COLL[k].n} collection</small></div>`;
-    if(S.rw.coll[k].every(x=>x>0)&&!S.rw.sets[k]){S.rw.sets[k]=1;S.chips+=COLL[k].prize;got+=`<p class="rwSet">Collection complete! +${short(COLL[k].prize)} chips and a gold badge.</p>`}}
+  if(Math.random()<C.col){const keys=Object.keys(COLL),k=keys[Math.floor(Math.random()*3)],i=Math.floor(Math.random()*6);S.rw.coll[k][i]++;got=`<div class="rwGot"><span><img src="assets/${COLL[k].ic[i]}.webp" alt=""></span><b>${COLL[k].it[i]}</b><small>${COLL[k].n} collection</small></div>`;
+    if(S.rw.coll[k].every(x=>x>0)&&!S.rw.sets[k]){S.rw.sets[k]=1;S.chips+=COLL[k].prize;got+=`<img class="rwBadge" src="assets/rw-badge.webp" alt=""><p class="rwSet">Collection complete! +${short(COLL[k].prize)} chips and a gold badge.</p>`}}
   save();hud();chime();coins(30);return `<div class="rwOpen" style="--c:${C.c}"><div class="rwChestBig">${chestSvg(t,true)}</div><p>${C.n} chest opened</p><b class="rwChips">+${fmt(chips)}</b>${got}</div>`}
 function chestSvg(t,open){return `<img class="chImg" src="assets/${open?'ch-open':'ch-'+t}.webp" alt="">`;
 }
@@ -1359,11 +1366,11 @@ let rwTab='m';
 function openRewards(){rwState();document.getElementById('rwOv')?.remove();const ov=document.createElement('div');ov.id='rwOv';ov.className='shopOv';document.body.appendChild(ov);
   const draw=()=>{const W=S.rw,now=Date.now();let body='';
     if(rwTab==='m'){const all=W.m.every(m=>m.cl);
-      body=`<p class="rwLead">New missions every day. Each one gives chips, Lumens and a Bronze chest.</p>`+W.m.map((m,i)=>`<div class="rwM ${m.done?'dn':''}"><div class="rwMt"><b>${m.t}</b><div class="radBar"><i style="width:${Math.min(100,m.p/m.goal*100)}%"></i></div><small>${m.k==='wager'?short(m.p)+' / '+short(m.goal):m.p+' / '+m.goal}</small></div>${m.cl?'<span class="rwOk">✓</span>':`<button class="pkB" data-mc="${i}" ${m.done?'':'disabled'}>Claim</button>`}</div>`).join('')+
+      body=`<div class="rwMH"><img src="assets/rw-scroll.webp" alt=""><p class="rwLead">New missions every day. Each one gives chips, Lumens and a Bronze chest.</p></div>`+W.m.map((m,i)=>`<div class="rwM ${m.done?'dn':''}"><div class="rwMt"><b>${m.t}</b><div class="radBar"><i style="width:${Math.min(100,m.p/m.goal*100)}%"></i></div><small>${m.k==='wager'?short(m.p)+' / '+short(m.goal):m.p+' / '+m.goal}</small></div>${m.cl?'<span class="rwOk">✓</span>':`<button class="pkB" data-mc="${i}" ${m.done?'':'disabled'}>Claim</button>`}</div>`).join('')+
       `<div class="rwAll ${all&&!W.allCl?'rdy':''}"><div>${chestSvg('g')}</div><div><b>All 3 missions</b><small>${W.allCl?'Claimed today':'Bonus Gold chest'}</small></div>${all&&!W.allCl?'<button class="pkB" data-all="1">Claim</button>':''}</div>`}
     else if(rwTab==='c'){body=`<p class="rwLead">Chests open after a wait. Can't wait? Open now with Lumens.</p><div class="rwChs">`+[0,1,2,3].map(i=>{const c=W.chests[i];if(!c)return `<div class="rwC empty"><small>Empty slot</small></div>`;const C=CHEST[c.t],left=c.until-now,rdy=left<=0,h=Math.floor(left/3600e3),mm=Math.ceil(left/60e3)%60;
       return `<div class="rwC ${rdy?'rdy':''}" style="--c:${C.c}">${chestSvg(c.t)}<b>${C.n}</b>${rdy?`<button class="pkB" data-op="${i}">Open</button>`:`<small>${h}h ${mm}m</small><button class="pkB sm" data-now="${i}">Open · ${C.cost} ✦</button>`}</div>`}).join('')+`</div><p class="rwSmall">You have ${Math.floor(S.lumens||0).toLocaleString('en-US')} Lumens. Using Lumens lowers your Radiance glow.</p>`}
-    else if(rwTab==='k'){body=`<p class="rwLead">Find collectibles in chests. Complete a set for ${short(25e6)} chips and a gold badge.</p>`+Object.entries(COLL).map(([k,c])=>{const own=W.coll[k],n=own.filter(x=>x>0).length;return `<div class="rwSetBox ${W.sets[k]?'full':''}"><div class="rwSetH"><b>${c.n}</b><small>${n}/6${W.sets[k]?' · Complete ✓':''}</small></div><div class="rwItems">${c.it.map((it,i)=>`<div class="rwIt ${own[i]?'on':''}"><span>${c.ic[i]}</span><small>${it}</small>${own[i]>1?`<em>x${own[i]}</em>`:''}</div>`).join('')}</div></div>`}).join('')}
+    else if(rwTab==='k'){body=`<p class="rwLead">Find collectibles in chests. Complete a set for ${short(25e6)} chips and a gold badge.</p>`+Object.entries(COLL).map(([k,c])=>{const own=W.coll[k],n=own.filter(x=>x>0).length;return `<div class="rwSetBox ${W.sets[k]?'full':''}"><div class="rwSetH"><b>${W.sets[k]?'<img class="rwBdg" src="assets/rw-badge.webp" alt="">':''}${c.n}</b><small>${n}/6${W.sets[k]?' · Complete ✓':''}</small></div><div class="rwItems">${c.it.map((it,i)=>`<div class="rwIt ${own[i]?'on':''}"><span><img src="assets/${c.ic[i]}.webp" alt=""></span><small>${it}</small>${own[i]>1?`<em>x${own[i]}</em>`:''}</div>`).join('')}</div></div>`}).join('')}
     else{body=`<p class="rwLead">Every level up gives you chips. Keep playing to reach the next one.</p>`+Array.from({length:8},(_,k)=>{const L=S.level+k;return `<div class="rwL ${k===0?'cur':''}"><span class="rwLs">${L}</span><b>Level ${L}${k===0?' · you are here':''}</b><em>${k===0?'':'+'+short(1e5*L)}</em></div>`}).join('')}
     ov.innerHTML=`<div class="shp rwp"><button class="shX" aria-label="Close">✕</button><h2 class="shT">Rewards</h2><div class="rwTabs">${[['m','Missions'],['c','Chests'],['k','Collections'],['l','Levels']].map(([k,n])=>`<button data-t="${k}" class="${rwTab===k?'on':''}">${n}</button>`).join('')}</div><div class="rwBody">${body}</div></div>`;
     ov.querySelector('.shX').onclick=()=>{ov.remove();clearInterval(ov._t)}};
