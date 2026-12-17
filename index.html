@@ -530,6 +530,22 @@ body[data-rad="1"] #lobby .lstage .prof,body[data-rad="2"] #lobby .lstage .prof,
 .rwBadge{width:80px;margin-top:6px;filter:drop-shadow(0 0 12px #ffd23d)}
 .rwBdg{width:20px;vertical-align:-4px;margin-right:5px}
 .rwMH{display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:center;margin-bottom:6px}.rwMH img{width:54px}.rwMH .rwLead{margin:0!important}
+
+.clLoad{text-align:center;color:#cfc3a6;padding:20px 0}
+.clRow{display:flex;gap:8px;align-items:center;margin:8px 0}.clRow input,.clL input{flex:1;min-width:0;font:16px Nunito,sans-serif;border-radius:12px;border:1.5px solid #d9b25c88;background:#0b0a11;color:#fff;padding:8px 12px}
+.clL{display:grid;gap:4px;font:700 13px Georgia,serif;color:#e7c47a;margin:8px 0 0!important}
+.clList{display:grid;gap:8px;margin:6px 0 12px}
+.clItem{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:linear-gradient(135deg,#1c2a52,#0d1530 70%);border:1.5px solid #d9b25c88}
+.clItem img,.clHead img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 3px 5px #000a)}
+.clItem b,.clHead b{display:block;font:700 16px Georgia,serif;color:#fff1cc}.clItem small,.clHead small{font-size:11.5px;color:#cfc3a6;display:block}.clItem em,.clHead em{font-size:11.5px;color:#b9ad92;display:block;font-style:italic}
+.pkB.wide{display:block;width:100%;margin-top:6px}.pkB.alt{background:linear-gradient(#2b2b2b,#0f0f0f);color:#f3e6c6;border-color:#d9b25c}
+.rwOk.wide{width:auto;height:auto;border-radius:999px;padding:8px;display:block;text-align:center;margin-top:8px}
+.clBadges{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.clBadges button{padding:3px;border-radius:10px;background:#ffffff0a;border:1.5px solid transparent;min-height:0}.clBadges button.on{border-color:#ffd23d;background:#ffd23d22}.clBadges img{width:100%;height:40px;object-fit:contain}
+.clHead{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;margin-bottom:10px;padding:8px;border-radius:14px;border:1.5px solid #d9b25c;background:linear-gradient(135deg,#3a2a10,#140e06)}.clHead img{width:62px;height:62px}
+.clGoal{padding:12px;border-radius:14px;border:1.5px solid #d9b25c88;background:#ffffff08}.clGoal small{font-size:10px;letter-spacing:.14em;color:#c9a55a;font-weight:800}.clGoal>b{display:block;font:700 20px Georgia,serif;color:#ffe9a8}.clGoal p{font-size:12.5px;color:#cfc3a6;margin:8px 0 0!important}
+.clChat{height:min(42dvh,300px);overflow:auto;padding:8px;border-radius:12px;background:#0b0a11;border:1px solid #d9b25c44;font-size:14px}.clChat p{margin:0 0 6px!important}.clChat b{color:#e7c47a}.clChat .sys{color:#9d927a;font-style:italic;font-size:12px}.clChat .sys b{display:none}
+.clMem{display:grid;gap:6px;margin-bottom:8px}.clMem>div{display:grid;grid-template-columns:26px 1fr auto auto;gap:8px;align-items:center;padding:7px 10px;border-radius:12px;background:#ffffff08;border:1px solid #d9b25c33}.clMem span{font:700 13px Georgia,serif;color:#c9a55a}.clMem b{font:700 14px Georgia,serif;color:#f3e6c6}.clMem em{font-style:normal;font-size:10px;background:#d9b25c;color:#2a1600;border-radius:999px;padding:0 6px;font-weight:900}.clMem small{font-size:12px;color:#cfc3a6}
+.clMem>div:has(button){grid-template-columns:26px 1fr auto auto auto}
 </style>
 </head>
 <body>
@@ -1328,7 +1344,7 @@ $('bonusBtn').onclick=lobbyBonus;$('promoBtn').onclick=lobbyBonus;$('nBonus').on
 $('machines').onclick=e=>{const f=e.target.closest('[data-f]');if(f){e.stopPropagation();const i=+f.dataset.f;S.favs=S.favs||[];S.favs=S.favs.includes(i)?S.favs.filter(x=>x!==i):[...S.favs,i];save();snd(880);lobby();return}const c=e.target.closest('.mcard');if(c&&!c.disabled)roomPick(+c.dataset.i)};
 $('lTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;lTab=b.dataset.t;[...$('lTabs').children].forEach(x=>x.classList.toggle('on',x===b));lobby()};
 $('nLobby').onclick=()=>{lTab='all';[...$('lTabs').children].forEach((x,i)=>x.classList.toggle('on',i===0));lobby();scrollTo({top:0,behavior:'smooth'})};
-$('nFriends').onclick=()=>toast('Rooms with friends are coming soon');
+$('nFriends').onclick=()=>openClubs();
 
 /* ===== Rewards ===== */
 const MPOOL=[
@@ -1363,7 +1379,8 @@ function chestSvg(t,open){return `<img class="chImg" src="assets/${open?'ch-open
 }
 function chestSvgOld(t,open){const c=CHEST[t].c;return `<svg viewBox="0 0 64 56"><defs><linearGradient id="cg${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="#5a3a10"/></linearGradient></defs>${open?`<path d="M8 22 L14 6 H50 L56 22Z" fill="#2a1a0c" stroke="url(#cg${t})" stroke-width="2.5"/><circle cx="32" cy="22" r="14" fill="#ffd23d" opacity=".45"/>`:`<path d="M8 24 Q8 8 32 8 Q56 8 56 24Z" fill="#2a1a0c" stroke="url(#cg${t})" stroke-width="2.5"/>`}<rect x="8" y="24" width="48" height="26" rx="3" fill="#2a1a0c" stroke="url(#cg${t})" stroke-width="2.5"/><rect x="8" y="30" width="48" height="4" fill="url(#cg${t})"/><rect x="27" y="26" width="10" height="13" rx="2" fill="url(#cg${t})"/><circle cx="32" cy="33" r="2" fill="#2a1a0c"/></svg>`}
 let rwTab='m';
-function openRewards(){rwState();document.getElementById('rwOv')?.remove();const ov=document.createElement('div');ov.id='rwOv';ov.className='shopOv';document.body.appendChild(ov);
+function openCollections(){rwTab='k';openRewards(true)}
+function openRewards(onlyColl){if(!onlyColl&&rwTab==='k')rwTab='m';rwState();document.getElementById('rwOv')?.remove();const ov=document.createElement('div');ov.id='rwOv';ov.className='shopOv';document.body.appendChild(ov);
   const draw=()=>{const W=S.rw,now=Date.now();let body='';
     if(rwTab==='m'){const all=W.m.every(m=>m.cl);
       body=`<div class="rwMH"><img src="assets/rw-scroll.webp" alt=""><p class="rwLead">New missions every day. Each one gives chips, Lumens and a Bronze chest.</p></div>`+W.m.map((m,i)=>`<div class="rwM ${m.done?'dn':''}"><div class="rwMt"><b>${m.t}</b><div class="radBar"><i style="width:${Math.min(100,m.p/m.goal*100)}%"></i></div><small>${m.k==='wager'?short(m.p)+' / '+short(m.goal):m.p+' / '+m.goal}</small></div>${m.cl?'<span class="rwOk">✓</span>':`<button class="pkB" data-mc="${i}" ${m.done?'':'disabled'}>Claim</button>`}</div>`).join('')+
@@ -1372,7 +1389,7 @@ function openRewards(){rwState();document.getElementById('rwOv')?.remove();const
       return `<div class="rwC ${rdy?'rdy':''}" style="--c:${C.c}">${chestSvg(c.t)}<b>${C.n}</b>${rdy?`<button class="pkB" data-op="${i}">Open</button>`:`<small>${h}h ${mm}m</small><button class="pkB sm" data-now="${i}">Open · ${C.cost} ✦</button>`}</div>`}).join('')+`</div><p class="rwSmall">You have ${Math.floor(S.lumens||0).toLocaleString('en-US')} Lumens. Using Lumens lowers your Radiance glow.</p>`}
     else if(rwTab==='k'){body=`<p class="rwLead">Find collectibles in chests. Complete a set for ${short(25e6)} chips and a gold badge.</p>`+Object.entries(COLL).map(([k,c])=>{const own=W.coll[k],n=own.filter(x=>x>0).length;return `<div class="rwSetBox ${W.sets[k]?'full':''}"><div class="rwSetH"><b>${W.sets[k]?'<img class="rwBdg" src="assets/rw-badge.webp" alt="">':''}${c.n}</b><small>${n}/6${W.sets[k]?' · Complete ✓':''}</small></div><div class="rwItems">${c.it.map((it,i)=>`<div class="rwIt ${own[i]?'on':''}"><span><img src="assets/${c.ic[i]}.webp" alt=""></span><small>${it}</small>${own[i]>1?`<em>x${own[i]}</em>`:''}</div>`).join('')}</div></div>`}).join('')}
     else{body=`<p class="rwLead">Every level up gives you chips. Keep playing to reach the next one.</p>`+Array.from({length:8},(_,k)=>{const L=S.level+k;return `<div class="rwL ${k===0?'cur':''}"><span class="rwLs">${L}</span><b>Level ${L}${k===0?' · you are here':''}</b><em>${k===0?'':'+'+short(1e5*L)}</em></div>`}).join('')}
-    ov.innerHTML=`<div class="shp rwp"><button class="shX" aria-label="Close">✕</button><h2 class="shT">Rewards</h2><div class="rwTabs">${[['m','Missions'],['c','Chests'],['k','Collections'],['l','Levels']].map(([k,n])=>`<button data-t="${k}" class="${rwTab===k?'on':''}">${n}</button>`).join('')}</div><div class="rwBody">${body}</div></div>`;
+    ov.innerHTML=`<div class="shp rwp"><button class="shX" aria-label="Close">✕</button><h2 class="shT">${onlyColl?'Collections':'Rewards'}</h2><div class="rwTabs ${onlyColl?'hidden':''}" style="grid-template-columns:repeat(3,1fr)">${[['m','Missions'],['c','Chests'],['l','Levels']].map(([k,n])=>`<button data-t="${k}" class="${rwTab===k?'on':''}">${n}</button>`).join('')}</div><div class="rwBody">${body}</div></div>`;
     ov.querySelector('.shX').onclick=()=>{ov.remove();clearInterval(ov._t)}};
   ov.onclick=e=>{if(e.target===ov){ov.remove();clearInterval(ov._t);return}const W=S.rw;const t=e.target.closest('[data-t]');if(t){rwTab=t.dataset.t;draw();return}
     const mc=e.target.closest('[data-mc]');if(mc){const m=W.m[+mc.dataset.mc];if(!m.done||m.cl)return;m.cl=true;const c=freeAmt()*2;S.chips+=c;S.lumens=(S.lumens||0)+150;radPaint();giveChest('b');save();hud();chime();toast('+'+short(c)+' chips, +150 Lumens, Bronze chest');draw();rwDot();return}
@@ -1420,7 +1437,47 @@ radPaint();
 (function(){const fitEl=el=>{if(!el)return;el.style.fontSize='';const f=parseFloat(getComputedStyle(el).fontSize),r=document.createRange();r.selectNodeContents(el);const tw=r.getBoundingClientRect().width,cs=getComputedStyle(el),aw=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-6;if(tw>aw&&aw>0)el.style.fontSize=Math.max(7,f*aw/tw)+'px'};
 ['chipTxt','bonusBtn','promoBtn'].forEach(id=>{const el=$(id);if(!el)return;const go=()=>requestAnimationFrame(()=>fitEl(el));new MutationObserver(go).observe(el,{childList:true,characterData:true,subtree:true});addEventListener('resize',go);setTimeout(go,60);document.fonts&&document.fonts.ready.then(go)})})();
 
-$('nTrophy').onclick=()=>toast('Ranking is coming soon');
+$('nTrophy').onclick=()=>openCollections();
+
+/* ===== Clubs ===== */
+const CBADGE=['co-sp0','co-sp1','co-sp2','co-sp3','co-sp4','co-sp5','co-cw0','co-cw1','co-cw2','co-cw3','co-cw4','co-cw5','co-tf0','co-tf1','co-tf2','co-tf3','co-tf4','co-tf5'];
+let CL={tok:null,info:null,tab:'home',sub:null},clubAcc=0,clubT=0;
+function clubReport(bet){clubAcc+=bet;clearTimeout(clubT);clubT=setTimeout(async()=>{const b=clubAcc;clubAcc=0;try{let t=null;try{t=localStorage.getItem('lumora.token')}catch(e){}if(!t||!window.SB&&typeof SB==='undefined')return;if(!SB)return;await rpc('lumora_club_report',{p_token:t,p_bet:Math.min(b,5e8)})}catch(e){}},4000)}
+const cErr=m=>({already_in_club:'You are already in a club.',bad_name:'Club name must be 3–20 characters.',no_chips:'You need 1M chips to start a club.',name_taken:'That name is taken.',club_full:'This club is full (30 members).',not_reached:'Your club has not reached the weekly goal yet.',claimed:'You already claimed this week.',play_first:'Play at least one spin this week to claim.',slow_down:'Slow down a little.'}[m]||m);
+async function openClubs(){document.getElementById('clOv')?.remove();const ov=document.createElement('div');ov.id='clOv';ov.className='shopOv';ov.innerHTML='<div class="shp clp"><p class="clLoad">Loading clubs…</p></div>';document.body.appendChild(ov);
+  const close=()=>{ov.remove();clearInterval(ov._t)};ov.addEventListener('click',e=>{if(e.target===ov)close()});
+  try{CL.tok=await ensureAuth();await clLoad();clDraw(ov,close);ov._t=setInterval(async()=>{if(CL.info&&CL.info.club&&CL.tab==='chat'){await clLoad();clDraw(ov,close)}},6000)}
+  catch(e){ov.querySelector('.shp').innerHTML=`<button class="shX">✕</button><h2 class="shT">Clubs</h2><p class="clLoad">${/fetch|network|Failed|script/i.test(e.message)?'Clubs work in the online version of Lumora.':cErr(e.message)}</p>`;ov.querySelector('.shX').onclick=close}}
+async function clLoad(){CL.info=await rpc('lumora_club_info',{p_token:CL.tok})}
+function clDraw(ov,close){const I=CL.info,box=ov.querySelector('.shp');let h='';
+  if(!I.club){
+    if(CL.sub==='create'){h=`<h3 class="shH">Start a club</h3><label class="clL">Name<input id="clN" maxlength="20" placeholder="Club name"></label><label class="clL">Description<input id="clD" maxlength="120" placeholder="What is your club about?"></label><p class="clL">Choose a badge</p><div class="clBadges">${CBADGE.map((b,i)=>`<button data-b="${i}" class="${i===(CL.badge||0)?'on':''}"><img src="assets/${b}.webp" alt=""></button>`).join('')}</div><p class="rwSmall">Starting a club costs 1M chips.</p><div class="clRow"><button class="pkB alt" data-a="back">Back</button><button class="pkB" data-a="mk">Create club</button></div>`}
+    else{h=`<p class="rwLead">Join a club to chat together, play towards a weekly goal and all collect the club bonus.</p><div class="clRow"><input id="clQ" placeholder="Search clubs" value="${esc(CL.q||'')}"><button class="pkB sm" data-a="find">Search</button></div><div id="clList" class="clList"><p class="clLoad">Loading…</p></div><button class="pkB wide" data-a="new">Start your own club</button>`}
+  }else{const c=I.club,pct=Math.min(100,c.week_pts/I.target*100),me=I.me,done=c.week_pts>=I.target,cl=me.claimed_week===c.week;
+    h=`<div class="clHead"><img src="assets/${CBADGE[c.badge]||CBADGE[0]}.webp" alt=""><div><b>${esc(c.name)}</b><small>Level ${c.level} · ${I.members.length}/30 members</small>${c.descr?`<em>${esc(c.descr)}</em>`:''}</div></div>
+    <div class="rwTabs" style="grid-template-columns:repeat(3,1fr)">${[['home','Goal'],['chat','Chat'],['mem','Members']].map(([k,n])=>`<button data-t="${k}" class="${CL.tab===k?'on':''}">${n}</button>`).join('')}</div>`;
+    if(CL.tab==='home')h+=`<div class="clGoal"><small>WEEKLY CLUB GOAL</small><b>${short(c.week_pts)} / ${short(I.target)} points</b><div class="radBar"><i style="width:${pct}%"></i></div><p>Every 1,000 chips any member bets = 1 point. Reach the goal together and every member who played this week collects <b>${short(I.reward)}</b> chips. The club also goes up a level next week.</p>${done?(cl?'<span class="rwOk wide">✓ Bonus collected</span>':'<button class="pkB wide" data-a="claim">Collect club bonus</button>'):''}<p class="rwSmall">Your points this week: ${short(me.week_pts)}</p></div>`;
+    else if(CL.tab==='chat')h+=`<div class="clChat" id="clChat">${I.msgs.map(m=>`<p class="${m.name==='Club'?'sys':''}"><b>${esc(m.name||'')}</b> ${esc(m.text)}</p>`).join('')||'<p class="sys">No messages yet. Say hi!</p>'}</div><form class="clRow" id="clF"><input id="clM" maxlength="140" placeholder="Message your club…" autocomplete="off"><button class="pkB sm">Send</button></form>`;
+    else h+=`<div class="clMem">${I.members.map((m,i)=>`<div><span>${i+1}</span><b>${esc(m.name)}</b>${m.role==='owner'?'<em>Owner</em>':''}<small>${short(m.pts)} pts</small>${me.role==='owner'&&m.role!=='owner'?`<button class="pkB sm alt" data-k="${m.id}">Remove</button>`:''}</div>`).join('')}</div><button class="pkB wide alt" data-a="leave">Leave club</button>`;
+  }
+  box.innerHTML=`<button class="shX" aria-label="Close">✕</button><h2 class="shT">Clubs</h2>${h}`;box.querySelector('.shX').onclick=close;
+  const chat=box.querySelector('#clChat');if(chat)chat.scrollTop=chat.scrollHeight;
+  if(!I.club&&CL.sub!=='create')clSearch(box);
+  const f=box.querySelector('#clF');if(f)f.onsubmit=async e=>{e.preventDefault();const v=$('clM').value.trim();if(!v)return;try{await rpc('lumora_club_chat',{p_token:CL.tok,p_text:v});await clLoad();clDraw(ov,close)}catch(er){toast(cErr(er.message))}};
+  box.onclick=async e=>{const t=e.target.closest('[data-t]');if(t){CL.tab=t.dataset.t;clDraw(ov,close);return}
+    const b=e.target.closest('[data-b]');if(b){CL.badge=+b.dataset.b;box.querySelectorAll('.clBadges button').forEach(x=>x.classList.toggle('on',x===b));return}
+    const k=e.target.closest('[data-k]');if(k){try{await rpc('lumora_club_kick',{p_token:CL.tok,p_player:k.dataset.k});await clLoad();clDraw(ov,close)}catch(er){toast(cErr(er.message))}return}
+    const j=e.target.closest('[data-j]');if(j){try{await rpc('lumora_club_join',{p_token:CL.tok,p_club:+j.dataset.j});CL.tab='home';await clLoad();clDraw(ov,close);chime()}catch(er){toast(cErr(er.message))}return}
+    const a=e.target.closest('[data-a]');if(!a)return;const A=a.dataset.a;
+    try{if(A==='new'){CL.sub='create';clDraw(ov,close)}else if(A==='back'){CL.sub=null;clDraw(ov,close)}
+    else if(A==='find'){CL.q=$('clQ').value.trim();clSearch(box)}
+    else if(A==='mk'){await rpc('lumora_club_create',{p_token:CL.tok,p_name:$('clN').value,p_badge:CL.badge||0,p_desc:$('clD').value});CL.sub=null;CL.tab='home';await clLoad();clDraw(ov,close);chime();coins(20)}
+    else if(A==='claim'){const r=await rpc('lumora_club_claim',{p_token:CL.tok});await clLoad();clDraw(ov,close);chime();coins(40);toast('+'+short(r.amount)+' chips club bonus')}
+    else if(A==='leave'){if(!confirm('Leave this club?'))return;await rpc('lumora_club_leave',{p_token:CL.tok});await clLoad();clDraw(ov,close)}}
+    catch(er){toast(cErr(er.message))}}}
+async function clSearch(box){const L=box.querySelector('#clList');if(!L)return;try{const r=await rpc('lumora_club_list',{p_token:CL.tok,p_q:CL.q||''});
+  L.innerHTML=r.length?r.map(c=>`<div class="clItem"><img src="assets/${CBADGE[c.badge]||CBADGE[0]}.webp" alt=""><div><b>${esc(c.name)}</b><small>Level ${c.level} · ${c.members}/30</small>${c.descr?`<em>${esc(c.descr)}</em>`:''}</div><button class="pkB sm" data-j="${c.id}" ${c.members>=30?'disabled':''}>Join</button></div>`).join(''):'<p class="clLoad">No clubs yet. Start the first one!</p>'}catch(e){L.innerHTML='<p class="clLoad">'+cErr(e.message)+'</p>'}}
+
 $('nChest').onclick=()=>openRewards();
 $('lFace').onclick=()=>openProfile();
 $('helpBtn').onclick=()=>openHelp();
@@ -2143,7 +2200,7 @@ async function doSpin(){
   const grid=cm?cSpinGrid():spinGrid(),res=cm?cEvaluate(grid,bet/nl):evaluate(grid,bet/nl),nk=cm?cKeys():0;
   await animateReels(grid,auto>0||free);
   if(nk)await placeKeys(nk);
-  const win=Math.round(res.total*(free?2:1));try{rwEvent({bet,win,scat:(res.wins.find(w=>w.scatter)||{}).n||0,slot:M[mi].name})}catch(e){}
+  const win=Math.round(res.total*(free?2:1));if(!free)clubReport(bet);try{rwEvent({bet,win,scat:(res.wins.find(w=>w.scatter)||{}).n||0,slot:M[mi].name})}catch(e){}
   if(free)fsWin+=win;
   const shown=res.wins.slice();if(res.trail)shown.push({cells:res.trail,trail:true,n:res.trail.length,amt:0});
   if(win>0)showWinBig(win,bet);if(win>=bet*100)S.stats.big=(S.stats.big||0)+1;
