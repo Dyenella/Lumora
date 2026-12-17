@@ -229,6 +229,33 @@ body.ingame .top{display:none}
 .coin{position:fixed;top:-40px;z-index:60;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#f4c542 45%,#b9851a);pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .box.wide{max-width:540px}
+.box.info{position:relative;display:flex;flex-direction:column;padding:16px 14px 12px;max-height:90vh;overflow:hidden;text-align:left}
+.box.info h2{text-align:center;font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;font-size:28px;margin-top:-4px}
+.iSub{text-align:center;margin:0 0 10px!important;color:#b9c6ff;font-size:13px}
+.iLogo{width:64px;display:block;margin:-6px auto 0;filter:drop-shadow(0 4px 8px #0008)}
+.iX{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;background:#0006;border:2px solid var(--gold);color:#fff;font-size:18px;z-index:2}
+.iTabs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding-bottom:6px;flex:none}
+.iTabs button{padding:7px 2px;border-radius:999px;background:#ffffff14;color:#dbe4ff;font-weight:700;font-size:13px}
+.iTabs button.on{background:var(--gold);color:#3a2200}
+.iBody{overflow-y:auto;flex:1;min-height:0;padding:4px 2px 8px;-webkit-overflow-scrolling:touch}
+.iBody h3{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;color:var(--gold);font-size:19px;margin:14px 0 6px}
+.iLead{margin:6px 0 10px!important;font-size:14px}
+.iEx{background:#ffffff10;border-left:3px solid var(--gold);border-radius:8px;padding:8px 10px;font-size:13px;margin:10px 0!important;color:#dbe4ff}
+.iCard{display:flex;gap:10px;align-items:center;background:#ffffff10;border-radius:14px;padding:8px 10px;margin:6px 0}
+.iCard img,.iCoin{width:64px;flex:none}.iCard>div>b{display:block;font-size:16px}.iCard small{display:block;font-size:13px;color:#dbe4ff}.iCard em{display:block;font-style:normal;color:var(--gold);font-weight:700;font-size:13px;margin-top:3px}
+.iGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.iGrid>div{background:#ffffff10;border-radius:12px;padding:6px 4px;text-align:center;display:grid;justify-items:center}
+.iGrid img{width:52px;height:52px;object-fit:contain}.iGrid b{font-size:12px;margin:2px 0}.iGrid small{font-size:11.5px;color:#ffe27a;line-height:1.35}
+.iTbl{display:grid;gap:4px;margin:8px 0}
+.iTbl>div{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;background:#ffffff10;border-radius:10px;padding:6px 10px}
+.iTbl span{font-weight:700}.iTbl b{color:var(--gold);text-align:right}.iTbl i{grid-column:1/3;font-style:normal;font-size:12px;color:#b9c6ff;text-align:right}
+.iTbl .me,.iTbl .cmRow{border:1.5px solid var(--gold)}
+.iList{margin:4px 0 4px 18px;display:grid;gap:5px;font-size:14px}
+.iHero img{width:min(55%,200px);display:block;margin:0 auto;filter:drop-shadow(0 8px 14px #0009)}
+.iLines{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}
+.iLines>div{background:#ffffff10;border-radius:8px;padding:4px;text-align:center}.iLines small{font-size:10.5px;color:#b9c6ff}
+.iClose{flex:none;margin:8px auto 0;display:block}
+
 .board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:12px 0}
 .bf{aspect-ratio:1;border-radius:8px;background:#ffd0e4;color:#5a1838;font-weight:800;font-size:11px;display:grid;place-items:center;text-align:center;line-height:1.05;transition:transform .15s}
 .bf.s{background:#2fd27a;color:#fff}.bf.x{background:#ffd23d;color:#6a3300}
@@ -730,6 +757,7 @@ async function addXP(x){
 /* ---------- overlays ---------- */
 const box=$('ovBox');
 function openOv(html,wide){box.className='box'+(wide?' wide':'');box.innerHTML=html;$('ov').classList.remove('hidden')}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='ov'&&$('ovBox').classList.contains('info'))closeOv()});
 function closeOv(){$('ov').classList.add('hidden');box.className='box'}
 function modal(title,html,btn='OK'){
   return new Promise(res=>{
@@ -1388,10 +1416,38 @@ function coinmanShow(amount,who){
   });
 }
 function onlinePay(){
-  const lb=OL.bets[OL.bi]/10;const P=[[8,26,84],[9,31,105],[15,42,147],[18,52,178],[26,73,262],[37,105,367],[52,178,524],[89,262,891],[178,524,1782],[340,1000,3400],[0,0,0],[230,680,2300]];
-  openOv(`<h2>Summer Paradise</h2><p style="opacity:.7;margin-top:-6px">Coinman's Fortune</p><p>10 lines, left to right. The Wild Sun replaces everything except the Treasure Chest (Scatter).</p><div class="pt">
-   <div>${svg('@sp-scat')}<div><b>Treasure Chest</b><small>Scatter, counts anywhere. 3 = 5x bet · 4 = 25x · 5 = 100x. Everyone else in the room gets 20% of it. 6 scatters bring the Coinman: everyone in the room wins ${short(2.5e9)} (Normal), ${short(5e10)} (VIP) or ${short(2.5e12)} (Ultra VIP). The Coinman visits Lumora at most once a day.</small></div></div>
-   ${[9,11,8,7,6,5,4,3,2,1,0].map(s=>`<div>${svg(OSYMS[s])}<div><b>${ONAMES[s]}</b><small>3x ${short(P[s][0]*lb)} · 4x ${short(P[s][1]*lb)} · 5x ${short(P[s][2]*lb)}</small></div></div>`).join('')}</div>`,'Close');
+  const bet=OL.bets[OL.bi],lb=bet/10;const P=[[8,26,84],[9,31,105],[15,42,147],[18,52,178],[26,73,262],[37,105,367],[52,178,524],[89,262,891],[178,524,1782],[340,1000,3400],[0,0,0],[230,680,2300]];
+  const cm={n:2.5e9,v:5e10,u:2.5e12},rn={n:'Normal',v:'VIP',u:'Ultra VIP'};
+  const mini=L=>`<svg viewBox="0 0 50 30">${[0,1,2,3,4].map(c=>[0,1,2].map(r=>`<rect x="${c*10+1}" y="${r*10+1}" width="8" height="8" rx="2" fill="${L[c]===r?'#ffd23d':'#ffffff22'}"/>`).join('')).join('')}<polyline points="${L.map((r,c)=>`${c*10+5},${r*10+5}`).join(' ')}" fill="none" stroke="#ffd23d" stroke-width="1.6"/></svg>`;
+  const tabs={
+   sym:`<p class="iLead">Get 3, 4 or 5 of the same symbol on a line, starting from the <b>left reel</b>. Prizes below are for your current bet of <b>${fmt(bet)}</b>.</p>
+    <div class="iCard wildC">${svg('@sp-wild')}<div><b>Wild Sun</b><small>Stands in for every symbol except the Treasure Chest. Wilds on their own also pay:</small><em>3× ${short(P[9][0]*lb)} · 4× ${short(P[9][1]*lb)} · 5× ${short(P[9][2]*lb)}</em></div></div>
+    <div class="iGrid">${[11,8,7,6,5,4,3,2,1,0].map(x=>`<div>${svg(OSYMS[x])}<b>${ONAMES[x]}</b><small>3× ${short(P[x][0]*lb)}</small><small>4× ${short(P[x][1]*lb)}</small><small>5× ${short(P[x][2]*lb)}</small></div>`).join('')}</div>`,
+   sc:`<div class="iCard">${svg('@sp-scat')}<div><b>Treasure Chest = Scatter</b><small>Counts <b>anywhere</b> on the reels. It does not need a line.</small></div></div>
+    <div class="iTbl"><div><span>3 chests</span><b>5× bet</b><i>${short(bet*5)}</i></div><div><span>4 chests</span><b>25× bet</b><i>${short(bet*25)}</i></div><div><span>5 chests</span><b>100× bet</b><i>${short(bet*100)}</i></div><div class="cmRow"><span>6+ chests</span><b>The Coinman!</b><i>see Coinman tab</i></div></div>
+    <h3>Sharing at the table</h3>
+    <ul class="iList"><li>You always get your <b>full</b> scatter prize.</li><li>On top of that, <b>every other player</b> at your table gets a bonus of <b>20%</b> of your prize. Nothing is taken from you.</li><li>When someone else hits scatters, <b>you</b> get 20% of their prize.</li><li>You only share while you sit at the table. More players = more chances to get a share.</li></ul>
+    <p class="iEx">Example: you bet 1M and hit 4 chests. You win 25M, and each other player at the table gets 5M.</p>`,
+   cm:`<div class="iHero"><img src="assets/coinman.webp" alt=""></div>
+    <h3>How the Coinman comes</h3>
+    <ul class="iList"><li>Land <b>6 or more Treasure Chests</b> in one spin.</li><li>The Coinman visits your table and <b>everyone</b> sitting there wins, the player who spun included.</li><li>All Lumora players see a message that the Coinman visited your room.</li></ul>
+    <h3>What everyone wins</h3>
+    <div class="iTbl">${['n','v','u'].map(k=>`<div${k===OL.rtype?' class="me"':''}><span>${rn[k]} rooms</span><b>${short(cm[k])}</b><i>${k===OL.rtype?'this room':''}</i></div>`).join('')}</div>
+    <p class="iEx">The Coinman prize is the same for every player at the table, whatever they bet. He is very rare: the Coinman visits Lumora at most once a day.</p>`,
+   ln:`<p class="iLead">10 fixed lines. A win counts from the <b>left reel</b> to the right, with no gaps. Only the best win on each line pays; wins on different lines add up.</p>
+    <div class="iLines">${OLINES.map((L,k)=>`<div>${mini(L)}<small>Line ${k+1}</small></div>`).join('')}</div>
+    <p class="iEx">Your total bet is split over the 10 lines. Free spins use the bet you had when you got them.</p>`,
+   ch:`<div class="iCard"><div class="iCoin">${coinTok}</div><div><b>Gold coins</b><small>Every spin has the same small chance to find a gold coin, at any bet.</small></div></div>
+    <ul class="iList"><li>Collect <b>3 coins</b> and you get a <b>cheque</b> automatically.</li><li>The cheque is worth <b>50× your average bet</b> on the spins where you found the 3 coins.</li><li>Your coins are kept, also when you change room.</li></ul>
+    <h3>Using cheques</h3>
+    <ul class="iList"><li>Tap <b>Cheques</b> to cash one in for chips.</li><li>Or give cheques away: tap a player and choose <b>Send gift → Cheques</b>, or give to the whole table. You choose how many.</li><li>Only cheques you collected yourself can be given.</li></ul>`};
+  const names={sym:'Symbols',sc:'Scatters',cm:'Coinman',ln:'Lines',ch:'Cheques'};
+  openOv(`<button class="iX" id="iX" aria-label="Close">✕</button><img class="iLogo" src="assets/sp-wild.webp" alt=""><h2>Summer Paradise</h2><p class="iSub">Coinman's Fortune · how to play</p>
+   <div class="iTabs">${Object.keys(names).map((k,i)=>`<button data-t="${k}"${i?'':' class="on"'}>${names[k]}</button>`).join('')}</div>
+   <div class="iBody" id="iBody">${tabs.sym}</div><button class="ok iClose" id="iClose">Close</button>`,true);
+  $('ovBox').classList.add('info');
+  $('iX').onclick=$('iClose').onclick=closeOv;
+  $('ovBox').querySelectorAll('.iTabs button').forEach(b=>b.onclick=()=>{$('ovBox').querySelectorAll('.iTabs button').forEach(x=>x.classList.toggle('on',x===b));$('iBody').innerHTML=tabs[b.dataset.t];$('iBody').scrollTop=0});
 }
 async function leaveOnline(){if(OL&&OL.busy)return;try{await rpc('lumora_leave',{p_token:OL.tok})}catch(e){}OL=null;$('on').remove()}
 
