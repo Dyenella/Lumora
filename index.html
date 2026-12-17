@@ -438,6 +438,10 @@ button:disabled{opacity:.45;cursor:default}
 body[data-rad="1"] .xpRing,body[data-rad="2"] .xpRing,body[data-rad="3"] .xpRing,body[data-rad="4"] .xpRing,body[data-rad="5"] .xpRing,body[data-rad="6"] .xpRing{box-shadow:0 0 0 2px #8a5a12,0 0 12px var(--rad),0 0 26px var(--rad)!important;animation:radGlow 2.6s ease-in-out infinite}
 body[data-rad="1"] #lobby .lstage .prof,body[data-rad="2"] #lobby .lstage .prof,body[data-rad="3"] #lobby .lstage .prof,body[data-rad="4"] #lobby .lstage .prof,body[data-rad="5"] #lobby .lstage .prof,body[data-rad="6"] #lobby .lstage .prof{border-radius:50%;box-shadow:0 0 14px var(--rad),0 0 30px var(--rad)!important;animation:radGlow 2.6s ease-in-out infinite}
 @keyframes radGlow{50%{filter:brightness(1.25)}}
+.flyC{position:fixed;left:0;top:0;width:54px;z-index:120;pointer-events:none;filter:drop-shadow(0 0 10px #ffd23d) drop-shadow(0 4px 6px #0008)}
+.coinHit{animation:coinHit .6s ease}
+@keyframes coinHit{30%{transform:translate(-50%,-50%) scale(1.15);filter:drop-shadow(0 0 16px #ffd23d)}}
+.sFace.coinHit{animation:coinHitF .6s ease}@keyframes coinHitF{30%{transform:scale(1.12);filter:drop-shadow(0 0 16px #ffd23d)}}
 </style>
 </head>
 <body>
@@ -1788,6 +1792,17 @@ async function refreshGifts(){
   OL.gifts={};(data||[]).forEach(g=>{if(OL.blocks.has(g.from_id))return;const o=OL.gifts[g.to_id]=OL.gifts[g.to_id]||{};o[g.kind]=(o[g.kind]||0)+1});
   Object.entries(OL.seatsBy).forEach(([i,r])=>{const el=$('gb'+i);if(!el)return;const g=OL.gifts[r.player_id]||{};el.innerHTML=Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,n])=>`<span class="gi g-${k}">${GIFTI[k]}${n>1?'<em>'+n+'</em>':''}</span>`).join('')});
 }
+function flyCoins(src){try{
+  const me=document.querySelector('.sFace')||document.querySelector('.onl .bottom .me');
+  const from=src===OL.seat?me:$('seat'+src);if(!from)return;
+  const tg=[...document.querySelectorAll('#onSeats .seat[data-p]')].filter(e=>e!==from);if(src!==OL.seat&&me)tg.push(me);
+  const fr=from.getBoundingClientRect(),fx=fr.left+fr.width/2,fy=fr.top+fr.height/2;
+  tg.forEach((t,ti)=>{const r=t.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2;
+    for(let k=0;k<3;k++){const c=document.createElement('img');c.src='assets/sp-fly.webp';c.className='flyC';document.body.appendChild(c);
+      const mx=(fx+tx)/2+(k-1)*30,my=Math.min(fy,ty)-90-k*14,d=900+k*120;
+      const an=c.animate([{transform:`translate(${fx}px,${fy}px) translate(-50%,-50%) scale(.4) rotate(0deg)`,opacity:0},{transform:`translate(${fx}px,${fy}px) translate(-50%,-50%) scale(1) rotate(-20deg)`,opacity:1,offset:.12},{transform:`translate(${mx}px,${my}px) translate(-50%,-50%) scale(1.15) rotate(90deg)`,offset:.55},{transform:`translate(${tx}px,${ty}px) translate(-50%,-50%) scale(.6) rotate(200deg)`,opacity:1,offset:.95},{transform:`translate(${tx}px,${ty}px) translate(-50%,-50%) scale(.2)`,opacity:0}],{duration:d,delay:ti*90+k*110,easing:'cubic-bezier(.45,.05,.4,1)',fill:'both'});
+      an.onfinish=()=>{c.remove();if(k===2){t.classList.remove('coinHit');void t.offsetWidth;t.classList.add('coinHit');snd(1320,.08,'triangle',.05)}}}})
+}catch(e){}}
 function glow(seat,kind){const e=seat===OL?.seat?document.querySelector('.onl .bottom .me'):$('seat'+seat);if(!e)return;e.classList.remove('g-spin','g-small','g-big');void e.offsetWidth;if(kind)e.classList.add('g-'+kind);clearTimeout(e._gt);e._gt=setTimeout(()=>e.classList.remove('g-spin','g-small','g-big'),kind==='big'?6000:kind==='small'?2500:1800)}
 function coinFly(cell){return new Promise(res=>{const t=document.createElement('span');t.className='key coinT';t.innerHTML=coinTok+'<em>+1</em>';cell.appendChild(t);snd(1320,.12,'triangle',.07);setTimeout(()=>{const slots=$('coinSlots');const target=slots?slots.children[Math.min(OL.coins,2)]||slots:$('onBal');const a=t.getBoundingClientRect(),b=target.getBoundingClientRect();const f=document.createElement('div');f.className='flyKey';f.innerHTML=coinTok;f.style.left=(a.left+a.width/2-26)+'px';f.style.top=(a.top+a.height/2-26)+'px';document.body.appendChild(f);const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);const an=f.animate([{transform:'translate(0,0) scale(1.4)'},{transform:`translate(${dx*.4}px,${dy*.4-70}px) scale(1.1) rotate(200deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.4) rotate(360deg)`}],{duration:800,easing:'ease-in-out'});an.onfinish=()=>{f.remove();res()}},600)})}
 async function sendChat(t){t=(t||'').trim();if(!t)return;try{await rpc('lumora_chat',{p_token:OL.tok,p_text:t})}catch(e){toast(e.message==='slow_down'?'Slow down a little':'Message not sent')}}
@@ -1856,7 +1871,7 @@ async function onRoomEvent(e){
   if(e.kind==='spin'){
     if(p.state){OL.room.state=p.state;onMode()}
     if(p.player===OL.meId)return;
-    glow(p.seat,p.coinman||p.scatter_prize||p.win>=OL.bets[0]*30?'big':p.win>0?'small':'spin');if(p.win>0){const w=$('seat'+p.seat)?.querySelector('.wt');if(w){const r=OL.seatsBy[p.seat];if(r){r.won_today=(+r.won_today||0)+p.win;w.textContent=short(r.won_today)}}}
+    if(p.scatter_prize)flyCoins(p.seat);glow(p.seat,p.coinman||p.scatter_prize||p.win>=OL.bets[0]*30?'big':p.win>0?'small':'spin');if(p.win>0){const w=$('seat'+p.seat)?.querySelector('.wt');if(w){const r=OL.seatsBy[p.seat];if(r){r.won_today=(+r.won_today||0)+p.win;w.textContent=short(r.won_today)}}}
     if(p.share>0){OL.chips+=p.share;onHud();chime();coins(16);onLog('<b>'+esc(p.name)+'</b> hit '+p.scatters+' scatters: you get <b>+'+short(p.share)+'</b>!');toast('+'+short(p.share)+' from '+p.name+'\u2019s scatters')}
     else if(p.win>=OL.bets[0]*20)onLog('<b>'+esc(p.name)+'</b> won '+short(p.win));
     if(p.mode&&p.mode.event)modeEvent(p.mode,false);
@@ -1899,7 +1914,7 @@ async function onSpin(){
   if($('onWinTxt'))$('onWinTxt').textContent=fmt(r.total||0);$('onMsg').innerHTML=r.scatter_prize?`<b>+${short(r.scatter_prize)}</b><span>everyone else gets ${short(r.share)}</span>`:r.total>0?`<b>+${short(r.total)}</b>`:'<span>No win – spin again</span>';
   glow(OL.seat,r.coinman||r.scatter_prize||r.total>=bet*15?'big':r.total>0?'small':'');
   if(r.coin_cell>=0){await coinFly(cellAt2(Math.floor(r.coin_cell/3),r.coin_cell%3));OL.coins=r.coins;OL.cheques=r.cheques;onHud();if(r.cheque){fanfare();coins(30);onLog('You earned a <b>'+short(r.cheque)+' cheque</b>!');await modal('Cheque earned!',chequeArt(r.cheque)+'<p>3 gold coins collected. Find it under Cheques: cash it in or give it away.</p>','Great')}}
-  if(r.scatter_prize){onLog('You hit <b>'+r.scatters+' scatters</b>: +'+short(r.scatter_prize)+' and the room gets '+short(r.share)+' each!');coins(24)}
+  if(r.scatter_prize){flyCoins(OL.seat);onLog('You hit <b>'+r.scatters+' scatters</b>: +'+short(r.scatter_prize)+' and the room gets '+short(r.share)+' each!');coins(24)}
   if(r.mode&&r.mode.event){modeEvent(r.mode,true);if(r.mode.event!=='team_full')OL.free=r.free_spins}
   if(r.coinman){await coinmanShow(r.coinman,OL.me)}
   if(r.jackpot>0){onLog('<b>JACKPOT!</b> You won '+short(r.jackpot)+'!');fanfare();coins(60);await bigWin(r.jackpot,bet)}
