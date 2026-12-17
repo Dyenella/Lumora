@@ -198,6 +198,74 @@ button:disabled{opacity:.45;cursor:default}
 .bottom .spin small{color:#2a1600!important;font-family:Georgia,serif!important}
 @keyframes spinBreath{50%{box-shadow:0 5px 0 #5a3a08,0 0 0 2px #8a5a12,0 0 22px #ffd23daa,0 10px 18px #0008}}
 .xpRing .face{border-color:#0c0c0c!important}
+
+/* ===== stage: exact user mockup ===== */
+.onl{display:grid!important;place-items:center!important;padding:0!important;background:#1a1008!important;overflow:hidden!important}
+.onl::before{content:"";position:fixed;inset:-40px;background:url(assets/sp-room.webp) center/cover;filter:blur(22px) brightness(.55);z-index:0}
+.stage{position:relative;z-index:1;container-type:size;aspect-ratio:898/1752;height:min(100dvh,calc(100vw*1752/898));width:auto;max-width:100vw!important;margin:0!important;background:url(assets/sp-room.webp) 0 0/100% 100% no-repeat;overflow:visible}
+.stage>*{position:absolute!important;margin:0!important;max-width:none!important}
+.stage .spk{inset:0;width:100%;height:42%;z-index:0}
+.hit{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important;cursor:pointer;z-index:3}
+.hit.round{border-radius:50%}.hit.pill{border-radius:999px}
+.hit:active{background:radial-gradient(#ffffff30,transparent 70%)!important}
+.hit .dot2{position:absolute;top:4%;right:4%}
+.onMenuW{z-index:30}.onMenuW .onMenu{top:6px!important;left:0!important;font-size:14px}
+/* seats: 5 circles */
+.sSeats{left:0;top:0;width:100%;height:100%;display:block!important;pointer-events:none;z-index:2}
+.stage .sSeats>.seat{position:absolute!important;width:11.14%!important;height:5.71%!important;transform:translate(-50%,-50%)!important;top:15.87%!important;pointer-events:auto;margin:0!important;animation:none!important;display:grid!important;place-items:center!important;padding:0!important;background:none!important;border:0!important;align-self:auto!important}
+.sSeats>.seat:nth-child(1){left:19.27%}.sSeats>.seat:nth-child(2){left:34.63%}.sSeats>.seat:nth-child(3){left:50%}.sSeats>.seat:nth-child(4){left:65.26%}.sSeats>.seat:nth-child(5){left:80.51%}
+.stage .sSeats .seat .ring{position:absolute!important;inset:0;width:100%!important;max-width:none!important;height:100%!important;aspect-ratio:auto!important;padding:0!important;background:none!important;box-shadow:none!important;animation:none!important}
+.stage .sSeats .seat .face{width:100%!important;height:100%!important;border-radius:50%;background:transparent!important;display:grid!important;place-items:center!important;align-content:center!important;border:0!important;font-family:Georgia,serif;color:#fff;font-size:5cqw}
+.sSeats .seat small,.sSeats .seat .glow{display:none!important}
+.stage .sSeats .seat.empty .face{justify-items:center!important}
+.sSeats .seat.empty .face::before{content:"+";font-size:6.4cqw;line-height:.9;color:#fff;font-weight:300}
+.sSeats .seat.empty .face::after{content:"Invite";font-size:3.1cqw;color:#fff;font-family:Georgia,"Times New Roman",serif}
+.sSeats .seat .gb{transform:scale(.8);top:-4%;right:-4%}
+/* jackpot number */
+.sJp{display:grid;place-items:center;overflow:hidden;z-index:2}
+.sJp b{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:7.4cqw;line-height:1;background:linear-gradient(#fff8d6,#f6d77e 40%,#c9902a 75%,#f8e3a0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .3cqw 0 #1a0f00)}
+.sJp.bump b{animation:jpBump .5s ease}
+.sJp .jpShine{position:absolute;inset:0}
+/* reels */
+.stage .sReels{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:1.6cqw!important;overflow:hidden;z-index:1}
+.stage .sReels .reels{width:100%;height:100%;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;gap:0!important}
+.stage .sReels .reel{aspect-ratio:auto!important;height:100%;border:0!important;box-shadow:none!important}
+.stage .sReels .cell{aspect-ratio:172.8/228!important;padding:12%!important;background:none!important;border:0!important;box-shadow:none!important}
+.sReels .cell img{filter:drop-shadow(0 1cqw 1cqw #000a)}
+.sReels #onMsg{display:none!important}
+/* win plate */
+.sWin{display:flex;justify-content:center;align-items:center;gap:1.2cqw;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:3.9cqw;color:#f1d08a;letter-spacing:.03em;z-index:2;white-space:nowrap}
+.sWin b{color:#f8e6b0}
+/* chat */
+.sChat{left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.sChat>*{position:absolute;pointer-events:auto}
+.sChat input{background:transparent;border:0;outline:0;color:#fff;font:italic 3.9cqw Georgia,serif;padding:0 2cqw}
+.sChat input::placeholder{color:#c9c2b4}
+.stage .chatPop{left:3%!important;right:3%!important;width:auto!important;bottom:20%!important;top:auto!important;z-index:40}
+/* bottom */
+.sFace{border-radius:50%;overflow:hidden;display:grid;place-items:center;z-index:2}
+.sFace img,.sFace svg{width:100%;height:100%;object-fit:cover}
+.sLvl{display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:2.6cqw;color:#3a2200;padding-top:.3cqw;z-index:3}
+.sBal,.sBet{display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#f6dc98;text-shadow:0 .3cqw 0 #000;z-index:2;white-space:nowrap}
+.sBal{font-size:5cqw;justify-items:start}.sBet{font-size:5cqw}
+.sSpin{background:transparent!important;border:0!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;animation:none!important;border-radius:999px!important;z-index:3}
+.sSpin small{color:transparent!important}
+.sSpin:active{background:radial-gradient(#ffffff40,transparent 70%)!important}
+.sSpin.auto,.sSpin:disabled.free{background:radial-gradient(ellipse at 50% 25%,#fff6cf,#f4cf6a 35%,#c9902a 70%,#8a5a12)!important;color:#2a1600!important;font-family:Georgia,serif!important;font-size:7cqw!important}
+.sSpin.auto small{color:#2a1600!important;font-size:2.6cqw!important}
+.sSpin:disabled{filter:brightness(.85)}
+
+.stage .sSeats>.seat.st{display:block!important}
+.stage .seat.st .sf{position:absolute;inset:6%;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#3a332b,#111)}
+.stage .seat.st .sf .ini{font-family:Georgia,serif;font-weight:700;font-size:5.4cqw;color:#f6dc98}
+.stage .seat.st .glow{position:absolute;inset:0;border-radius:50%}
+.stage .invT{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:Georgia,"Times New Roman",serif;line-height:1}
+.stage .invT b{font-weight:300;font-size:6.6cqw;line-height:.85}
+.stage .invT small{font-size:3cqw;margin-top:.4cqw}
+.stage .sJp b{font-size:6.5cqw!important}
+.stage #onSeats.sSeats{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;padding:0!important;display:block!important;gap:0!important}
+.stage .seat.empty .invT small{display:block!important}
+.stage .invT small{background:none!important;border:0!important;padding:0!important;font-weight:400!important;color:#fff!important;font-family:Georgia,"Times New Roman",serif!important;font-size:3cqw!important;margin:0!important;position:static!important;max-width:none!important}
 </style>
 </head>
 <body>
@@ -1428,20 +1496,25 @@ async function openOnline(i,rtype){
 }
 function renderOnline(){
   const ov=$('on'),R=OL.room;
-  ov.innerHTML=`<div class="onTop"><div class="onMenuW"><button class="menuImg onMenuB2" id="onMenu" aria-label="Menu" aria-expanded="false"><img src="assets/sp-menu.webp" alt="Menu"><i id="frDot" class="dot2 hidden"></i></button>
-   <div class="onMenu hidden" id="onMenuL"><button id="onBack"><b class="iIc">‹</b>Leave room</button><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div>
-   <img class="spLogo" src="assets/sp-logo.webp" alt="Summer Paradise"><button class="shopImg" id="onShop" aria-label="Shop"><img src="assets/sp-shop.webp" alt="Shop"></button></div>
-  <div class="seats" id="onSeats"></div>
-  <div class="onGap"></div><div class="jpBar"><img class="jpBarImg" src="assets/sp-jpbar.webp" alt="Jackpot"><b id="onJp">–</b><i class="jpShine"></i><img class="jbFl l" src="assets/sp-flower.webp" alt=""><img class="jbFl r" src="assets/sp-flower.webp" alt=""></div><div class="spk" aria-hidden="true"><i style="left:0%;animation-delay:0.0s;animation-duration:6s"></i><i style="left:37%;animation-delay:0.7s;animation-duration:7s"></i><i style="left:74%;animation-delay:1.4s;animation-duration:8s"></i><i style="left:11%;animation-delay:2.1s;animation-duration:9s"></i><i style="left:48%;animation-delay:2.8s;animation-duration:10s"></i><i style="left:85%;animation-delay:3.5s;animation-duration:6s"></i><i style="left:22%;animation-delay:4.2s;animation-duration:7s"></i><i style="left:59%;animation-delay:4.9s;animation-duration:8s"></i><i style="left:96%;animation-delay:5.6s;animation-duration:9s"></i><i style="left:33%;animation-delay:0.3s;animation-duration:10s"></i><i style="left:70%;animation-delay:1.0s;animation-duration:6s"></i><i style="left:7%;animation-delay:1.7s;animation-duration:7s"></i><i style="left:44%;animation-delay:2.4s;animation-duration:8s"></i><i style="left:81%;animation-delay:3.1s;animation-duration:9s"></i></div>
-  <div class="modeBox" id="onMode"></div>
-  <div class="reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"><span>Scatters pay everyone in the room!</span></div></div>
-  <div class="winPlate"><span>WIN: <b id="onWinTxt">0</b></span></div>
-  <div class="onGap2"></div><form class="chatRow" id="onChatF2"><button type="button" class="chatIco2" id="chatBar" aria-label="Open chat"><svg viewBox="0 0 24 22" width="26"><path d="M4 2h16a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4H4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="none" stroke="#ffd23d" stroke-width="1.8"/><circle cx="7.5" cy="9.5" r="1.5" fill="#ffd23d"/><circle cx="12" cy="9.5" r="1.5" fill="#ffd23d"/><circle cx="16.5" cy="9.5" r="1.5" fill="#ffd23d"/></svg></button><span id="chatLast" hidden></span><input id="onChatI2" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="sendBtn" aria-label="Send"><svg viewBox="0 0 24 24" width="22"><path d="M3 11.5 21 3l-7 18-2.6-7.4z" fill="none" stroke="#ffd23d" stroke-width="1.8" stroke-linejoin="round"/><path d="M11.4 13.6 21 3" stroke="#ffd23d" stroke-width="1.8"/></svg></button></form>
-  <div class="chatPop hidden" id="chatPop"><div class="cpHead"><b>Chat options</b><button class="cpX" id="cpX" aria-label="Close chat">✕</button></div><div class="cpSeg"><button type="button" id="cpClub">Club Chat</button><button type="button" class="on">Slot Chat ✓</button></div><div id="onLog" class="chatLog"></div><small class="cpLbl">Quick replies</small><div class="quick">${QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="chatIn" id="onChatF"><input id="onChatI" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="cb gold">Send</button></form></div>
-  <div class="bottom"><div class="me"><span class="lvlStar">${S.level}</span><div class="ring xpRing" style="--p:${xpPct()}%"><div class="face">${faceHTML()}</div></div><b class="meWon" id="onWon">0</b></div>
-  <div class="balPill"><img class="bcoin" src="assets/ic-coins.webp" alt=""><b id="onBal">0</b><button class="plus" id="onAdd" aria-label="Shop">+</button></div>
-  <div class="betBox"><button class="rnd" id="onDown" aria-label="Lower bet">−</button><div class="betMid"><small>TOTAL BET</small><b id="onBet">0</b></div><button class="rnd" id="onUp" aria-label="Higher bet">+</button><small class="betLines">10 lines</small></div>
-  <button class="spin" id="onSpin">SPIN<small>hold = auto</small></button></div>`;
+  ov.innerHTML=`<div class="stage" id="stage">
+  <div class="spk" aria-hidden="true">${Array.from({length:12},(_,k)=>`<i style="left:${(k*37)%100}%;animation-delay:${(k*0.7)%6}s;animation-duration:${6+k%5}s"></i>`).join('')}</div>
+  <button class="hit round" id="onMenu" aria-label="Menu" aria-expanded="false" style="left:2.450%;top:2.169%;width:8.909%;height:4.566%"><i id="frDot" class="dot2 hidden"></i></button>
+  <div class="onMenuW" style="left:2.450%;top:6.735%;width:8.909%;height:0.114%"><div class="onMenu hidden" id="onMenuL"><button id="onBack"><b class="iIc">‹</b>Leave room</button><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div>
+  <button class="hit pill" id="onShop" aria-label="Shop" style="left:78.285%;top:2.740%;width:19.710%;height:3.425%"></button>
+  <div class="seats sSeats" id="onSeats"></div>
+  <div class="sJp" style="left:45.100%;top:31.564%;width:35.969%;height:4.110%"><b id="onJp">–</b><i class="jpShine"></i></div>
+  <div class="reelWrap sReels" style="left:2.004%;top:36.986%;width:96.214%;height:39.041%"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"></div></div>
+  <div class="sWin" style="left:33.408%;top:77.169%;width:33.185%;height:2.454%">WIN: <b id="onWinTxt">0</b></div>
+  <form class="sChat" id="onChatF2"><button type="button" class="hit round" id="chatBar" aria-label="Open chat" style="left:4.454%;top:80.879%;width:6.682%;height:3.425%"></button><span id="chatLast" hidden></span><input id="onChatI2" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off" style="left:13.808%;top:81.336%;width:73.608%;height:2.568%"><button class="hit round" aria-label="Send" style="left:88.196%;top:80.879%;width:6.682%;height:3.425%"></button></form>
+  ${''}<div class="chatPop hidden" id="chatPop"><div class="cpHead"><b>Chat options</b><button class="cpX" id="cpX" aria-label="Close chat">✕</button></div><div class="cpSeg"><button type="button" id="cpClub">Club Chat</button><button type="button" class="on">Slot Chat ✓</button></div><div id="onLog" class="chatLog"></div><small class="cpLbl">Quick replies</small><div class="quick">${QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="chatIn" id="onChatF"><input id="onChatI" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="cb gold">Send</button></form></div>
+  <div class="sFace" style="left:2.895%;top:87.386%;width:12.027%;height:6.164%">${faceHTML()}</div><b class="sLvl" style="left:12.249%;top:91.610%;width:4.454%;height:2.283%">${S.level}</b><b class="meWon" id="onWon" hidden>0</b>
+  <button class="hit" id="onAdd" aria-label="Get chips" style="left:20.713%;top:88.584%;width:5.791%;height:3.196%"></button>
+  <b class="sBal" id="onBal" style="left:26.726%;top:88.813%;width:12.472%;height:2.797%">0</b>
+  <button class="hit round" id="onDown" aria-label="Lower bet" style="left:42.873%;top:88.356%;width:7.127%;height:3.653%"></button>
+  <b class="sBet" id="onBet" style="left:51.448%;top:88.527%;width:12.918%;height:2.683%">0</b>
+  <button class="hit round" id="onUp" aria-label="Higher bet" style="left:65.479%;top:88.356%;width:7.127%;height:3.653%"></button>
+  <button class="spin sSpin" id="onSpin" style="left:76.281%;top:87.043%;width:21.715%;height:6.450%">SPIN<small>hold = auto</small></button>
+  </div>`;
   const mL=ov.querySelector('#onMenuL'),mB=ov.querySelector('#onMenu'),mClose=()=>{mL.classList.add('hidden');mB.setAttribute('aria-expanded','false')};
   mB.onclick=e=>{e.stopPropagation();const h=mL.classList.toggle('hidden');mB.setAttribute('aria-expanded',String(!h))};
   ov.addEventListener('click',e=>{if(!e.target.closest('.onMenuW'))mClose()});
@@ -1486,9 +1559,8 @@ async function refreshSeats(){
   const {data}=await SB.from('lumora_seats').select('seat,player_id,won_today,lumora_players(name)').eq('room_id',OL.room.id);
   const by={};(data||[]).forEach(r=>by[r.seat]=r);OL.seatsBy=by;
   const el=$('onSeats');if(!el)return;
-  el.innerHTML=[0,1,2,3,4].filter(i=>!(by[i]&&by[i].player_id===OL.meId)&&!(i===OL.seat)).map(i=>{const r=by[i];if(!r)return `<button class="seat empty" data-inv="1"><div class="ring"><div class="face"><svg viewBox="0 0 24 24" width="60%"><circle cx="9" cy="8" r="4" fill="#ffd23d"/><path d="M1.5 21c0-4.4 3.4-7.5 7.5-7.5s7.5 3.1 7.5 7.5z" fill="#ffd23d"/><path d="M19 7v8M15 11h8" stroke="#ffd23d" stroke-width="2.4" stroke-linecap="round"/></svg></div></div><small>Invite</small></button>`;
-    const mine=r.player_id===OL.meId;
-    return `<button class="seat ${mine?'me':''}" id="seat${i}" data-p="${r.player_id}"><div class="glow"></div><div class="ring"><div class="face">${mine?faceHTML():`<b class="ini"></b>`}</div></div><div class="gb" id="gb${i}"></div><small class="nm"></small><small class="wt"></small></button>`}).join('');
+  el.innerHTML=[0,1,2,3,4].filter(i=>!(by[i]&&by[i].player_id===OL.meId)&&!(i===OL.seat)).concat([-1]).map(i=>{const r=by[i];if(!r)return `<button class="seat empty st" data-inv="1"><span class="invT"><b>+</b><small>Invite</small></span></button>`;
+    return `<button class="seat st" id="seat${i}" data-p="${r.player_id}"><div class="glow"></div><div class="sf"><b class="ini"></b></div><div class="gb" id="gb${i}"></div><small class="nm" hidden></small><small class="wt" hidden></small></button>`}).join('');
   [0,1,2,3,4].forEach(i=>{const r=by[i];if(!r)return;const e2=$('seat'+i),nm=(r.lumora_players&&r.lumora_players.name)||'Player';if(r.player_id===OL.meId&&$('onWon'))$('onWon').textContent=short(r.won_today);if(!e2)return;e2.querySelector('.nm').textContent=nm;e2.querySelector('.wt').textContent=short(r.won_today);if(r.player_id===OL.meId&&$('onWon'))$('onWon').textContent=short(r.won_today);const ini=e2.querySelector('.ini');if(ini)ini.textContent=nm.slice(0,1).toUpperCase()});
   el.onclick=e=>{if(e.target.closest('[data-inv]')){toast('Share your friend code '+(S.fcode||'')+' to invite friends');return}const b=e.target.closest('[data-p]');if(b&&b.dataset.p!==OL.meId)openCard(b.dataset.p)};
   refreshGifts();
