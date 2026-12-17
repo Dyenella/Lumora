@@ -468,11 +468,11 @@ button:disabled{opacity:.45;cursor:default}
 .lcCq{position:absolute;width:62%;height:42%;border-radius:1cqw;background:linear-gradient(135deg,#f6edd0,#d9c48e);border:.4cqw solid #8a6a22;display:grid;place-content:center;text-align:center;color:#3a2a08;box-shadow:0 1cqw 2cqw #000a}
 .lcCq small{font:700 1.3cqw system-ui,sans-serif;letter-spacing:.1em}.lcCq b{font:700 4cqw Georgia,serif;color:#1f5c2c;line-height:1}
 .lcCq.c1{left:4%;top:4%;transform:rotate(-8deg)}.lcCq.c2{left:32%;top:50%;transform:rotate(6deg)}
-.lcTx{position:absolute;left:41%;right:5%;top:12%;bottom:10%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6cqw;color:#f3e6c6}
-.lcTx small{font:800 2.1cqw system-ui,sans-serif;letter-spacing:.12em;color:#e7c47a}
-.lcTx b{font:700 5.6cqw/1.05 Georgia,serif;color:#ffe9b0;text-shadow:0 .3cqw .8cqw #000}
-.lcTx em{font:500 2.4cqw system-ui,sans-serif;font-style:normal;color:#d8cba8}
-.lcBtn{margin-top:1cqw;padding:1.2cqw 5cqw;border-radius:99px;background:linear-gradient(#ffe7a0,#d6a23c 55%,#a8721c);color:#2a1600;font:700 3.6cqw Georgia,serif;box-shadow:0 .6cqw 1.4cqw #000a,inset 0 .3cqw 0 #fff8}
+.lcTx{position:absolute;left:41%;right:4%;top:14%;bottom:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6cqw;color:#f3e6c6}
+.lcTx{--k:1}.lcTx>*{white-space:nowrap;max-width:100%}.lcTx small{font:800 calc(var(--k)*2.1cqw) system-ui,sans-serif;letter-spacing:.12em;color:#e7c47a}
+.lcTx b{font:700 calc(var(--k)*5.2cqw)/1.05 Georgia,serif;color:#ffe9b0;text-shadow:0 .3cqw .8cqw #000}
+.lcTx em{font:500 calc(var(--k)*2.4cqw) system-ui,sans-serif;font-style:normal;color:#d8cba8}
+.lcBtn{margin-top:1cqw;padding:1.2cqw 5cqw;border-radius:99px;background:linear-gradient(#ffe7a0,#d6a23c 55%,#a8721c);color:#2a1600;font:700 calc(var(--k)*3.4cqw) Georgia,serif;box-shadow:0 .6cqw 1.4cqw #000a,inset 0 .3cqw 0 #fff8}
 .lcTag{position:absolute;right:-2%;top:-6%;padding:.4cqw 1.6cqw;border-radius:99px;background:#2fd27a;color:#05240f;font:800 1.9cqw system-ui,sans-serif}
 .lcDots{position:absolute;left:0;right:0;bottom:1.2%;display:flex;justify-content:center;gap:1.2cqw;pointer-events:auto}
 .lcDots i{width:1.3cqw;height:1.3cqw;border-radius:50%;background:#ffffff55;cursor:pointer}.lcDots i.on{background:#ffd45a;box-shadow:0 0 1cqw #ffd45a}
@@ -1560,7 +1560,9 @@ $('nTrophy').onclick=()=>openCollections();
     if(!OFF)h.push(slide('lcDeal','offers','<div class="lcArt"><img class="lcCoin" src="assets/ic-coins.webp" alt=""><img class="lcCoin c2" src="assets/ic-coins.webp" alt=""></div>','SPECIAL OFFERS','New deals every day','Made for the way you play','See deals'));
     h.push(slide('lcChq','chq','<div class="lcArt"><div class="lcCq c1"><small>LUMORA CHEQUE</small><b>5M</b></div><div class="lcCq c2"><small>LUMORA CHEQUE</small><b>40M</b></div></div>','CHEQUES','Give chips to friends','Buy cheques and send them in a room','From $2.99'));
     if(!S.member||S.member==='none')h.push(slide('lcVip','mem','<div class="lcArt"><img class="lcStar" src="assets/sp-star.webp" alt=""></div>','VIP MEMBERSHIP','VIP & Ultra VIP','VIP rooms and bigger bonuses, forever','From $15'));
-    n=h.length;tr.innerHTML=h.join('');tr.firstChild.appendChild(pb);dots.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k===idx?'on':''}"></i>`).join('');if(idx>=n)idx=0;go(idx,true)}
+    n=h.length;tr.innerHTML=h.join('');tr.firstChild.appendChild(pb);requestAnimationFrame(fit);dots.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k===idx?'on':''}"></i>`).join('');if(idx>=n)idx=0;go(idx,true)}
+  function fit(){tr.querySelectorAll('.lcTx').forEach(t=>{t.style.setProperty('--k',1);let k=1;for(let i=0;i<8;i++){const over=[...t.children].some(c=>c.scrollWidth>t.clientWidth+1)||t.scrollHeight>t.clientHeight+1;if(!over)break;k*=.9;t.style.setProperty('--k',k)}})}
+  addEventListener('resize',()=>requestAnimationFrame(fit));document.fonts&&document.fonts.ready.then(fit);
   function go(k,instant){idx=(k+n)%n;tr.style.transition=instant?'none':'';tr.style.transform=`translateX(${-idx*100}%)`;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===idx))}
   function play(){clearInterval(timer);timer=setInterval(()=>{if(!$('lobby').classList.contains('hidden')&&!document.hidden&&!document.querySelector('.shopOv,#ov:not(.hidden)'))go(idx+1)},5000)}
   let x0=null,dx=0,moved=false;
