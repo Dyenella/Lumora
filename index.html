@@ -490,7 +490,7 @@ body.ingame .top{display:none}
 .cmOv .big{color:#ffe27a;font-size:clamp(34px,10vw,56px)}
 .onTools{display:flex;gap:8px;align-items:center}
 .tb{display:flex;align-items:center;gap:6px;background:#13287f;border:1.5px solid #ffffff40;border-radius:12px;padding:4px 10px;color:#fff;font-weight:800;font-size:13px;position:relative;min-height:40px}
-.tb img{width:26px}.tb .cheque{transform:scale(.42);margin:-14px -26px}
+.tb img{width:26px}.cheque.mini{width:44px;height:24px;border-width:1.5px}.cheque.mini small{font-size:7px}
 .dot2{position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:#e0303b;border:2px solid #fff}
 .coinM{margin-left:auto;display:grid;justify-items:end}
 .coinM span{display:flex;gap:3px}.coinM i{width:22px;height:22px;opacity:.25;filter:grayscale(1)}.coinM i.on{opacity:1;filter:none;animation:pop .4s}
@@ -1163,7 +1163,7 @@ const jackpotSvg=`<svg viewBox="0 0 40 24"><rect x="1" y="3" width="38" height="
 const heartSvg='<img src="assets/ic-heart.webp" alt="">';
 const GIFTI={like:thumbUp,dislike:thumbDn,heart:heartSvg,roses:roseSvg,jackpot:jackpotSvg};
 const coinTok=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f4c542" stroke="#fff3b0" stroke-width="1.5"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#b9851a" stroke-width="1.5" stroke-dasharray="2.5 2"/><path d="M12 7l1.5 3.2 3.4.4-2.5 2.3.7 3.4-3.1-1.7-3.1 1.7.7-3.4-2.5-2.3 3.4-.4z" fill="#b9851a"/></svg>`;
-const CHEQ=[2.5e6,1e7,5e7,1e8,5e8,1e12];
+const owned=()=>Object.entries(OL.cheques||{}).filter(([k,n])=>n>0).map(([k,n])=>[+k,n]).sort((a,b)=>b[0]-a[0]);
 const chequeArt=v=>`<div class="cheque"><small>LUMORA CHEQUE</small><b>${short(v)}</b></div>`;
 const QUICK=['GL','TY','WD','LOL','GG','NH','WB'];
 let SB=null,OL=null;
@@ -1204,7 +1204,7 @@ async function openOnline(i,rtype){
 function renderOnline(){
   const ov=$('on'),R=OL.room;
   ov.innerHTML=`<div class="gtop"><button class="cb" id="onBack" aria-label="Leave room">‹</button><div class="onT"><b>Coinman's Fortune</b><small>Room ${R.room_no} · ${ROOMS[OL.rtype].name} · ${MODES[R.mode]}</small></div><button class="cb gold" id="onPay">i</button></div>
-  <div class="onTools"><button class="tb" id="onFr"><img src="assets/ic-friends.webp" alt="">Friends<i id="frDot" class="dot2 hidden"></i></button><button class="tb" id="onCq">${chequeArt(2.5e6)}Cheques</button><div class="coinM" title="3 gold coins = 1 cheque"><span id="coinSlots"></span><small>3 coins = cheque</small></div></div>
+  <div class="onTools"><button class="tb" id="onFr"><img src="assets/ic-friends.webp" alt="">Friends<i id="frDot" class="dot2 hidden"></i></button><button class="tb" id="onCq"><div class="cheque mini"><small>CHEQUE</small></div>Cheques</button><div class="coinM" title="3 gold coins = 1 cheque"><span id="coinSlots"></span><small>3 coins = cheque</small></div></div>
   <div class="seats" id="onSeats"></div>
   <div class="modeBox" id="onMode"></div>
   <div class="reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"><span>Scatters pay everyone in the room!</span></div></div>
@@ -1277,18 +1277,18 @@ async function openCard(pid){
 function openGift(pid,name){
   const tab=t=>{
     const body=t==='react'?`<div class="gGrid">${[['like','Like'],['dislike','Thumbs down'],['heart','Heart'],['roses','Roses'],['jackpot','Jackpot']].map(([k,l])=>`<button class="gBtn" data-k="${k}">${GIFTI[k]}<small>${l}</small></button>`).join('')}</div><p class="small">Shows at their seat for 30 minutes. These gifts have no chip value.</p>`
-     :`<div class="cqGrid">${CHEQ.map(v=>`<button class="cqBtn" data-v="${v}" ${(OL.cheques[String(v)]||0)<1?'disabled':''}>${chequeArt(v)}<small>You have ${OL.cheques[String(v)]||0}</small></button>`).join('')}</div>
-       <div class="cqRow"><label>How many <input id="gQty" type="number" min="1" value="1" inputmode="numeric"></label><label><select id="gTo"><option value="one">To ${esc(name||'player')}</option><option value="all">To the whole table (each)</option></select></label></div><p class="small">You can only give cheques you collected.</p>`;
+     :owned().length===0?'<p class="small">You have no cheques yet. Collect 3 gold coins on the reels to earn one.</p>':`<div class="cqGrid">${owned().map(([v,n])=>`<button class="cqBtn" data-v="${v}">${chequeArt(v)}<small>You have ${n}</small></button>`).join('')}</div>
+       <div class="cqRow"><label>How many <input id="gQty" type="number" min="1" value="1" inputmode="numeric"></label><label><select id="gTo"><option value="one">To ${esc(name||'player')}</option><option value="all">To the whole table (each)</option></select></label></div><p class="small">Pick a cheque to send. You can only give cheques you collected.</p>`;
     box.querySelector('#gBody').innerHTML=body;box.querySelectorAll('.gTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
     box.querySelectorAll('.gBtn').forEach(b=>b.onclick=async()=>{try{await rpc('lumora_react',{p_token:OL.tok,p_target:pid,p_kind:b.dataset.k});toast('Sent!');closeOv();refreshGifts()}catch(e){toast(e.message==='wait'?'One thumb per player every 30 minutes':e.message==='blocked'?'You can\u2019t send gifts to this player':'Not sent')}});
-    box.querySelectorAll('.cqBtn').forEach(b=>b.onclick=async()=>{const qty=Math.max(1,Math.floor(+$('gQty').value||1)),all=$('gTo').value==='all';try{OL.cheques=await rpc('lumora_give_cheques',{p_token:OL.tok,p_target:all?null:pid,p_value:+b.dataset.v,p_qty:qty});fanfare();toast(qty+' × '+short(+b.dataset.v)+' cheque sent');closeOv()}catch(e){toast(e.message==='not_enough'?'Not enough cheques':e.message==='nobody'?'Nobody else at the table':'Not sent')}});
+    box.querySelectorAll('.cqBtn[data-v]').forEach(b=>b.onclick=async()=>{const qty=Math.max(1,Math.floor(+$('gQty').value||1)),all=$('gTo').value==='all';try{OL.cheques=await rpc('lumora_give_cheques',{p_token:OL.tok,p_target:all?null:pid,p_value:+b.dataset.v,p_qty:qty});fanfare();toast(qty+' × '+short(+b.dataset.v)+' cheque sent');closeOv()}catch(e){toast(e.message==='not_enough'?'Not enough cheques':e.message==='nobody'?'Nobody else at the table':'Not sent')}});
   };
   openOv(`<h2>Send a gift</h2><div class="gTabs"><button data-t="react">Gifts</button><button data-t="cheq">Cheques</button></div><div id="gBody"></div><button class="ok alt" id="ovOk">Close</button>`);
   $('ovOk').onclick=closeOv;box.querySelector('.gTabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};tab('react');
 }
 async function openCheques(){
   try{const inf=await rpc('lumora_info',{p_token:OL.tok});OL.cheques=inf.me.cheques||{};OL.coins=inf.me.coins||0}catch(e){}
-  openOv(`<h2>My cheques</h2><p class="small">Collect 3 gold coins on the reels for a cheque. Every spin has the same chance to find a coin; the cheque's value depends on your room and bet.</p><div class="cqGrid">${CHEQ.map(v=>{const n=OL.cheques[String(v)]||0;return `<div class="cqBtn">${chequeArt(v)}<small>${n} owned</small><button class="gbtn" data-v="${v}" ${n<1?'disabled':''}>Cash in 1</button></div>`}).join('')}</div><p class="small">To give cheques, tap a player's photo and choose Send gift.</p><button class="ok alt" id="ovOk">Close</button>`);
+  openOv(`<h2>My cheques</h2><p class="small">Every spin has the same chance to find a gold coin. Collect 3 for a cheque worth 50x your average bet on those spins.</p>${owned().length?`<div class="cqGrid">${owned().map(([v,n])=>`<div class="cqBtn">${chequeArt(v)}<small>${n} owned</small><button class="gbtn" data-v="${v}">Cash in 1</button></div>`).join('')}</div>`:'<p class="small"><b>No cheques yet.</b> Keep spinning to collect gold coins.</p>'}<p class="small">To give cheques, tap a player's photo and choose Send gift.</p><button class="ok alt" id="ovOk">Close</button>`);
   $('ovOk').onclick=closeOv;
   box.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{try{const r=await rpc('lumora_cash',{p_token:OL.tok,p_value:+b.dataset.v,p_qty:1});OL.chips=+r.chips;OL.cheques=r.cheques;onHud();coins(20);toast('+'+short(+b.dataset.v)+' chips');closeOv();openCheques()}catch(e){toast('Not available')}});
   onHud();
