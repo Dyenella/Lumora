@@ -216,7 +216,7 @@ body.ingame .top{display:none}
 </main>
 
 <style>
-.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#000b;padding:16px}
+.ov{position:fixed;inset:0;z-index:72;display:grid;place-items:center;background:#000b;padding:16px}
 .box{background:var(--bg2);border:3px solid var(--gold);border-radius:22px;padding:22px;max-width:440px;width:100%;text-align:center;max-height:88vh;overflow:auto}
 .box h2{font-size:34px;color:var(--gold)}
 .box p{margin:10px 0 16px}
@@ -488,7 +488,61 @@ body.ingame .top{display:none}
 @keyframes cmDance{to{transform:translateY(-10px) rotate(4deg)}}
 .cmOv h2{font-size:clamp(40px,12vw,64px);color:#ffe27a;-webkit-text-stroke:2px #8a5a08;text-shadow:0 5px 0 #8a5a08,0 0 30px #ffd23d}
 .cmOv .big{color:#ffe27a;font-size:clamp(34px,10vw,56px)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;background:#000d;border:2px solid var(--gold);padding:10px 18px;border-radius:999px;font-weight:800}
+.onTools{display:flex;gap:8px;align-items:center}
+.tb{display:flex;align-items:center;gap:6px;background:#13287f;border:1.5px solid #ffffff40;border-radius:12px;padding:4px 10px;color:#fff;font-weight:800;font-size:13px;position:relative;min-height:40px}
+.tb img{width:26px}.tb .cheque{transform:scale(.42);margin:-14px -26px}
+.dot2{position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:#e0303b;border:2px solid #fff}
+.coinM{margin-left:auto;display:grid;justify-items:end}
+.coinM span{display:flex;gap:3px}.coinM i{width:22px;height:22px;opacity:.25;filter:grayscale(1)}.coinM i.on{opacity:1;filter:none;animation:pop .4s}
+.coinM small{font-size:10px;color:#b9c6ff;font-weight:800}
+.cheque{width:96px;height:46px;border-radius:8px;background:linear-gradient(135deg,#fff8dc,#f4e2a1);border:2px solid #b9851a;display:grid;place-content:center;text-align:center;color:#5a3a05;box-shadow:0 2px 4px #0006}
+.cheque small{font-size:7px;font-weight:800;letter-spacing:.06em}.cheque b{font-family:"Lilita One";font-weight:400;font-size:18px;line-height:1}
+.seat .glow{position:absolute;left:50%;top:0;width:min(17vw,78px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;pointer-events:none}
+.g-spin .glow{box-shadow:0 0 0 3px #4fc1ff,0 0 14px #4fc1ff;animation:gSpin 1s linear infinite}
+.g-small .glow{box-shadow:0 0 0 4px #ffe27a,0 0 22px #ffd23d;animation:gPulse .5s ease-in-out 4 alternate}
+.g-big .glow{box-shadow:0 0 0 5px #fff6a8,0 0 34px 8px #ffd23d,0 0 60px 14px #ff8a2c88;animation:gPulse .35s ease-in-out infinite alternate}
+.g-big .glow::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:repeating-conic-gradient(#fff6a800 0 10deg,#fff6a8aa 12deg,#fff6a800 16deg 30deg);animation:gRot 2s linear infinite;-webkit-mask:radial-gradient(circle,#0000 58%,#000 60%);mask:radial-gradient(circle,#0000 58%,#000 60%)}
+@keyframes gSpin{to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes gRot{to{transform:rotate(360deg)}}
+@keyframes gPulse{to{filter:brightness(1.5)}}
+.seat .wt{color:#9dffb0!important;background:#0b1a5ccc!important;font-size:11px!important}
+.gb{position:absolute;right:-4px;top:-6px;display:flex;flex-direction:column;gap:2px;z-index:2}
+.gi{position:relative;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0b1a5ce0;border:1.5px solid #ffffff60}
+.gi svg,.gi img{width:17px;height:17px}.gi.g-jackpot{width:34px;border-radius:8px}.gi.g-jackpot svg{width:30px}
+.gi em{position:absolute;right:-6px;bottom:-5px;font-style:normal;font-size:9px;font-weight:800;background:#e0303b;color:#fff;border-radius:99px;padding:0 4px}
+.onChat{grid-template-columns:1fr!important;margin-top:16px}
+.onChat .chatLog{max-height:78px;min-height:40px}
+.quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.quick button{min-height:32px;flex:none;padding:0 12px;border-radius:999px;background:#ffffff1c;border:1px solid #ffffff40;color:#ffe27a;font-weight:800}
+.chatIn{display:grid;grid-template-columns:1fr auto;gap:6px}
+.chatIn input{font:16px Nunito,sans-serif;border-radius:12px;border:1.5px solid #ffffff40;background:#0b1a5c;color:#fff;padding:6px 10px;min-width:0}
+.card{display:grid;justify-items:center;gap:6px}
+.cAv{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-family:"Lilita One";font-size:40px;color:#fff;background:radial-gradient(#2b4fd1,#0b1a5c);border:4px solid #ffe27a}
+.card h2{font-family:Nunito,sans-serif;font-weight:800;color:#fff}
+.cGifts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:30px}
+.cGifts .gi{width:34px;height:34px}.cGifts .gi svg,.cGifts .gi img{width:24px;height:24px}
+.cBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:8px 0 14px}
+.cb.red{background:linear-gradient(#ff6b74,#c8102e);box-shadow:0 4px 0 #7a0a1c}
+.gTabs{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.gTabs button{border-radius:999px;padding:4px 18px;border:1.5px solid #ffffff40;color:#dbe4ff;font-weight:800}
+.gTabs button.on{background:linear-gradient(#ffe27a,#f4c542);color:#3a2300}
+.gGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gBtn{display:grid;justify-items:center;gap:4px;background:#13287f;border:1.5px solid #ffffff30;border-radius:14px;padding:10px 4px;color:#fff}
+.gBtn svg,.gBtn img{width:40px;height:40px}.gBtn small{font-weight:800}
+.cqGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.cqBtn{display:grid;justify-items:center;gap:4px;background:#13287f;border:1.5px solid #ffffff30;border-radius:14px;padding:10px 4px;color:#dbe4ff}
+.cqBtn:disabled{opacity:.4}.cqBtn small{font-weight:800}
+.cqRow{display:grid;gap:8px;text-align:left;font-weight:800;color:#dbe4ff}
+.cqRow input,.cqRow select{font:16px Nunito,sans-serif;border-radius:10px;border:1.5px solid #ffffff40;background:#0b1a5c;color:#fff;padding:6px 8px;margin-left:8px;max-width:60%}
+.fh{text-align:left;color:#ffe27a;font-family:Nunito,sans-serif;font-weight:800;margin:12px 0 6px}
+.fRow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;background:#13287f;border-radius:12px;padding:6px 10px;margin-bottom:6px;text-align:left}
+.fRow b{color:#fff}.fRow .cb{min-height:36px;font-size:13px}
+.thread{height:46vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:10px 0;text-align:left}
+.thread p{margin:0;max-width:80%;background:#13287f;border-radius:14px;padding:6px 12px;color:#fff;align-self:flex-start}
+.thread p.mine{align-self:flex-end;background:#2b4fd1}
+.coinT{background:radial-gradient(circle,#ffe27a88,#ffe27a00 65%)!important}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:96;background:#000d;border:2px solid var(--gold);padding:10px 18px;border-radius:999px;font-weight:800}
 </style>
 <div class="ov hidden" id="ov"><div class="box" id="ovBox"></div></div>
 <div class="toast hidden" id="toast"></div>
@@ -644,7 +698,7 @@ function hud(){
   const sp=$('spinBtn');
   sp.disabled=fsLeft>0||(busy&&auto===0);
   sp.classList.toggle('auto',auto>0);
-  sp.innerHTML=auto>0?'STOP<small>auto '+auto+'</small>':fsLeft>0?'FREE<small>'+fsLeft+' left</small>':'SPIN<small>hold = auto</small>';
+  sp.innerHTML=auto>0?'STOP<small>auto</small>':fsLeft>0?'FREE<small>'+fsLeft+' left</small>':'SPIN<small>hold = auto</small>';
   $('fsBar').classList.toggle('hidden',fsLeft<=0);
   $('fsBar').textContent='Free spins: '+fsLeft+'  ·  wins x2  ·  '+short(fsWin);
   const cm=isCandy();
@@ -1102,6 +1156,16 @@ const OLINES=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1
 const coinmanSvg=`<svg viewBox="0 0 200 240" aria-hidden="true"><rect x="62" y="6" width="76" height="56" rx="6" fill="#1a1a2e"/><rect x="62" y="44" width="76" height="10" fill="#f4c542"/><rect x="40" y="58" width="120" height="14" rx="7" fill="#1a1a2e"/><path d="M58 150l-24 40M142 150l24 40" stroke="#b9851a" stroke-width="10" stroke-linecap="round"/><path d="M80 196l-10 34M120 196l10 34" stroke="#b9851a" stroke-width="10" stroke-linecap="round"/><ellipse cx="66" cy="232" rx="16" ry="7" fill="#1a1a2e"/><ellipse cx="134" cy="232" rx="16" ry="7" fill="#1a1a2e"/><circle cx="100" cy="132" r="68" fill="#f4c542" stroke="#fff3b0" stroke-width="6"/><circle cx="100" cy="132" r="54" fill="none" stroke="#b9851a" stroke-width="4" stroke-dasharray="8 6"/><circle cx="80" cy="118" r="9" fill="#2b1a10"/><circle cx="120" cy="118" r="9" fill="#2b1a10"/><circle cx="83" cy="115" r="3" fill="#fff"/><circle cx="123" cy="115" r="3" fill="#fff"/><path d="M74 146c14 18 38 18 52 0" stroke="#2b1a10" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="68" cy="138" r="8" fill="#ff9c6b" opacity=".6"/><circle cx="132" cy="138" r="8" fill="#ff9c6b" opacity=".6"/><circle cx="34" cy="192" r="9" fill="#fff"/><circle cx="166" cy="192" r="9" fill="#fff"/></svg>`;
 const MODES={team:'Team Meter',pool:'Jackpot Pool',boss:'Boss Battle'};
 const bossSvg=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40c0-16 10-28 22-28s22 12 22 28c0 10-8 16-22 16S10 50 10 40z" fill="#7b2fd6" stroke="#fff" stroke-width="2"/><path d="M16 18l-4-10 10 6M48 18l4-10-10 6" fill="#c77dff" stroke="#fff" stroke-width="2"/><circle cx="24" cy="34" r="6" fill="#fff"/><circle cx="40" cy="34" r="6" fill="#fff"/><circle cx="25" cy="35" r="3" fill="#e0303b"/><circle cx="39" cy="35" r="3" fill="#e0303b"/><path d="M22 46h20l-3 4-3-4-4 4-3-4-4 4z" fill="#fff"/></svg>`;
+const thumbUp=`<svg viewBox="0 0 24 24"><path d="M2 10h4v11H2zM8 21h9.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 10h-5.5l.8-4.2A1.8 1.8 0 0 0 12.6 4L8 9.5z" fill="#2fd27a" stroke="#fff" stroke-width="1.2"/></svg>`;
+const thumbDn=`<svg viewBox="0 0 24 24"><g transform="rotate(180 12 12)"><path d="M2 10h4v11H2zM8 21h9.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 10h-5.5l.8-4.2A1.8 1.8 0 0 0 12.6 4L8 9.5z" fill="#e0303b" stroke="#fff" stroke-width="1.2"/></g></svg>`;
+const roseSvg=`<svg viewBox="0 0 24 24"><path d="M12 13v9" stroke="#2f8f3a" stroke-width="2"/><path d="M12 18c-3 0-5-2-5-4 3 0 5 2 5 4z" fill="#3fae4a"/><circle cx="12" cy="8" r="6" fill="#e0213b"/><path d="M9 7c2-2 4-2 6 0M10 10c1 1 3 1 4 0" stroke="#8a0f22" stroke-width="1.3" fill="none"/></svg>`;
+const jackpotSvg=`<svg viewBox="0 0 40 24"><rect x="1" y="3" width="38" height="18" rx="5" fill="#f4c542" stroke="#fff" stroke-width="1.5"/><text x="20" y="16.5" text-anchor="middle" font-size="9" font-family="Lilita One,Arial Black" fill="#6a3300">JACKPOT</text></svg>`;
+const heartSvg='<img src="assets/ic-heart.webp" alt="">';
+const GIFTI={like:thumbUp,dislike:thumbDn,heart:heartSvg,roses:roseSvg,jackpot:jackpotSvg};
+const coinTok=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f4c542" stroke="#fff3b0" stroke-width="1.5"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="#b9851a" stroke-width="1.5" stroke-dasharray="2.5 2"/><path d="M12 7l1.5 3.2 3.4.4-2.5 2.3.7 3.4-3.1-1.7-3.1 1.7.7-3.4-2.5-2.3 3.4-.4z" fill="#b9851a"/></svg>`;
+const CHEQ=[2.5e6,1e7,5e7,1e8,5e8,1e12];
+const chequeArt=v=>`<div class="cheque"><small>LUMORA CHEQUE</small><b>${short(v)}</b></div>`;
+const QUICK=['GL','TY','WD','LOL','GG','NH','WB'];
 let SB=null,OL=null;
 M[0].syms=OSYMS;M[0].names=ONAMES;
 function loadSB(){return new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js';s.onload=()=>res();s.onerror=()=>rej(new Error('script'));document.head.appendChild(s)})}
@@ -1118,6 +1182,8 @@ function listenGlobal(){
   if(listenGlobal.on)return;listenGlobal.on=true;
   SB.channel('lumora-events').on('postgres_changes',{event:'INSERT',schema:'public',table:'lumora_events'},({new:e})=>{
     if(e.kind==='coinman'&&!e.room_id){const p=e.payload;globalBanner(`<img src="data:image/svg+xml,${encodeURIComponent(coinmanSvg)}" alt="">The Coinman just visited <b>Room ${p.room_no}</b> of <b>Coinman's Fortune</b>!`);if(OL&&OL.room.id===p.room_id&&p.name!==OL.me)coinmanShow(p.amount,p.name)}
+    else if(e.kind==='dm'&&OL&&e.payload.to===OL.meId){if(OL.thread&&OL.thread.pid===e.payload.from)OL.thread.load();else{$('frDot')?.classList.remove('hidden');toast('New message from a friend')}}
+    else if(e.kind==='friend'&&OL&&e.payload.to===OL.meId){$('frDot')?.classList.remove('hidden');toast(e.payload.from_name+' wants to be friends')}
     else if(OL&&e.room_id===OL.room.id)onRoomEvent(e);
   }).subscribe();
 }
@@ -1127,7 +1193,8 @@ async function openOnline(i,rtype){
     const tok=await ensureAuth();
     const j=await rpc('lumora_join',{p_token:tok,p_slot:'coinman',p_rtype:rtype});
     const me=await rpc('lumora_profile',{p_token:tok});
-    OL={tok,room:j.room,seat:j.seat,rtype,bets:ROOMS[rtype].bets,bi:0,chips:+me.chips,me:me.name,meId:me.id,busy:false,grid:Array.from({length:5},()=>[0,1,2].map(()=>Math.floor(Math.random()*10))),free:0,auto:0};
+    const inf=await rpc('lumora_info',{p_token:tok});
+    OL={tok,room:j.room,seat:j.seat,rtype,bets:ROOMS[rtype].bets,bi:0,chips:+me.chips,me:me.name,meId:me.id,busy:false,grid:Array.from({length:5},()=>[0,1,2].map(()=>Math.floor(Math.random()*10))),free:0,auto:0,coins:inf.me.coins||0,cheques:inf.me.cheques||{},blocks:new Set(inf.blocks||[]),friends:inf.friends||[],seatsBy:{},gifts:{}};
     listenGlobal();renderOnline();await refreshSeats();
   }catch(e){
     ov.innerHTML=`<div class="onLoad"><h2>Live rooms</h2><p>${/script|fetch|Failed|network/i.test(e.message)?'This preview can\u2019t reach the game server. Live rooms work in the online version of Lumora.':e.message==='members_only'?'This room is for members.':'Could not join: '+e.message}</p><button class="ok" id="onX">Back</button></div>`;
@@ -1137,17 +1204,22 @@ async function openOnline(i,rtype){
 function renderOnline(){
   const ov=$('on'),R=OL.room;
   ov.innerHTML=`<div class="gtop"><button class="cb" id="onBack" aria-label="Leave room">‹</button><div class="onT"><b>Coinman's Fortune</b><small>Room ${R.room_no} · ${ROOMS[OL.rtype].name} · ${MODES[R.mode]}</small></div><button class="cb gold" id="onPay">i</button></div>
+  <div class="onTools"><button class="tb" id="onFr"><img src="assets/ic-friends.webp" alt="">Friends<i id="frDot" class="dot2 hidden"></i></button><button class="tb" id="onCq">${chequeArt(2.5e6)}Cheques</button><div class="coinM" title="3 gold coins = 1 cheque"><span id="coinSlots"></span><small>3 coins = cheque</small></div></div>
   <div class="seats" id="onSeats"></div>
   <div class="modeBox" id="onMode"></div>
   <div class="reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"><span>Scatters pay everyone in the room!</span></div></div>
-  <div class="chat"><div class="chatIco"><svg viewBox="0 0 24 20"><path d="M3 2h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff"/></svg>Room</div><div id="onLog" class="chatLog"></div></div>
+  <div class="chat onChat"><div id="onLog" class="chatLog"></div><div class="quick">${QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="chatIn" id="onChatF"><input id="onChatI" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="cb gold">Send</button></form></div>
   <div class="bottom"><div class="mid" style="grid-column:1/3"><div class="bal"><img src="assets/ic-coins.webp" alt="" style="width:34px"><b id="onBal">0</b></div><div class="betRow"><button class="cb" id="onDown">−</button><div class="betMid"><small>TOTAL BET</small><b id="onBet">0</b><small>10 lines</small></div><button class="cb" id="onUp">+</button></div></div><button class="spin" id="onSpin">SPIN<small>hold = auto</small></button></div>`;
   ov.querySelector('#onBack').onclick=leaveOnline;
+  ov.querySelector('#onFr').onclick=openFriends;
+  ov.querySelector('#onCq').onclick=openCheques;
+  ov.querySelector('.quick').onclick=e=>{const b=e.target.closest('[data-q]');if(b)sendChat(b.dataset.q)};
+  ov.querySelector('#onChatF').onsubmit=e=>{e.preventDefault();const i=$('onChatI');sendChat(i.value);i.value=''};
   ov.querySelector('#onPay').onclick=onlinePay;
   ov.querySelector('#onDown').onclick=()=>{if(OL.bi>0){OL.bi--;onHud()}};
   ov.querySelector('#onUp').onclick=()=>{if(OL.bi<9){OL.bi++;onHud()}};
   const sp=ov.querySelector('#onSpin');let ht=null,held=false;
-  sp.addEventListener('pointerdown',()=>{if(OL.auto>0){OL.auto=0;onHud();return}held=false;ht=setTimeout(()=>{held=true;OL.auto=25;onHud();onSpin()},600)});
+  sp.addEventListener('pointerdown',()=>{if(OL.auto>0){OL.auto=0;onHud();return}held=false;ht=setTimeout(()=>{held=true;OL.auto=1;OL.autoN=0;onHud();onSpin()},600)});
   sp.addEventListener('pointerup',()=>{if(ht){clearTimeout(ht);ht=null;if(!held)onSpin()}});
   sp.addEventListener('contextmenu',e=>e.preventDefault());
   onLog('You joined <b>Room '+R.room_no+'</b>. Scatters pay everyone at the table.');
@@ -1155,9 +1227,9 @@ function renderOnline(){
 }
 function onHud(){
   if(!$('on'))return;
-  $('onBal').textContent=fmt(OL.chips);$('onBet').textContent=OL.free>0?'FREE':short(OL.bets[OL.bi]);
+  $('onBal').textContent=short(OL.chips);const cs=$('coinSlots');if(cs)cs.innerHTML=[0,1,2].map(i=>`<i class="${i<OL.coins?'on':''}">${coinTok}</i>`).join('');$('onBet').textContent=OL.free>0?'FREE':short(OL.bets[OL.bi]);
   const sp=$('onSpin');sp.classList.toggle('auto',OL.auto>0);sp.disabled=OL.busy&&OL.auto===0;
-  sp.innerHTML=OL.auto>0?'STOP<small>auto '+OL.auto+'</small>':OL.free>0?'FREE<small>'+OL.free+' left</small>':'SPIN<small>hold = auto</small>';
+  sp.innerHTML=OL.auto>0?'STOP<small>auto · '+(OL.autoN||0)+'</small>':OL.free>0?'FREE<small>'+OL.free+' left</small>':'SPIN<small>hold = auto</small>';
 }
 function onMode(){
   const s=OL.room.state,m=OL.room.mode,el=$('onMode');if(!el)return;
@@ -1167,23 +1239,90 @@ function onMode(){
 }
 async function refreshSeats(){
   const {data}=await SB.from('lumora_seats').select('seat,player_id,won_today,lumora_players(name)').eq('room_id',OL.room.id);
-  const by={};(data||[]).forEach(r=>by[r.seat]=r);
+  const by={};(data||[]).forEach(r=>by[r.seat]=r);OL.seatsBy=by;
   const el=$('onSeats');if(!el)return;
   el.innerHTML=[0,1,2,3,4].map(i=>{const r=by[i];if(!r)return `<button class="seat empty" data-inv="1"><div class="ring"><div class="face">+</div></div><small>Invite</small></button>`;
-    const nm=(r.lumora_players&&r.lumora_players.name)||'Player',mine=r.player_id===OL.meId;
-    return `<div class="seat ${mine?'me':''}" id="seat${i}"><div class="ring"><div class="face">${mine?faceHTML():`<b class="ini"></b>`}</div></div><small class="nm"></small></div>`}).join('');
-  [0,1,2,3,4].forEach(i=>{const r=by[i];if(!r)return;const el2=$('seat'+i);const nm=(r.lumora_players&&r.lumora_players.name)||'Player';el2.querySelector('.nm').textContent=r.player_id===OL.meId?short(r.won_today)+' today':nm;const ini=el2.querySelector('.ini');if(ini)ini.textContent=nm.slice(0,1).toUpperCase()});
-  el.onclick=e=>{if(e.target.closest('[data-inv]'))toast('Share your friend code '+(S.fcode||'')+' to invite friends')};
+    const mine=r.player_id===OL.meId;
+    return `<button class="seat ${mine?'me':''}" id="seat${i}" data-p="${r.player_id}"><div class="glow"></div><div class="ring"><div class="face">${mine?faceHTML():`<b class="ini"></b>`}</div></div><div class="gb" id="gb${i}"></div><small class="nm"></small><small class="wt"></small></button>`}).join('');
+  [0,1,2,3,4].forEach(i=>{const r=by[i];if(!r)return;const e2=$('seat'+i),nm=(r.lumora_players&&r.lumora_players.name)||'Player';e2.querySelector('.nm').textContent=r.player_id===OL.meId?'You':nm;e2.querySelector('.wt').textContent=short(r.won_today);const ini=e2.querySelector('.ini');if(ini)ini.textContent=nm.slice(0,1).toUpperCase()});
+  el.onclick=e=>{if(e.target.closest('[data-inv]')){toast('Share your friend code '+(S.fcode||'')+' to invite friends');return}const b=e.target.closest('[data-p]');if(b&&b.dataset.p!==OL.meId)openCard(b.dataset.p)};
+  refreshGifts();
+}
+async function refreshGifts(){
+  const ids=Object.values(OL.seatsBy).map(r=>r.player_id);if(!ids.length)return;
+  const {data}=await SB.from('lumora_gifts').select('to_id,kind,from_id').in('to_id',ids);
+  OL.gifts={};(data||[]).forEach(g=>{if(OL.blocks.has(g.from_id))return;const o=OL.gifts[g.to_id]=OL.gifts[g.to_id]||{};o[g.kind]=(o[g.kind]||0)+1});
+  Object.entries(OL.seatsBy).forEach(([i,r])=>{const el=$('gb'+i);if(!el)return;const g=OL.gifts[r.player_id]||{};el.innerHTML=Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,n])=>`<span class="gi g-${k}">${GIFTI[k]}${n>1?'<em>'+n+'</em>':''}</span>`).join('')});
+}
+function glow(seat,kind){const e=$('seat'+seat);if(!e)return;e.classList.remove('g-spin','g-small','g-big');void e.offsetWidth;if(kind)e.classList.add('g-'+kind);clearTimeout(e._gt);e._gt=setTimeout(()=>e.classList.remove('g-spin','g-small','g-big'),kind==='big'?6000:kind==='small'?2500:1800)}
+function coinFly(cell){return new Promise(res=>{const t=document.createElement('span');t.className='key coinT';t.innerHTML=coinTok+'<em>+1</em>';cell.appendChild(t);snd(1320,.12,'triangle',.07);setTimeout(()=>{const slots=$('coinSlots');const target=slots?slots.children[Math.min(OL.coins,2)]||slots:$('onBal');const a=t.getBoundingClientRect(),b=target.getBoundingClientRect();const f=document.createElement('div');f.className='flyKey';f.innerHTML=coinTok;f.style.left=(a.left+a.width/2-26)+'px';f.style.top=(a.top+a.height/2-26)+'px';document.body.appendChild(f);const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);const an=f.animate([{transform:'translate(0,0) scale(1.4)'},{transform:`translate(${dx*.4}px,${dy*.4-70}px) scale(1.1) rotate(200deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.4) rotate(360deg)`}],{duration:800,easing:'ease-in-out'});an.onfinish=()=>{f.remove();res()}},600)})}
+async function sendChat(t){t=(t||'').trim();if(!t)return;try{await rpc('lumora_chat',{p_token:OL.tok,p_text:t})}catch(e){toast(e.message==='slow_down'?'Slow down a little':'Message not sent')}}
+async function openCard(pid){
+  let c;try{c=await rpc('lumora_card',{p_token:OL.tok,p_target:pid})}catch(e){return}
+  const p=c.player;if(!p)return;
+  const g=OL.gifts[pid]||{};
+  openOv(`<div class="card"><div class="cAv"></div><h2 id="cName"></h2><p>${short(+p.chips)} chips${p.member?' · '+(p.member==='ultra'?'Ultra VIP':'VIP'):''}</p>
+   <div class="cGifts">${Object.entries(g).map(([k,n])=>`<span class="gi g-${k}">${GIFTI[k]}<em>${n}</em></span>`).join('')||'<small>No gifts yet</small>'}</div>
+   <div class="cBtns">${c.friend==='friends'?'<button class="cb" id="cMsg">Message</button><button class="cb" id="cUnf">Friends ✓</button>':c.friend==='sent'?'<button class="cb" disabled>Request sent</button>':c.friend==='incoming'?'<button class="cb gold" id="cAcc">Accept friend</button>':'<button class="cb gold" id="cAdd">Add friend</button>'}
+   <button class="cb" id="cGift">Send gift</button><button class="cb red" id="cBlk">${c.blocked?'Unblock':'Block'}</button><button class="link" id="cRep">Report</button></div></div><button class="ok alt" id="ovOk">Close</button>`);
+  $('cName').textContent=p.name;box.querySelector('.cAv').textContent=(p.name||'P').slice(0,1).toUpperCase();$('ovOk').onclick=closeOv;
+  const fr=async a=>{try{const r=await rpc('lumora_friend',{p_token:OL.tok,p_target:pid,p_action:a});toast(r==='friends'?'You are now friends':r==='sent'?'Friend request sent':'Removed');closeOv()}catch(e){toast('Try again')}};
+  const q=id=>box.querySelector('#'+id);
+  if(q('cAdd'))q('cAdd').onclick=()=>fr('request');if(q('cAcc'))q('cAcc').onclick=()=>fr('accept');if(q('cUnf'))q('cUnf').onclick=()=>fr('remove');
+  if(q('cMsg'))q('cMsg').onclick=()=>{closeOv();openThread(pid,p.name)};
+  q('cGift').onclick=()=>{closeOv();openGift(pid,p.name)};
+  q('cBlk').onclick=async()=>{const on=!c.blocked;await rpc('lumora_block',{p_token:OL.tok,p_target:pid,p_on:on});on?OL.blocks.add(pid):OL.blocks.delete(pid);toast(on?p.name+' is blocked':'Unblocked');closeOv();refreshGifts()};
+  q('cRep').onclick=async()=>{await rpc('lumora_report',{p_token:OL.tok,p_target:pid,p_text:'Reported from room '+OL.room.room_no}).catch(()=>{});toast('Thanks, we will look into it');closeOv()};
+}
+function openGift(pid,name){
+  const tab=t=>{
+    const body=t==='react'?`<div class="gGrid">${[['like','Like'],['dislike','Thumbs down'],['heart','Heart'],['roses','Roses'],['jackpot','Jackpot']].map(([k,l])=>`<button class="gBtn" data-k="${k}">${GIFTI[k]}<small>${l}</small></button>`).join('')}</div><p class="small">Shows at their seat for 30 minutes. These gifts have no chip value.</p>`
+     :`<div class="cqGrid">${CHEQ.map(v=>`<button class="cqBtn" data-v="${v}" ${(OL.cheques[String(v)]||0)<1?'disabled':''}>${chequeArt(v)}<small>You have ${OL.cheques[String(v)]||0}</small></button>`).join('')}</div>
+       <div class="cqRow"><label>How many <input id="gQty" type="number" min="1" value="1" inputmode="numeric"></label><label><select id="gTo"><option value="one">To ${esc(name||'player')}</option><option value="all">To the whole table (each)</option></select></label></div><p class="small">You can only give cheques you collected.</p>`;
+    box.querySelector('#gBody').innerHTML=body;box.querySelectorAll('.gTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+    box.querySelectorAll('.gBtn').forEach(b=>b.onclick=async()=>{try{await rpc('lumora_react',{p_token:OL.tok,p_target:pid,p_kind:b.dataset.k});toast('Sent!');closeOv();refreshGifts()}catch(e){toast(e.message==='wait'?'One thumb per player every 30 minutes':e.message==='blocked'?'You can\u2019t send gifts to this player':'Not sent')}});
+    box.querySelectorAll('.cqBtn').forEach(b=>b.onclick=async()=>{const qty=Math.max(1,Math.floor(+$('gQty').value||1)),all=$('gTo').value==='all';try{OL.cheques=await rpc('lumora_give_cheques',{p_token:OL.tok,p_target:all?null:pid,p_value:+b.dataset.v,p_qty:qty});fanfare();toast(qty+' × '+short(+b.dataset.v)+' cheque sent');closeOv()}catch(e){toast(e.message==='not_enough'?'Not enough cheques':e.message==='nobody'?'Nobody else at the table':'Not sent')}});
+  };
+  openOv(`<h2>Send a gift</h2><div class="gTabs"><button data-t="react">Gifts</button><button data-t="cheq">Cheques</button></div><div id="gBody"></div><button class="ok alt" id="ovOk">Close</button>`);
+  $('ovOk').onclick=closeOv;box.querySelector('.gTabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};tab('react');
+}
+async function openCheques(){
+  try{const inf=await rpc('lumora_info',{p_token:OL.tok});OL.cheques=inf.me.cheques||{};OL.coins=inf.me.coins||0}catch(e){}
+  openOv(`<h2>My cheques</h2><p class="small">Collect 3 gold coins on the reels for a cheque. Higher bets find coins more often and earn bigger cheques.</p><div class="cqGrid">${CHEQ.map(v=>{const n=OL.cheques[String(v)]||0;return `<div class="cqBtn">${chequeArt(v)}<small>${n} owned</small><button class="gbtn" data-v="${v}" ${n<1?'disabled':''}>Cash in 1</button></div>`}).join('')}</div><p class="small">To give cheques, tap a player's photo and choose Send gift.</p><button class="ok alt" id="ovOk">Close</button>`);
+  $('ovOk').onclick=closeOv;
+  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{try{const r=await rpc('lumora_cash',{p_token:OL.tok,p_value:+b.dataset.v,p_qty:1});OL.chips=+r.chips;OL.cheques=r.cheques;onHud();coins(20);toast('+'+short(+b.dataset.v)+' chips');closeOv();openCheques()}catch(e){toast('Not available')}});
+  onHud();
+}
+async function openFriends(){
+  $('frDot').classList.add('hidden');
+  let inf;try{inf=await rpc('lumora_info',{p_token:OL.tok})}catch(e){return}
+  OL.friends=inf.friends||[];
+  const inc=OL.friends.filter(f=>f.incoming),fr=OL.friends.filter(f=>f.status==='accepted');
+  openOv(`<h2>Friends</h2>${inc.length?`<h3 class="fh">Requests</h3>${inc.map(f=>`<div class="fRow" data-id="${f.id}"><b></b><button class="cb gold" data-a="accept">Accept</button><button class="cb" data-a="decline">Decline</button></div>`).join('')}`:''}
+   <h3 class="fh">Your friends</h3>${fr.map(f=>`<div class="fRow" data-id="${f.id}"><b></b><button class="cb" data-a="msg">Message</button></div>`).join('')||'<p class="small">Tap a player\u2019s photo in a room to add them.</p>'}<button class="ok alt" id="ovOk">Close</button>`);
+  $('ovOk').onclick=closeOv;
+  box.querySelectorAll('.fRow').forEach(r=>{const f=OL.friends.find(x=>x.id===r.dataset.id);r.querySelector('b').textContent=f.name;r.onclick=async e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='msg'){closeOv();openThread(f.id,f.name);return}await rpc('lumora_friend',{p_token:OL.tok,p_target:f.id,p_action:a.dataset.a});closeOv();openFriends()}});
+}
+async function openThread(pid,name){
+  openOv(`<h2 id="thN"></h2><div class="thread" id="th"></div><form class="chatIn" id="thF"><input id="thI" maxlength="140" placeholder="Message…" aria-label="Message" autocomplete="off"><button class="cb gold">Send</button></form><button class="ok alt" id="ovOk">Close</button>`);
+  $('thN').textContent=name;
+  const load=async()=>{const l=await rpc('lumora_dm_list',{p_token:OL.tok,p_with:pid}).catch(()=>[]);const th=$('th');if(!th)return;th.innerHTML='';l.forEach(m=>{const p=document.createElement('p');p.className=m.mine?'mine':'';p.textContent=m.text;th.appendChild(p)});th.scrollTop=th.scrollHeight};
+  await load();OL.thread={pid,load};
+  $('ovOk').onclick=()=>{OL.thread=null;closeOv()};
+  $('thF').onsubmit=async e=>{e.preventDefault();const t=$('thI').value;$('thI').value='';try{await rpc('lumora_dm_send',{p_token:OL.tok,p_to:pid,p_text:t});load()}catch(e){toast(e.message==='not_friends'?'You can only message friends':'Not sent')}};
 }
 function onLog(h){const l=$('onLog');if(!l)return;const p=document.createElement('p');p.innerHTML=h;l.appendChild(p);while(l.children.length>30)l.firstChild.remove();l.scrollTop=l.scrollHeight}
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function onRoomEvent(e){
   const p=e.payload;
   if(e.kind==='seats'){refreshSeats();return}
+  if(e.kind==='chat'){if(OL.blocks.has(p.player))return;onLog('<b>'+esc(p.name)+':</b> '+esc(p.text));if(p.player!==OL.meId)snd(880,.05,'triangle',.04);return}
+  if(e.kind==='gift'){if(OL.blocks.has(p.from))return;onLog('<b>'+esc(p.from_name)+'</b> sent '+({like:'a like',dislike:'a thumbs down',heart:'a heart',roses:'roses',jackpot:'a jackpot'}[p.kind]||'a gift')+' to '+(p.to===OL.meId?'<b>you</b>':esc((OL.seatsBy[p.seat]?.lumora_players?.name)||'a player')));refreshGifts();return}
+  if(e.kind==='cheque'){if((p.to||[]).includes(OL.meId)){fanfare();coins(24);toast(p.from_name+' gave you '+p.qty+' × '+short(p.value)+' cheque');OL.cheques[String(p.value)]=(OL.cheques[String(p.value)]||0)+p.qty}onLog('<b>'+esc(p.from_name)+'</b> gave '+p.qty+' × '+short(p.value)+' cheque'+((p.to||[]).length>1?' to everyone':''));return}
   if(e.kind==='spin'){
     if(p.state){OL.room.state=p.state;onMode()}
     if(p.player===OL.meId)return;
-    const seatEl=$('seat'+p.seat);if(seatEl){seatEl.classList.remove('flash');void seatEl.offsetWidth;seatEl.classList.add('flash')}
+    glow(p.seat,p.coinman||p.scatter_prize||p.win>=OL.bets[0]*30?'big':p.win>0?'small':'spin');if(p.win>0){const w=$('seat'+p.seat)?.querySelector('.wt');if(w){const r=OL.seatsBy[p.seat];if(r){r.won_today=(+r.won_today||0)+p.win;w.textContent=short(r.won_today)}}}
     if(p.share>0){OL.chips+=p.share;onHud();chime();coins(16);onLog('<b>'+esc(p.name)+'</b> hit '+p.scatters+' scatters: you get <b>+'+short(p.share)+'</b>!');toast('+'+short(p.share)+' from '+p.name+'\u2019s scatters')}
     else if(p.win>=OL.bets[0]*20)onLog('<b>'+esc(p.name)+'</b> won '+short(p.win));
     if(p.mode&&p.mode.event)modeEvent(p.mode,false);
@@ -1212,6 +1351,7 @@ function onlineAnimate(grid,quick){
 async function onSpin(){
   if(OL.busy)return;const bet=OL.bets[OL.bi];
   if(OL.free<=0&&OL.chips<bet){OL.auto=0;onHud();toast('Not enough chips for this bet');return}
+  glow(OL.seat,'spin');
   OL.busy=true;onHud();$('onLines').innerHTML='';$('onWin').className='winBig';document.querySelectorAll('#onReels .cell.win').forEach(c=>c.classList.remove('win'));
   if(OL.free<=0)OL.chips-=bet;onHud();snd(220,.12,'sawtooth',.03);
   let r;
@@ -1222,13 +1362,16 @@ async function onSpin(){
   r.wins.forEach((w,i)=>{const ln=OLINES[w.line];for(let c=0;c<w.n;c++)cellAt2(c,ln[c]).classList.add('win');$('onLines').innerHTML+=`<polyline points="${ln.map((row,c)=>(c*100+50)+','+(row*100+50)).join(' ')}" fill="none" stroke="${LCOL[i%5]}" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`});
   if(r.scatters>=3)r.grid.forEach((v,i)=>{if(v===10)cellAt2(Math.floor(i/3),i%3).classList.add('win')});
   if(r.total>0){const wb=$('onWin');wb.className='winBig show '+(r.total>=bet*15?'huge':r.total>=bet*3?'mid':'');wb.innerHTML='<small>'+(r.scatter_prize?r.scatters+' SCATTERS':'WIN')+'</small><b>'+short(r.total)+'</b>';chime()}
-  $('onMsg').innerHTML=r.scatter_prize?`<b>+${short(r.scatter_prize)}</b><span>everyone else gets ${short(r.share)}</span>`:r.total>0?`<b>+${fmt(r.total)}</b>`:'<span>No win – spin again</span>';
+  $('onMsg').innerHTML=r.scatter_prize?`<b>+${short(r.scatter_prize)}</b><span>everyone else gets ${short(r.share)}</span>`:r.total>0?`<b>+${short(r.total)}</b>`:'<span>No win – spin again</span>';
+  glow(OL.seat,r.coinman||r.scatter_prize||r.total>=bet*15?'big':r.total>0?'small':'');
+  if(r.coin_cell>=0){await coinFly(cellAt2(Math.floor(r.coin_cell/3),r.coin_cell%3));OL.coins=r.coins;OL.cheques=r.cheques;onHud();if(r.cheque){fanfare();coins(30);onLog('You earned a <b>'+short(r.cheque)+' cheque</b>!');await modal('Cheque earned!',chequeArt(r.cheque)+'<p>3 gold coins collected. Find it under Cheques: cash it in or give it away.</p>','Great')}}
   if(r.scatter_prize){onLog('You hit <b>'+r.scatters+' scatters</b>: +'+short(r.scatter_prize)+' and the room gets '+short(r.share)+' each!');coins(24)}
   if(r.mode&&r.mode.event){modeEvent(r.mode,true);if(r.mode.event!=='team_full')OL.free=r.free_spins}
   if(r.coinman){await coinmanShow(r.coinman,OL.me)}
   if(r.total>=bet*15&&!r.coinman)await bigWin(r.total,bet);
   OL.busy=false;onHud();
-  if(OL.auto>0||OL.free>0){if(OL.auto>0)OL.auto--;onHud();if(OL.auto>0||OL.free>0)setTimeout(()=>{if($('on'))onSpin()},700)}
+  if(OL.auto>0)OL.autoN=(OL.autoN||0)+1;
+  onHud();if(OL.auto>0||OL.free>0)setTimeout(()=>{if($('on')&&(OL.auto>0||OL.free>0))onSpin()},700)
 }
 function coinmanShow(amount,who){
   return new Promise(res=>{
@@ -1282,7 +1425,7 @@ async function doSpin(){
 async function rescue(){S.chips+=25e3;save();hud();chime();await modal('Running low','<p>Here are <b>'+short(25e3)+'</b> free chips to keep playing.</p>','Thanks')}
 {
   const sp=$('spinBtn');let ht=null,held=false;
-  sp.addEventListener('pointerdown',e=>{if(sp.disabled)return;held=false;if(auto>0){auto=0;hud();return}ht=setTimeout(()=>{held=true;auto=25;hud();doSpin()},600)});
+  sp.addEventListener('pointerdown',e=>{if(sp.disabled)return;held=false;if(auto>0){auto=0;hud();return}ht=setTimeout(()=>{held=true;auto=Infinity;hud();doSpin()},600)});
   sp.addEventListener('pointerup',()=>{if(ht){clearTimeout(ht);ht=null;if(!held&&auto===0)doSpin()}});
   sp.addEventListener('pointerleave',()=>{if(ht&&!held){clearTimeout(ht);ht=null}});
   sp.addEventListener('contextmenu',e=>e.preventDefault());
