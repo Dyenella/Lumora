@@ -443,7 +443,7 @@ button:disabled{opacity:.45;cursor:default}
 <style>
 body.ingame .top{display:none}
 #game{--win:#103d22;--mbg:#1f6b3a;--acc:#e0303b;max-width:600px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;gap:8px;padding:8px 8px 10px;background:linear-gradient(var(--mbg),#0006)}
-#game.candy{background:none}
+#game.candy,#game.hasbg{background:none}
 .gtop{display:flex;align-items:center;gap:8px}
 .gtop h2{flex:1;text-align:center;font-size:24px;color:#fff;-webkit-text-stroke:1px #0005;text-shadow:0 3px 0 #0004}
 .cb{min-width:44px;padding:0 12px;border-radius:14px;background:linear-gradient(#ff8fc0,#e4589a);box-shadow:0 4px 0 #a3245f,inset 0 2px 0 #ffffff70;color:#fff;font-weight:800;font-size:15px}
@@ -959,7 +959,7 @@ const M=[
  {name:'Candy Works',card:'card-candy',lcard:'sp-card-candy',lvl:1,bg:'#e4589a',win:'rgba(70,10,50,.55)',acc:'#ffd23d',special:'candy',tag:'Trail · Vault Deal · Factory Pot',
   syms:['@hard','@marsh','@licorice','@lolly','@waffle','@choco','@boss','@wild','@trail'],
   names:['Hard candy','Marshmallow','Licorice','Lollipop','Stroopwafel','Choco letter','Factory Boss','Wild','Trail']},
- {name:'Tulip Fields',lvl:1,bg:'#1f6b3a',win:'#0f3a21',acc:'#e0303b',tag:'5 reels · 20 lines · free spins',
+ {name:'Tulip Fields',bgimg:'tl-bg',lvl:1,bg:'#1f6b3a',win:'#0f3a21',acc:'#e0303b',tag:'5 reels · 20 lines · free spins',
   syms:['@tl-red','@tl-yellow','@tl-purple','@tl-pink','@tl-can','@tl-basket','@tl-cheese','@tl-clogs','@tl-bike','@tl-mill','@tl-wild','@tl-scat'],
   names:['Red Tulips','Yellow Tulips','Purple Tulips','Pink Tulips','Watering Can','Tulip Basket','Cheese','Clogs','Bicycle','Windmill','Golden Tulip Wild','Tulip Vase Scatter'],
   eng:{pay:[[0,0,0,12,35,120],[0,0,0,14,40,140],[0,0,0,16,45,160],[0,0,0,19,60,190],[0,0,0,30,95,300],[0,0,0,35,120,350],[0,0,0,45,190,600],[0,0,0,70,275,950],[0,0,0,120,475,1900],[0,0,0,170,700,2800],[0,0,0,225,950,4700]],w:[26,24,21,18,14,11,8,6,4,3,3.6,3.9],wild:10,scat:11}},
@@ -1165,7 +1165,7 @@ function openMachine(i,r='n'){
   mi=i;room=r;BETS=ROOMS[r].bets;S.betIdx=0;const m=M[i],g=$('game');setEng(m);
   g.style.setProperty('--mbg',m.bg);g.style.setProperty('--win',m.win);g.style.setProperty('--acc',m.acc);
   $('gName').textContent=m.name;
-  g.classList.toggle('candy',!!m.special);$('gbg').classList.toggle('on',!!m.special);
+  g.classList.toggle('candy',!!m.special);g.classList.toggle('hasbg',!!m.bgimg);$('gbg').style.backgroundImage=m.bgimg?`url(assets/${m.bgimg}.webp)`:'';$('gbg').classList.toggle('on',!!m.special||!!m.bgimg);
   curGrid=isCandy()?cSpinGrid():spinGrid();
   $('reels').innerHTML=curGrid.map(col=>`<div class="reel"><div class="strip">${col.map(cellHTML).join('')}</div></div>`).join('')+'<svg class="lines" id="lines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="winBig"></div>';
   setMsg('<span>Good luck!</span>');
