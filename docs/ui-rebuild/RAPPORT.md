@@ -52,4 +52,3 @@ Productie is NIET aangepast. Alles staat op branch `ui-rebuild`.
 - Een echte kaartafbeelding voor de Candy Trail ontbreekt nog (component is er klaar voor).
 - Op hoge schermen (bijv. 390×844) blijft er wat ruimte boven en onder de reels. De cellen worden niet hoger dan 1 : 1,5 om vervorming te voorkomen.
 - Inbox en Friends zijn nog placeholders (Inbox: melding; Friends werkt alleen in live rooms).
-EOF
