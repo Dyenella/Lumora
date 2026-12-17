@@ -442,6 +442,50 @@ body[data-rad="1"] #lobby .lstage .prof,body[data-rad="2"] #lobby .lstage .prof,
 .coinHit{animation:coinHit .6s ease}
 @keyframes coinHit{30%{transform:translate(-50%,-50%) scale(1.15);filter:drop-shadow(0 0 16px #ffd23d)}}
 .sFace.coinHit{animation:coinHitF .6s ease}@keyframes coinHitF{30%{transform:scale(1.12);filter:drop-shadow(0 0 16px #ffd23d)}}
+
+/* staged classic rooms */
+#game.staged{position:fixed!important;inset:0;max-width:none!important;min-height:0!important;padding:0!important;display:grid!important;place-items:center;container-type:size;background:#0a0a0a!important;overflow:hidden;z-index:5}
+#game.staged>:not(.gstage):not(input){display:none!important}
+#game.staged::before{content:"";position:absolute;inset:-40px;background:var(--gsbg) center/cover;filter:blur(22px) brightness(.55)}
+.gstage{position:relative;container-type:size;width:min(100cqw,calc(100cqh*var(--ar)));height:min(100cqh,calc(100cqw/var(--ar)));background:0 0/100% 100% no-repeat}
+.gstage>.gpos{position:absolute!important;margin:0!important;max-width:none!important;min-width:0!important;min-height:0!important;transform:none;box-sizing:border-box}
+#game.staged #menuBtn,#game.staged #cShop,#game.staged #addBtn,#game.staged #betDown,#game.staged #betUp,#game.staged #trailBtn{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;color:transparent!important;animation:none!important;border-radius:999px}
+#game.staged #menuBtn img,#game.staged #cShop img,#game.staged #trailBtn img,#game.staged #addBtn{font-size:0!important}
+#game.staged #menuBtn img,#game.staged #cShop img,#game.staged #trailBtn img{display:none}
+#game.staged #trailBtn{display:block!important}
+#game.staged #trailTxt{position:absolute;left:49%;right:4%;top:28%;bottom:28%;display:grid;place-items:center;font:700 3.6cqw Georgia,serif;color:#5a1a2a;background:none!important;padding:0!important}
+#game.staged .gpos:active{background:#ffffff1a!important}
+#game.staged #seats{display:block!important;padding:0!important;gap:0!important;pointer-events:none}
+#game.staged #seats>.seat{position:absolute!important;pointer-events:auto;padding:0!important;background:none!important;border:0!important;margin:0!important;animation:none!important}
+#game.staged .invT{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:Georgia,"Times New Roman",serif;line-height:1}
+#game.staged .invT b{font-weight:300;font-size:6cqw;line-height:.85}#game.staged .invT small{font-size:2.9cqw;background:none!important;border:0!important;padding:0!important;color:#fff!important;font-weight:400!important}
+#game.staged #potLbl{display:grid;place-items:center;font:700 3.6cqw Georgia,serif;color:#5a1a2a;letter-spacing:.04em;white-space:nowrap}
+#game.staged #potTxt{display:grid;place-items:center;font:700 8cqw Georgia,serif;line-height:1;white-space:nowrap;background:linear-gradient(#fff8d6,#f6d77e 40%,#c9902a 75%,#f8e3a0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .3cqw 0 #5a1020)}
+#game.staged .keyRow>b{display:grid;place-items:center;font:700 3.7cqw Georgia,serif;color:#ffe9a8;white-space:nowrap}
+#game.staged #slots{display:grid!important;grid-template-columns:repeat(10,1fr);grid-template-rows:1fr 1fr;place-items:center;gap:0!important;padding:0!important;background:none!important}
+#game.staged #slots img{width:70%;height:auto;max-height:90%;opacity:.35;filter:grayscale(.6)}#game.staged #slots img.on{opacity:1;filter:drop-shadow(0 0 4px #ffd23d)}
+#game.staged #reels{border:0!important;background:none!important;box-shadow:none!important;border-radius:1.6cqw!important;overflow:hidden;gap:0!important;padding:0!important}
+#game.staged #reels .reel{aspect-ratio:auto!important;height:100%;border:0!important;box-shadow:none!important;background:none!important}
+#game.staged #reels .cell{aspect-ratio:var(--ca)!important;padding:11%!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+#game.staged #reels .cell img{filter:drop-shadow(0 1cqw 1cqw #0009)}
+#game.staged #msg,#game.staged #fsBar{display:grid!important;place-items:center;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font:italic 700 4.2cqw Georgia,serif;color:#ffe9a8;white-space:nowrap;overflow:hidden}
+#game.staged #fsBar.hidden{display:none!important}#game.staged #fsBar:not(.hidden)+*{}
+#game.staged #msg span,#game.staged #msg b{font:inherit;color:inherit}
+#game.staged #chatLog{display:flex;align-items:center;font:3.6cqw Georgia,serif;color:#fff;overflow:hidden;white-space:nowrap;max-height:none!important}
+#game.staged #chatLog p{display:none;margin:0;overflow:hidden;text-overflow:ellipsis}#game.staged #chatLog p:last-child{display:block}
+#game.staged #meFace{border-radius:50%;overflow:hidden;display:grid;place-items:center}
+#game.staged #meFace img,#game.staged #meFace svg{width:100%;height:100%;object-fit:cover}
+#game.staged #lvlStar{background:none!important;display:grid;place-items:center;font:700 2.6cqw Georgia,serif!important;color:#3a2200!important;width:auto!important;height:auto!important;clip-path:none!important;text-shadow:none!important}
+#game.staged #balTxt,#game.staged #betTxt{display:flex;align-items:center;justify-content:center;font:700 5.4cqw Georgia,"Times New Roman",serif;color:#f6dc98;text-shadow:0 .3cqw 0 #000;white-space:nowrap}
+#game.staged #betTxt{font-size:5cqw}
+#game.staged #spinBtn{background:transparent!important;border:0!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;animation:none!important;border-radius:999px!important;width:auto!important}
+#game.staged #spinBtn small{color:transparent!important}
+#game.staged #spinBtn:active{background:radial-gradient(#ffffff40,transparent 70%)!important}
+#game.staged #spinBtn.auto,#game.staged #spinBtn.fs{background:radial-gradient(ellipse at 50% 25%,#fff6cf,#f4cf6a 35%,#c9902a 70%,#8a5a12)!important;color:#2a1600!important;font:700 6cqw Georgia,serif!important}
+#game.staged #spinBtn.auto small,#game.staged #spinBtn.fs small{color:#2a1600!important;font-size:2.4cqw!important}
+#game.staged #chatLog{justify-content:flex-start!important}#game.staged #chatLog p{width:100%}
+#game.staged #trailTxt{font-size:3cqw!important;left:50%!important;right:5%!important;white-space:nowrap;transform:none!important;bottom:28%!important;border-radius:0!important}
+#game.staged #msg{padding:0 3%!important}
 </style>
 </head>
 <body>
@@ -1154,7 +1198,7 @@ function hud(){
   $('lvlTxt').textContent='Level '+S.level;
   $('xpBar').style.width=xpPct()+'%';document.querySelectorAll('.xpRing').forEach(r=>r.style.setProperty('--p',xpPct()+'%'));
   if(S.betIdx>maxBetIdx())S.betIdx=maxBetIdx();
-  $('balTxt').textContent=short(S.chips);
+  $('balTxt').textContent=$('game').classList.contains('staged')?fmt(S.chips):short(S.chips);
   $('lvlStar').textContent=S.level;if($('lStar'))$('lStar').textContent=S.level;
   $('wonTxt').textContent=short(today().won);
   $('betTxt').textContent=short(BETS[S.betIdx]);
@@ -1164,7 +1208,7 @@ function hud(){
   const sp=$('spinBtn');
   sp.disabled=fsLeft>0||(busy&&auto===0);
   sp.classList.toggle('auto',auto>0);
-  sp.innerHTML=auto>0?'STOP<small>auto</small>':fsLeft>0?'FREE<small>'+fsLeft+' left</small>':'SPIN<small>hold = auto</small>';
+  sp.classList.toggle('fs',fsLeft>0);sp.innerHTML=auto>0?'STOP<small>auto</small>':fsLeft>0?'FREE<small>'+fsLeft+' left</small>':'SPIN<small>hold = auto</small>';
   $('fsBar').classList.toggle('hidden',fsLeft<=0);
   $('fsBar').textContent='Free spins: '+fsLeft+'  ·  wins x2  ·  '+short(fsWin);
   const cm=isCandy();
@@ -1177,6 +1221,7 @@ function credit(x){x=Math.round(x);if(x<=0)return;S.chips+=x;today().won+=x}
 function say(html){const l=$('chatLog');const p=document.createElement('p');p.innerHTML=html;l.appendChild(p);while(l.children.length>20)l.firstChild.remove()}
 function faceHTML(){return S.photo?`<img src="${S.photo}" alt="">`:svg('@lolly')}
 function seats(){
+  const gst=document.querySelector('#game.staged .gstage');if(gst){const P=JSON.parse(gst.dataset.seats);$('seats').innerHTML=P.map(p=>`<button class="seat empty st" data-inv="1" style="${p}"><span class="invT"><b>+</b><small>Invite</small></span></button>`).join('');$('meFace').innerHTML=faceHTML();return}
   $('seats').innerHTML=[0,1,2,3,4].map(i=>i===1?`<div class="seat me"><div class="ring"><div class="face">${faceHTML()}</div></div><small>${short(today().won)} today</small></div>`:`<button class="seat empty" data-inv="1"><div class="ring"><div class="face">${isCandy()?`<img src="assets/seat${[0,0,1,2,3][i]}.webp" alt="">`:'+'}</div></div><em class="plus">+</em><small>Invite</small></button>`).join('');
   $('meFace').innerHTML=faceHTML();
 }
@@ -1286,6 +1331,19 @@ $('helpBtn').onclick=()=>openHelp();
 /* ---------- machine ---------- */
 const cellHTML=v=>`<div class="cell">${svg(M[mi].syms[v])}</div>`;
 const fillPick=()=>isCandy()?cpick():pick();
+
+/* ===== staged rooms (Candy Works, Tulip Fields) ===== */
+const GSTAGE={"Candy Works":{"img": "cw-room", "ar": 0.5128498001142204, "ca": "170.8/223.33333333333334", "seats": ["left:17.483%;top:4.797%;width:9.800%;height:5.026%", "left:30.401%;top:2.741%;width:9.800%;height:5.026%", "left:44.098%;top:0.286%;width:11.581%;height:5.939%", "left:59.688%;top:2.741%;width:9.800%;height:5.026%", "left:72.717%;top:4.797%;width:9.800%;height:5.026%"], "P": {"#menuBtn": "left:2.004%;top:0.571%;width:9.354%;height:4.854%", "#cShop": "left:77.394%;top:1.028%;width:21.158%;height:3.427%", "#potLbl": "left:16.704%;top:21.873%;width:44.321%;height:1.999%", "#potTxt": "left:17.817%;top:23.986%;width:42.316%;height:3.883%", "#trailBtn": "left:66.815%;top:21.987%;width:26.726%;height:5.997%", ".keyRow>b": "left:11.136%;top:30.668%;width:26.503%;height:2.456%", "#slots": "left:45.100%;top:29.812%;width:43.987%;height:4.226%", "#reels": "left:2.450%;top:36.094%;width:95.100%;height:38.264%", "#msg": "left:35.412%;top:76.927%;width:29.399%;height:2.456%", "#fsBar": "left:35.412%;top:76.927%;width:29.399%;height:2.456%", "#chatLog": "left:13.920%;top:80.525%;width:82.962%;height:3.427%", "#meFace": "left:2.561%;top:88.235%;width:11.581%;height:5.939%", "#lvlStar": "left:11.136%;top:92.633%;width:4.009%;height:2.627%", "#addBtn": "left:26.281%;top:87.778%;width:5.568%;height:2.570%", "#balTxt": "left:32.517%;top:87.778%;width:35.189%;height:2.570%", "#betDown": "left:22.049%;top:91.491%;width:6.904%;height:3.598%", "#betTxt": "left:31.737%;top:92.975%;width:25.278%;height:2.513%", "#betUp": "left:59.577%;top:91.491%;width:7.238%;height:3.598%", "#spinBtn": "left:72.383%;top:87.379%;width:26.169%;height:8.281%"}},"Tulip Fields":{"img": "tf-room", "ar": 0.75, "ca": "208.0/257.3333333333333", "seats": ["left:13.536%;top:10.843%;width:10.681%;height:8.011%", "left:29.650%;top:6.215%;width:10.681%;height:8.011%", "left:44.659%;top:2.693%;width:10.681%;height:8.011%", "left:59.761%;top:6.215%;width:10.681%;height:8.011%", "left:75.875%;top:10.843%;width:10.681%;height:8.011%"], "P": {"#menuBtn": "left:2.026%;top:1.036%;width:7.919%;height:5.525%", "#cShop": "left:83.333%;top:1.381%;width:15.654%;height:4.144%", "#reels": "left:2.210%;top:21.064%;width:95.764%;height:53.315%", "#msg": "left:34.991%;top:75.622%;width:29.926%;height:3.660%", "#fsBar": "left:34.991%;top:75.622%;width:29.926%;height:3.660%", "#chatLog": "left:26.243%;top:80.456%;width:71.363%;height:3.315%", "#meFace": "left:1.842%;top:87.431%;width:9.576%;height:7.182%", "#lvlStar": "left:8.932%;top:92.887%;width:3.499%;height:2.762%", "#addBtn": "left:21.639%;top:86.878%;width:5.064%;height:3.729%", "#balTxt": "left:28.085%;top:86.809%;width:43.278%;height:4.006%", "#betDown": "left:17.956%;top:91.851%;width:6.169%;height:4.489%", "#betTxt": "left:27.624%;top:93.577%;width:31.768%;height:2.762%", "#betUp": "left:62.615%;top:91.851%;width:6.262%;height:4.489%", "#spinBtn": "left:73.665%;top:86.671%;width:25.046%;height:9.323%"}}};
+let gMoved=[];
+function fitText(el){if(!el)return;el.style.fontSize='';const f=parseFloat(getComputedStyle(el).fontSize),r=document.createRange();r.selectNodeContents(el);const tw=r.getBoundingClientRect().width,cs=getComputedStyle(el),aw=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-6;if(tw>aw&&aw>0)el.style.fontSize=Math.max(7,f*aw/tw)+'px'}
+function unstageGame(){const g=$('game');gMoved.reverse().forEach(([e,p,n,st])=>{if(n&&n.parentNode===p)p.insertBefore(e,n);else p.appendChild(e);if(st===null)e.removeAttribute('style');else e.setAttribute('style',st);e.classList.remove('gpos')});gMoved=[];g.querySelector('.gstage')?.remove();g.classList.remove('staged');g.style.removeProperty('--ar');g.style.removeProperty('--ca')}
+function stageGame(m){unstageGame();const cfg=GSTAGE[m.name];if(!cfg)return;const g=$('game');g.classList.add('staged');g.style.setProperty('--ar',cfg.ar);g.style.setProperty('--ca',cfg.ca);g.style.setProperty('--gsbg',`url(assets/${cfg.img}.webp)`);
+  const st=document.createElement('div');st.className='gstage';st.style.backgroundImage=`url(assets/${cfg.img}.webp)`;g.appendChild(st);
+  const mv=(e,pos)=>{if(!e)return;gMoved.push([e,e.parentNode,e.nextSibling,e.getAttribute('style')]);e.classList.add('gpos');e.setAttribute('style',(e.getAttribute('style')||'')+';'+pos);st.appendChild(e)};
+  mv($('seats'),'left:0;top:0;width:100%;height:100%');for(const k in cfg.P)mv(g.querySelector(k),cfg.P[k]);
+  st.dataset.seats=JSON.stringify(cfg.seats);
+  ['balTxt','betTxt','potTxt','msg','trailTxt'].forEach(id=>{const el=$(id);if(el&&!el._fit){el._fit=1;new MutationObserver(()=>requestAnimationFrame(()=>fitText(el))).observe(el,{childList:true,characterData:true,subtree:true})}});
+  requestAnimationFrame(()=>['balTxt','betTxt','potTxt','msg','trailTxt'].forEach(id=>fitText($(id))))}
 function openMachine(i,r='n'){
   mi=i;room=r;BETS=ROOMS[r].bets;S.betIdx=0;const m=M[i],g=$('game');setEng(m);
   g.style.setProperty('--mbg',m.bg);g.style.setProperty('--win',m.win);g.style.setProperty('--acc',m.acc);
@@ -1295,10 +1353,10 @@ function openMachine(i,r='n'){
   $('reels').innerHTML=curGrid.map(col=>`<div class="reel"><div class="strip">${col.map(cellHTML).join('')}</div></div>`).join('')+'<svg class="lines" id="lines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="winBig"></div>';
   setMsg('<span>Good luck!</span>');
   document.body.classList.add('ingame');seats();$('chatLog').innerHTML='';say('Welcome to <b>'+m.name+'</b> · '+ROOMS[r].name+' room! Seats fill up when rooms go online.');
-  $('lobby').classList.add('hidden');g.classList.remove('hidden');
+  $('lobby').classList.add('hidden');g.classList.remove('hidden');stageGame(m);seats();
   scrollTo(0,0);hud();
 }
-function toLobby(){if(busy||fsLeft>0||auto>0)return;clearWins();document.body.classList.remove('ingame');$('gbg').classList.remove('on');$('game').classList.add('hidden');$('lobby').classList.remove('hidden');lobby();hud()}
+function toLobby(){if(busy||fsLeft>0||auto>0)return;unstageGame();clearWins();document.body.classList.remove('ingame');$('gbg').classList.remove('on');$('game').classList.add('hidden');$('lobby').classList.remove('hidden');lobby();hud()}
 const setMsg=h=>$('msg').innerHTML=h;
 const reelEls=()=>[...$('reels').querySelectorAll('.reel')];
 const cellAt=(c,r)=>reelEls()[c].firstElementChild.children[r];
