@@ -275,6 +275,18 @@ button:disabled{opacity:.45;cursor:default}
 }
 .onl{container-type:size}
 .onl>.stage{width:min(100cqw,calc(100cqh*898/1752))!important;height:min(100cqh,calc(100cqw*1752/898))!important}
+
+/* ===== lobby fits the screen ===== */
+#lobby{height:100dvh;min-height:0!important;overflow:hidden;padding-bottom:calc(90px + env(safe-area-inset-bottom))!important}
+@media (min-width:600px){#lobby{height:100%!important;background-attachment:scroll!important}html,body{overflow:hidden}}
+#lobby>*{flex:none}
+.lLogo{width:auto!important;height:clamp(54px,13dvh,120px);max-width:70%;margin:2px auto 0!important}
+.lTabs{margin:6px 0 4px!important}
+#lobby .machines{flex:1 1 0!important;min-height:0;align-items:stretch;padding:6px 14px 8px!important}
+#lobby .mcard{flex:0 0 auto!important;height:100%;width:auto;max-height:100%;aspect-ratio:5/8}
+#lobby .promo{flex:0 1 auto!important;height:min(17dvh,calc((100vw - 28px)/3));max-height:150px;width:auto;aspect-ratio:3/1;align-self:center;max-width:calc(100% - 28px);margin:4px auto 0!important}
+#lobby .lNote{margin:6px 16px 0!important;font-size:11px}
+@media (max-height:700px){#lobby .lNote{display:none}}
 </style>
 </head>
 <body>
