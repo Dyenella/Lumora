@@ -449,6 +449,13 @@ button:disabled{opacity:.45;cursor:default}
 .ofCh{width:30px;height:30px;object-fit:contain}
 .ofB{width:100%;padding:10px!important;font-size:17px!important}
 .of.done{filter:saturate(.4) brightness(.8)}
+.shTabs{grid-template-columns:repeat(4,1fr)!important}.shTabs button{font-size:12px!important}
+.cqs{display:grid;gap:8px}
+.cq{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:10px;padding:10px;border-radius:16px;background:linear-gradient(135deg,#14361f,#07160c 70%);border:1.5px solid #d9b25c;box-shadow:0 6px 14px #0009}
+.cqArt{position:relative;height:52px;border-radius:8px;background:linear-gradient(135deg,#f6edd0,#d9c48e);border:2px solid #8a6a22;color:#3a2a08;display:grid;place-content:center;text-align:center;box-shadow:3px 3px 0 #b89a52,6px 6px 0 #8f7638}
+.cqArt small{font:700 7px system-ui,sans-serif;letter-spacing:.1em}.cqArt b{font:700 17px Georgia,serif;color:#1f5c2c}
+.cqArt i{position:absolute;right:-6px;top:-8px;padding:1px 6px;border-radius:99px;background:#e0303b;color:#fff;font:800 11px system-ui,sans-serif}
+.cqI b{display:block;font:700 16px Georgia,serif;color:#ffe08a}.cqI small{color:#cdbf9c;font-size:11px}
 .shH{font:700 18px Georgia,serif!important;color:#e7c47a;margin:14px 2px 6px!important}
 .mems{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mem{display:grid;gap:4px;padding:10px;border-radius:16px;border:1.5px solid #d9b25c;text-align:center}.mem.v{background:linear-gradient(135deg,#2a2c7a,#0d0f30)}.mem.u{background:linear-gradient(135deg,#5a4520,#1b140a)}
@@ -1440,7 +1447,7 @@ const starPct=()=>Math.min(10,S.stars||0)*2;
 const radBonus=()=>RAD[radLv()].b+starPct();
 function radPaint(){const i=radLv();document.body.dataset.rad=i;document.documentElement.style.setProperty('--rad',RAD[i].c)}
 function addLumens(bet){const before=radLv();S.lumens=(S.lumens||0)+bet/1000;const after=radLv();if(after>before){radPaint();toast('Your glow is now '+RAD[after].n+'! +'+RAD[after].b+'% on your next purchase')}}
-const PACKS=[{p:'€0,99',c:2e6},{p:'€1,99',c:4.5e6},{p:'€4,99',c:12.5e6},{p:'€9,99',c:28e6},{p:'€19,99',c:65e6,best:1},{p:'€49,99',c:180e6}];
+const PACKS=[{p:'€0,99',c:2e6},{p:'€1,99',c:4.5e6},{p:'€4,99',c:12.5e6},{p:'€9,99',c:28e6},{p:'€19,99',c:65e6,best:1},{p:'€49,99',c:180e6},{p:'€99,99',c:420e6},{p:'€249,99',c:1.2e9}];
 const coinStack=n=>`<span class="csk">${Array.from({length:n},(_,k)=>`<img src="assets/ic-coins.webp" alt="" style="--k:${k}">`).join('')}</span>`;
 const SLOTK={'Candy Works':'cw','Tulip Fields':'tf','Cosmic Voyage':'cv','Neon Fruit':'nf'};
 const slotKey=()=>SLOTK[M[mi].name]||'sl'+mi;
@@ -1464,10 +1471,12 @@ function openShop(tab){
   <p class="shNote">Play to fill your glow. A purchase uses your glow bonus and your glow starts again at Spark. Buying at Sun or higher earns a permanent star.</p>
   <div class="packs">${PACKS.map((p,k)=>`<div class="pk ${p.best?'best':''}">${p.best?'<span class="bv">BEST VALUE</span>':''}${coinStack(Math.min(5,k+1))}<div class="pkI"><b>${fmt(p.c*(1+bonus/100))}</b>${bonus?`<s>${fmt(p.c)}</s><small>+${bonus}% Radiance</small>`:'<small>chips</small>'}</div><button class="pkB" data-k="${k}">${p.p}</button></div>`).join('')}</div>`;
   const memHTML=`<div class="mems"><div class="mem v"><b>VIP</b><small>VIP rooms · higher daily bonus · forever</small><button class="pkB" data-m="vip">€15 one-time</button></div><div class="mem u"><b>Ultra VIP</b><small>All rooms · highest bonus · forever</small><button class="pkB" data-m="ultra">€35 one-time</button></div></div>`;
+  const chqHTML=`<p class="shNote">Buy cheques and give them to other players. In a room, tap a player or open <b>Cheques</b> in the menu to send one. You can also cash them yourself.</p>
+  <div class="cqs">${CHQ.map((c,k)=>`<div class="cq"><div class="cqArt"><small>LUMORA CHEQUE</small><b>${short(c.v)}</b><i>×${c.q}</i></div><div class="cqI"><b>${c.q} × ${short(c.v)}</b><small>${fmt(c.v*c.q)} in total</small></div><button class="pkB" data-cq="${k+1}">${c.p}</button></div>`).join('')}</div>`;
   ov.innerHTML=`<div class="shp"><button class="shX" aria-label="Close">✕</button>
   <h2 class="shT">Lumora Shop</h2>
-  <div class="shTabs" role="tablist"><button data-t="offers" class="${SHTAB==='offers'?'on':''}">Special offers</button><button data-t="coins" class="${SHTAB==='coins'?'on':''}">Coins</button><button data-t="mem" class="${SHTAB==='mem'?'on':''}">Membership</button></div>
-  <div class="shBody">${SHTAB==='coins'?coinsHTML:SHTAB==='mem'?memHTML:'<div class="ofLoad">Loading today\u2019s deals…</div>'}</div>
+  <div class="shTabs" role="tablist"><button data-t="offers" class="${SHTAB==='offers'?'on':''}">Offers</button><button data-t="coins" class="${SHTAB==='coins'?'on':''}">Coins</button><button data-t="chq" class="${SHTAB==='chq'?'on':''}">Cheques</button><button data-t="mem" class="${SHTAB==='mem'?'on':''}">VIP</button></div>
+  <div class="shBody">${SHTAB==='coins'?coinsHTML:SHTAB==='mem'?memHTML:SHTAB==='chq'?chqHTML:'<div class="ofLoad">Loading today\u2019s deals…</div>'}</div>
   <p class="shTest">Test mode: nothing is charged.</p></div>`;
   document.body.appendChild(ov);
   const close=()=>{clearInterval(ov._t);ov.remove()};
@@ -1475,6 +1484,7 @@ function openShop(tab){
   if(SHTAB==='offers')loadOffers(ov);
   ov.onclick=async e=>{if(e.target===ov){close();return}
     const tb=e.target.closest('.shTabs button');if(tb){close();openShop(tb.dataset.t);return}
+    const cb=e.target.closest('[data-cq]');if(cb){buyCheques(ov,+cb.dataset.cq,cb);return}
     const ob=e.target.closest('[data-of]');if(ob){buyOffer(ov,+ob.dataset.of,ob);return}
     const b=e.target.closest('.pkB');if(!b)return;
     if(b.dataset.m){S.member=b.dataset.m;save();toast((b.dataset.m==='ultra'?'Ultra VIP':'VIP')+' active (test)');close();openShop('mem');return}
@@ -1483,6 +1493,11 @@ function openShop(tab){
     const star=lv>=4;S.lumens=0;if(star)S.stars=Math.min(10,(S.stars||0)+1);save();radPaint();hud();if(typeof onHud==='function'&&OL)onHud();chime();coins(40);
     close();modal('Purchase complete (test)',`<p>You received <b>${fmt(amt)}</b> chips${bn?` including your +${bn}% Radiance bonus`:''}.</p>${star?'<p>You earned a permanent <b>star</b>! All future bonuses get +2%.</p>':''}<p class="small">Your glow starts again at Spark. Keep playing to fill it.</p>`,'Great');}
 }
+const CHQ=[{p:'€2,99',v:2e6,q:3},{p:'€9,99',v:5e6,q:5},{p:'€24,99',v:13e6,q:5},{p:'€49,99',v:18e6,q:10},{p:'€99,99',v:40e6,q:10},{p:'€249,99',v:110e6,q:10}];
+async function buyCheques(ov,idx,btn){btn.disabled=true;const t=await tok0();if(!t){btn.disabled=false;toast('Cheques need a connection to the game server');return}let r;try{r=await rpc('lumora_cheque_buy',{p_token:t,p_idx:idx})}catch(e){btn.disabled=false;toast('Could not complete, try again');return}
+  if(typeof OL!=='undefined'&&OL){OL.cheques=r.cheques}chime();coins(30);
+  const tot=Object.entries(r.cheques||{}).reduce((a,[k,n])=>a+n,0);
+  ov.remove();await modal('Cheques bought (test)',`<div class="big">${r.qty} × ${short(+r.value)}</div><p>You now have <b>${tot}</b> cheque${tot===1?'':'s'}. Give them to other players in a room, or cash them yourself.</p>`,'Great');openShop('chq')}
 const eur=v=>'€'+Number(v).toFixed(2).replace('.',',');
 function hms(ms){ms=Math.max(0,ms);const h=ms/36e5|0,m=ms/6e4%60|0,s=ms/1e3%60|0;return h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
 async function loadOffers(ov){const body=ov.querySelector('.shBody');
