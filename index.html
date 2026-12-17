@@ -522,6 +522,7 @@ body[data-rad="1"] #lobby .lstage .prof,body[data-rad="2"] #lobby .lstage .prof,
 .rwGot{display:grid;justify-items:center;margin-top:6px;padding:8px 14px;border-radius:12px;border:1.5px solid #d9b25c}.rwGot span{font-size:34px}.rwGot b{font:700 15px Georgia,serif}.rwGot small{font-size:11px;opacity:.8}
 .rwSet{color:#ffd56a;font-weight:800}
 .rwDot{position:absolute;top:2px;right:18%;min-width:18px;height:18px;border-radius:999px;background:#e0303b;color:#fff;font:800 11px Nunito,sans-serif;place-items:center;padding:0 4px;visibility:visible!important;z-index:2;border:2px solid #fff}
+.chImg{width:100%;height:auto;display:block}.rwC .chImg{width:92px}.rwAll .chImg{width:56px}.rwChestBig .chImg{width:170px;filter:drop-shadow(0 0 24px #ffd23d)}
 </style>
 </head>
 <body>
@@ -1351,7 +1352,9 @@ function openChestReward(t){const C=CHEST[t],chips=Math.round(freeAmt()*C.mult*(
   if(Math.random()<C.col){const keys=Object.keys(COLL),k=keys[Math.floor(Math.random()*3)],i=Math.floor(Math.random()*6);S.rw.coll[k][i]++;got=`<div class="rwGot"><span>${COLL[k].ic[i]}</span><b>${COLL[k].it[i]}</b><small>${COLL[k].n} collection</small></div>`;
     if(S.rw.coll[k].every(x=>x>0)&&!S.rw.sets[k]){S.rw.sets[k]=1;S.chips+=COLL[k].prize;got+=`<p class="rwSet">Collection complete! +${short(COLL[k].prize)} chips and a gold badge.</p>`}}
   save();hud();chime();coins(30);return `<div class="rwOpen" style="--c:${C.c}"><div class="rwChestBig">${chestSvg(t,true)}</div><p>${C.n} chest opened</p><b class="rwChips">+${fmt(chips)}</b>${got}</div>`}
-function chestSvg(t,open){const c=CHEST[t].c;return `<svg viewBox="0 0 64 56"><defs><linearGradient id="cg${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="#5a3a10"/></linearGradient></defs>${open?`<path d="M8 22 L14 6 H50 L56 22Z" fill="#2a1a0c" stroke="url(#cg${t})" stroke-width="2.5"/><circle cx="32" cy="22" r="14" fill="#ffd23d" opacity=".45"/>`:`<path d="M8 24 Q8 8 32 8 Q56 8 56 24Z" fill="#2a1a0c" stroke="url(#cg${t})" stroke-width="2.5"/>`}<rect x="8" y="24" width="48" height="26" rx="3" fill="#2a1a0c" stroke="url(#cg${t})" stroke-width="2.5"/><rect x="8" y="30" width="48" height="4" fill="url(#cg${t})"/><rect x="27" y="26" width="10" height="13" rx="2" fill="url(#cg${t})"/><circle cx="32" cy="33" r="2" fill="#2a1a0c"/></svg>`}
+function chestSvg(t,open){return `<img class="chImg" src="assets/${open?'ch-open':'ch-'+t}.webp" alt="">`;
+}
+function chestSvgOld(t,open){const c=CHEST[t].c;return `<svg viewBox="0 0 64 56"><defs><linearGradient id="cg${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d6"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="#5a3a10"/></linearGradient></defs>${open?`<path d="M8 22 L14 6 H50 L56 22Z" fill="#2a1a0c" stroke="url(#cg${t})" stroke-width="2.5"/><circle cx="32" cy="22" r="14" fill="#ffd23d" opacity=".45"/>`:`<path d="M8 24 Q8 8 32 8 Q56 8 56 24Z" fill="#2a1a0c" stroke="url(#cg${t})" stroke-width="2.5"/>`}<rect x="8" y="24" width="48" height="26" rx="3" fill="#2a1a0c" stroke="url(#cg${t})" stroke-width="2.5"/><rect x="8" y="30" width="48" height="4" fill="url(#cg${t})"/><rect x="27" y="26" width="10" height="13" rx="2" fill="url(#cg${t})"/><circle cx="32" cy="33" r="2" fill="#2a1a0c"/></svg>`}
 let rwTab='m';
 function openRewards(){rwState();document.getElementById('rwOv')?.remove();const ov=document.createElement('div');ov.id='rwOv';ov.className='shopOv';document.body.appendChild(ov);
   const draw=()=>{const W=S.rw,now=Date.now();let body='';
