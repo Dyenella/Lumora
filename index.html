@@ -621,13 +621,15 @@ body[data-rad="1"] #lobby .lstage .prof,body[data-rad="2"] #lobby .lstage .prof,
 
 <style>
 :root{--navy:#0b1a5c;--navy2:#13287f;--gold:#f4c542}
-#load{position:fixed;inset:0;z-index:90;background:#0b1a5c url(assets/load-bg.webp) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7vh 20px 5vh;transition:opacity .6s}
+#load{position:fixed;inset:0;z-index:90;background:#0b0e28 url(assets/splash.webp) center top/max(100%,calc(84vh * .6667)) auto no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px max(6vh,30px);transition:opacity .6s}
+@media (min-aspect-ratio:2/3){#load{background-size:auto 100%}}
+#load .lg{display:none!important}
 #load.done{opacity:0;pointer-events:none}
 #load .lg{width:min(84vw,460px);filter:drop-shadow(0 6px 18px #000a);animation:lgIn 1s cubic-bezier(.3,1.5,.5,1)}
 @keyframes lgIn{from{transform:scale(.4);opacity:0}}
 .ldBot{width:min(86vw,420px);text-align:center;display:grid;gap:10px}
-.ldBot p{margin:0;font-weight:800;color:#ffe9a6;text-shadow:0 2px 4px #000}
-.ldBar{height:18px;border-radius:99px;background:#0008;border:2px solid #ffe27a;overflow:hidden}
+.ldBot p{margin:0;font:800 16px Nunito,sans-serif;letter-spacing:.06em;color:#ffe9a6;text-shadow:0 2px 4px #000}
+.ldBar{height:14px;border-radius:99px;background:#05081fcc;border:1.5px solid #d9b25c;box-shadow:0 0 14px #ffcf5a33,inset 0 2px 4px #000a;overflow:hidden}
 .ldBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4c542,#fff3b0,#f4c542);background-size:200% 100%;animation:shine 1.2s linear infinite;transition:width .25s}
 @keyframes shine{to{background-position:-200% 0}}
 .ldBot small{color:#dbe4ff;font-size:12px;text-shadow:0 1px 3px #000}
@@ -679,7 +681,7 @@ body[data-rad="1"] #lobby .lstage .prof,body[data-rad="2"] #lobby .lstage .prof,
 .nav .mid span{color:#ffe27a}
 .nav .dot{position:absolute;right:22%;top:0;background:#e0303b;color:#fff;border-radius:999px;font-size:11px;padding:0 6px;border:2px solid #fff}
 </style>
-<div id="load"><img class="lg" src="assets/lumora-logo.webp" alt="Lumora"><div class="ldBot"><p id="ldTxt">Loading…</p><div class="ldBar"><i id="ldBar"></i></div><small>18+ only · Play money for fun · No real-money prizes</small></div></div>
+<link rel="preload" as="image" href="assets/splash.webp"><div id="load"><img class="lg" src="assets/lumora-logo.webp" alt="Lumora"><div class="ldBot"><p id="ldTxt">Loading…</p><div class="ldBar"><i id="ldBar"></i></div><small>18+ only · Play money for fun · No real-money prizes</small></div></div>
 <main id="lobby">
   <div class="lTop">
     <div class="prof"><div class="face" id="lFace"></div><img class="ring2" src="assets/ic-ring.webp" alt=""><span class="lvlB" id="lStar">1</span></div>
