@@ -514,6 +514,17 @@ body.ingame .top{display:none}
 @keyframes cmDance{to{transform:translateY(-10px) rotate(4deg)}}
 .cmOv h2{font-size:clamp(40px,12vw,64px);color:#ffe27a;-webkit-text-stroke:2px #8a5a08;text-shadow:0 5px 0 #8a5a08,0 0 30px #ffd23d}
 .cmOv .big{color:#ffe27a;font-size:clamp(34px,10vw,56px)}
+.onTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:-6px;position:relative;z-index:5}
+.onMenuW{position:relative}
+.onMenuB{position:relative;font-size:22px}
+.onMenuB .dot2{position:absolute;top:-3px;right:-3px}
+.onMenu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;display:grid;gap:4px;padding:8px;background:linear-gradient(#1c3594,#0b1a5c);border:2px solid #ffd23d;border-radius:16px;box-shadow:0 10px 24px #000a;animation:pop .2s}
+.onMenu button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#ffffff12;color:#fff;font-weight:800;font-size:15px;text-align:left}
+.onMenu button:active{background:#ffffff25}
+.onMenu img{width:30px}.onMenu .cheque.mini{width:44px;flex:none}
+.onMenu span{display:grid;line-height:1.1}.onMenu span small{display:flex;gap:2px;margin-top:3px}
+.onMenu span small i{width:16px;height:16px;opacity:.25;filter:grayscale(1)}.onMenu span small i.on{opacity:1;filter:none}
+.iIc{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffd23d;color:#3a2200;font-family:"Lilita One",sans-serif;font-weight:400;font-size:18px}
 .onTools{display:flex;gap:8px;align-items:center}
 .tb{display:flex;align-items:center;gap:6px;background:#13287f;border:1.5px solid #ffffff40;border-radius:12px;padding:4px 10px;color:#fff;font-weight:800;font-size:13px;position:relative;min-height:40px}
 .tb img{width:26px}.cheque.mini{width:44px;height:24px;border-width:1.5px}.cheque.mini small{font-size:7px}
@@ -1235,8 +1246,8 @@ async function openOnline(i,rtype){
 }
 function renderOnline(){
   const ov=$('on'),R=OL.room;
-  ov.innerHTML=`<div class="gtop"><button class="cb" id="onBack" aria-label="Leave room">‹</button><div class="onT"><b>Summer Paradise</b><small>Coinman's Fortune · Room ${R.room_no} · ${ROOMS[OL.rtype].name}${MODES[R.mode]?' · '+MODES[R.mode]:''}</small></div><button class="cb gold" id="onPay">i</button></div>
-  <div class="onTools"><button class="tb" id="onFr"><img src="assets/ic-friends.webp" alt="">Friends<i id="frDot" class="dot2 hidden"></i></button><button class="tb" id="onCq"><div class="cheque mini"><small>CHEQUE</small></div>Cheques</button><div class="coinM" title="3 gold coins = 1 cheque"><span id="coinSlots"></span><small>3 coins = cheque</small></div></div>
+  ov.innerHTML=`<div class="gtop onTop"><button class="cb" id="onBack" aria-label="Leave room">‹</button><div class="onMenuW"><button class="cb gold onMenuB" id="onMenu" aria-label="Menu" aria-expanded="false">☰<i id="frDot" class="dot2 hidden"></i></button>
+   <div class="onMenu hidden" id="onMenuL"><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div></div>
   <div class="seats" id="onSeats"></div>
   <div class="modeBox" id="onMode"></div>
   <div class="reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"><span>Scatters pay everyone in the room!</span></div></div>
@@ -1244,11 +1255,14 @@ function renderOnline(){
   <div class="bottom"><div class="me"><div class="ring"><div class="face">${faceHTML()}</div></div><span class="lvlStar">${S.level}</span><b id="onWon">0</b><small>WON TODAY</small></div><div class="mid"><div class="bal"><button class="cb gold" id="onAdd" aria-label="Shop">+</button><b id="onBal">0</b></div><div class="betRow"><button class="cb" id="onDown">−</button><div class="betMid"><small>TOTAL BET</small><b id="onBet">0</b><small>10 lines</small></div><button class="cb" id="onUp">+</button></div></div><button class="spin" id="onSpin">SPIN<small>hold = auto</small></button></div>`;
   ov.querySelector('#onBack').onclick=leaveOnline;
   ov.querySelector('#onAdd').onclick=()=>typeof openShop==='function'?openShop():toast('Shop coming soon');
-  ov.querySelector('#onFr').onclick=openFriends;
-  ov.querySelector('#onCq').onclick=openCheques;
+  const mL=ov.querySelector('#onMenuL'),mB=ov.querySelector('#onMenu'),mClose=()=>{mL.classList.add('hidden');mB.setAttribute('aria-expanded','false')};
+  mB.onclick=e=>{e.stopPropagation();const h=mL.classList.toggle('hidden');mB.setAttribute('aria-expanded',String(!h))};
+  ov.addEventListener('click',e=>{if(!e.target.closest('.onMenuW'))mClose()});
+  ov.querySelector('#onFr').onclick=()=>{mClose();openFriends()};
+  ov.querySelector('#onCq').onclick=()=>{mClose();openCheques()};
   ov.querySelector('.quick').onclick=e=>{const b=e.target.closest('[data-q]');if(b)sendChat(b.dataset.q)};
   ov.querySelector('#onChatF').onsubmit=e=>{e.preventDefault();const i=$('onChatI');sendChat(i.value);i.value=''};
-  ov.querySelector('#onPay').onclick=onlinePay;
+  ov.querySelector('#onPay').onclick=()=>{mClose();onlinePay()};
   ov.querySelector('#onDown').onclick=()=>{if(OL.bi>0){OL.bi--;onHud()}};
   ov.querySelector('#onUp').onclick=()=>{if(OL.bi<9){OL.bi++;onHud()}};
   const sp=ov.querySelector('#onSpin');let ht=null,held=false;
