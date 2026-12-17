@@ -1355,6 +1355,9 @@ html body #lobby .lstage .mcard:not(.lc) .ttl b{font:700 clamp(12px,5.2cqw,24px)
 html body #lobby .lstage .mcard:not(.lc) .ttl small{display:flex!important;align-items:center;justify-content:center;gap:1.5cqw;font:600 clamp(8px,2.8cqw,13px)/1.1 var(--lm-font)!important;color:#e9dcc0!important;white-space:nowrap;overflow:hidden}
 html body #lobby .lstage .mcard:not(.lc) .ttl small::before,html body #lobby .lstage .mcard:not(.lc) .ttl small::after{content:"";flex:0 1 6cqw;height:1px;background:#e7c47a99}
 html body #lobby .lstage .mcard:not(.lc) .fav{right:2.2cqw!important;top:2.2cqw!important;width:7cqw!important;height:7cqw!important;padding:1.4cqw!important;background:#0009!important;border:1px solid #e7c47a88!important;border-radius:50%}
+
+/* Typography system: display headings serif-gold (h1–h3), everything else Nunito via --lm-font */
+html body :is(.rwOv,.clOv,.shopOv,.fov,#ov,.pfOv,.lgMenu,#load,#toast) :is(p,small,b,span,button,em,li,label,input,strong,a,td,th,div,i,h4,h5):not(svg *):not(.cheque *):not(.cheque){font-family:var(--lm-font)!important}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
