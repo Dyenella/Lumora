@@ -488,7 +488,7 @@ button:disabled{opacity:.45;cursor:default}
 .pfBar{border-radius:99px;overflow:hidden}.pfBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(#ffe9a6,#d59a2e 60%,#a8711b);box-shadow:0 0 1.5cqw #ffcf5a99}
 .pfStat{display:grid;place-items:center;cursor:pointer;font:800 6cqw Nunito,sans-serif;color:#3a2408;text-shadow:0 .2cqw 0 #fff5}
 .pfHe,.pfCode{display:flex;align-items:center;font:700 3.7cqw Nunito,sans-serif;color:#f8ecd2}
-.chatIn{position:absolute;inset:8% 2% 8% 12%;width:auto;border:0;border-radius:99px;background:#140a18;color:#fff;font:700 3.4cqw Nunito,sans-serif;padding:0 3cqw;outline:1.5px solid #d9b25c;z-index:3}#game:not(.staged) .chatIn{position:relative;inset:auto;width:100%;font-size:14px;padding:6px 10px}
+#chatLog>.chatIn{position:absolute;inset:8% 2% 8% 12%;width:auto;border:0;border-radius:99px;background:#140a18;color:#fff;font:700 3.4cqw Nunito,sans-serif;padding:0 3cqw;outline:1.5px solid #d9b25c;z-index:3}#game:not(.staged) #chatLog>.chatIn{position:relative;inset:auto;width:100%;font-size:14px;padding:6px 10px}
 .shH{font:700 18px Georgia,serif!important;color:#e7c47a;margin:14px 2px 6px!important}
 .mems{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mem{display:grid;gap:4px;padding:10px;border-radius:16px;border:1.5px solid #d9b25c;text-align:center}.mem.v{background:linear-gradient(135deg,#2a2c7a,#0d0f30)}.mem.u{background:linear-gradient(135deg,#5a4520,#1b140a)}
@@ -1293,7 +1293,7 @@ html body .sr #chatLog{position:static!important;height:100%;max-height:none!imp
 html body .sr #chatLog p{display:none;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}html body .sr #chatLog p:last-child{display:block}
 html body .sr .sr-chatbar input{position:static!important;width:100%!important;height:70%!important;min-width:0;border:0!important;border-radius:var(--r-pill);background:#0006!important;color:#fff;font:700 clamp(10px,3.3cqw,15px) var(--lm-font)!important;padding:0 .8em!important;outline:0}
 html body .sr .sr-chatbar .sr-send{position:static!important;height:70%;aspect-ratio:1;padding:0!important;border:0!important;background:none!important;color:var(--lm-gold);font-size:clamp(14px,4.4cqw,20px);min-height:0!important}
-html body .sr .chatIn{position:absolute;inset:12% 3% 12% 13%}
+html body .sr #chatLog>.chatIn{position:absolute;inset:12% 3% 12% 13%}
 /* Region 7: controls */
 html body .sr .sr-ctrl{position:relative!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) clamp(82px,25cqw,124px)!important;grid-template-rows:auto!important;align-items:center;gap:clamp(4px,1.6cqw,10px)!important;
   margin:0 calc(-1*clamp(4px,1.8cqw,10px))!important;padding:clamp(6px,1.6dvh,16px) clamp(6px,2.2cqw,12px) max(clamp(6px,1.6dvh,16px),env(safe-area-inset-bottom))!important;height:auto!important;min-height:var(--ctrlH);
