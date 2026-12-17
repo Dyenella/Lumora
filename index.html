@@ -802,33 +802,30 @@ body.ingame .top{display:none}
 .menuL .cb{min-height:48px;font-size:17px}
 </style>
 <div id="gbg"></div>
-<main id="game" class="hidden">
-  <div class="gtop">
-    <button class="menuImg" id="menuBtn" aria-label="Menu"><img src="assets/sp-menu.webp" alt="Menu"></button>
-    <h2 id="gName">Candy Works</h2><img class="logo" id="gLogo" src="assets/logo.webp" alt="Candy Works">
-    <button class="shopImg" id="cShop" aria-label="Shop"><img src="assets/sp-shop.webp" alt="Shop"></button>
+<main id="game" class="hidden sr" data-theme="cw">
+  <header class="sr-menu gtop">
+    <button class="sr-btn menuImg" id="menuBtn" aria-label="Menu"><img src="assets/sp-menu.webp" alt="Menu"></button>
+    <div class="sr-title"><img class="logo" id="gLogo" src="assets/logo.webp" alt=""><h2 id="gName">Candy Works</h2></div>
+    <button class="sr-btn shopImg" id="cShop" aria-label="Shop"><img src="assets/sp-shop.webp" alt="Shop"></button>
+  </header>
+  <section class="sr-seats"><div class="seats" id="seats"></div></section>
+  <section class="sr-feature feat" id="cFeat">
+    <div class="sr-board cw-pot pot" id="potBar"><small class="sr-fit" id="potLbl">FACTORY POT</small><b class="sr-fit" id="potTxt">0</b><button class="trailOrb" id="trailBtn" aria-label="Open Candy Trail board"><img src="assets/trail.webp" alt=""><span class="sr-fit" id="trailTxt">Board</span></button></div>
+    <div class="sr-board cw-vault"><div class="keyRow"><b>VAULT <span id="keyTxt">0/20</span></b><div class="slots" id="slots"></div></div></div>
+  </section>
+  <div class="sr-play">
+  <section class="sr-reels"><div class="sr-frame reelWrap"><div class="reels" id="reels"></div></div></section>
+  <section class="sr-win"><div class="msg" id="msg"><span>Good luck!</span></div><div class="fsBar hidden" id="fsBar"></div></section>
+  <section class="sr-chat"><div class="sr-chatbar chat"><div class="chatIco"><svg viewBox="0 0 24 20"><path d="M3 2h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="7" cy="8.5" r="1.6" fill="#e4589a"/><circle cx="12" cy="8.5" r="1.6" fill="#e4589a"/><circle cx="17" cy="8.5" r="1.6" fill="#e4589a"/></svg>Room</div><div id="chatLog"></div></div></section>
   </div>
-  <div class="seats" id="seats"></div>
-  <div class="feat" id="cFeat">
-    <div class="pot" id="potBar"><small id="potLbl">FACTORY POT</small><b id="potTxt">0</b></div>
-    <button class="trailOrb" id="trailBtn" aria-label="Open Candy Trail board"><img src="assets/trail.webp" alt=""><span id="trailTxt">Board</span></button>
-    <div class="keyRow"><b>VAULT <span id="keyTxt">0/20</span></b><div class="slots" id="slots"></div></div>
-  </div>
-  <div class="fsBar hidden" id="fsBar"></div>
-  <div class="reelWrap">
-    <div class="reels" id="reels"></div>
-    <div class="msg" id="msg"><span>Good luck!</span></div>
-  </div>
-  <div class="chat">
-    <div class="chatIco"><svg viewBox="0 0 24 20"><path d="M3 2h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="7" cy="8.5" r="1.6" fill="#e4589a"/><circle cx="12" cy="8.5" r="1.6" fill="#e4589a"/><circle cx="17" cy="8.5" r="1.6" fill="#e4589a"/></svg>Room</div>
-    <div id="chatLog"></div>
-  </div>
-  <div class="bottom">
+  <footer class="sr-ctrl bottom">
     <div class="me"><span class="lvlStar" id="lvlStar">1</span><div class="ring xpRing"><div class="face" id="meFace"></div></div><b class="meWon" id="wonTxt">0</b></div>
-    <div class="balPill"><img class="bcoin" src="assets/ic-coins.webp" alt=""><b id="balTxt">0</b><button class="plus" id="addBtn" aria-label="Get chips">+</button></div>
-    <div class="betBox"><button class="rnd" id="betDown" aria-label="Lower bet">−</button><div class="betMid"><small>TOTAL BET</small><b id="betTxt">0</b></div><button class="rnd" id="betUp" aria-label="Higher bet">+</button><small class="betLines" id="betLbl">9 lines</small></div>
-    <button class="spin" id="spinBtn">SPIN<small>hold = auto</small></button>
-  </div>
+    <div class="sr-mid">
+      <div class="sr-bal balPill"><img class="bcoin" src="assets/ic-coins.webp" alt=""><b class="sr-fit" id="balTxt">0</b><button class="plus sr-add" id="addBtn" aria-label="Get chips">+</button></div>
+      <div class="sr-bet betBox"><button class="rnd" id="betDown" aria-label="Lower bet">−</button><div class="betMid"><small>TOTAL BET</small><b class="sr-fit" id="betTxt">0</b></div><button class="rnd" id="betUp" aria-label="Higher bet">+</button><small class="betLines" id="betLbl" hidden></small></div>
+    </div>
+    <button class="spin sr-spin" id="spinBtn">SPIN<small>hold = auto</small></button>
+  </footer>
   <input type="file" id="photoIn" accept="image/*" class="hidden">
 </main>
 
@@ -1200,6 +1197,148 @@ body.ingame .top{display:none}
 .coinT{background:radial-gradient(circle,#ffe27a88,#ffe27a00 65%)!important}
 
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:96;background:#000d;border:2px solid var(--gold);padding:10px 18px;border-radius:999px;font-weight:800}
+/* ===================== LUMORA DESIGN TOKENS ===================== */
+:root{
+  --lm-gold:#e7c47a;--lm-gold-hi:#fff1c4;--lm-gold-lo:#a8741c;--lm-gold-deep:#6b4410;
+  --lm-anth:#1b1a20;--lm-anth-2:#0e0d12;--lm-navy:#0b1638;--lm-navy-2:#060c22;
+  --lm-ink:#fbecc6;--lm-ink-2:#f3e6c6;--lm-mut:#cdbf9c;--lm-dark-ink:#2a1600;--lm-green:#2fd27a;--lm-red:#e0303b;
+  --lm-font:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs-2xs:clamp(8px,2.3vw,10px);--fs-xs:clamp(9px,2.7vw,11px);--fs-sm:clamp(11px,3.2vw,13px);--fs-md:clamp(13px,3.8vw,16px);
+  --fs-lg:clamp(16px,4.6vw,20px);--fs-xl:clamp(19px,5.6vw,26px);--fs-2xl:clamp(24px,7vw,34px);
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;
+  --r-sm:8px;--r-md:14px;--r-lg:20px;--r-pill:999px;
+  --bw:2px;--gold-ring:linear-gradient(180deg,#fff1c4,#e7c47a 32%,#a8741c 62%,#f6dc98);
+  --sh-1:0 3px 8px #0009;--sh-2:0 8px 22px #000b;--sh-in:inset 0 2px 6px #000a;
+  --panel:linear-gradient(#24201b,#0f0d0a);
+}
+.lm-pill{border-radius:var(--r-pill);border:var(--bw) solid transparent;background:var(--panel) padding-box,var(--gold-ring) border-box;box-shadow:var(--sh-1),var(--sh-in)}
+.lm-goldbtn{border-radius:var(--r-pill);border:var(--bw) solid #fff0c0;background:radial-gradient(ellipse at 50% 28%,#fff6cf,#f4cf6a 36%,#c9902a 70%,#8a5a12);color:var(--lm-dark-ink);box-shadow:0 4px 0 #5a3a08,0 8px 16px #0008;font-family:var(--lm-font);font-weight:900}
+.lm-round{border-radius:50%;aspect-ratio:1;border:var(--bw) solid transparent;background:linear-gradient(#2e2a24,#0e0c0a) padding-box,var(--gold-ring) border-box;color:var(--lm-gold);display:grid;place-items:center;box-shadow:var(--sh-1)}
+
+/* ===================== SlotRoomLayout ===================== */
+html body .sr{--seat:min(15.5cqw,74px);--ctrlH:clamp(74px,22cqw,104px);
+  container-type:inline-size;position:relative;box-sizing:border-box;width:100%;max-width:600px;margin:0 auto;height:var(--appH,100dvh);min-height:0!important;
+  display:grid!important;grid-template-rows:auto auto auto minmax(0,1fr) auto;--winH:clamp(24px,7.4cqw,34px);--chatH:clamp(30px,9cqw,42px);--gapP:clamp(3px,1.4cqw,8px);gap:clamp(3px,1.4cqw,8px)!important;
+  padding:clamp(4px,1.6cqw,10px) clamp(4px,1.8cqw,10px) 0!important;overflow:hidden;
+  background:linear-gradient(180deg,#0000 0,#0000 55%,#000a 100%),var(--sr-bg,linear-gradient(var(--mbg,#1f6b3a),#0006)) center top/cover no-repeat!important;
+  font-family:var(--lm-font);color:var(--lm-ink)}
+html body .sr.hidden{display:none!important}
+html body .sr *{box-sizing:border-box}
+html body .sr>*{min-width:0;min-height:0;margin:0!important}
+@media (min-width:600px){html body .sr{--appH:min(100dvh,932px)}}
+/* Region 1: menu */
+html body .sr .sr-menu{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:var(--sp-2);height:auto}
+html body .sr .sr-menu .sr-btn{height:100%;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;position:relative}
+html body .sr .sr-menu .sr-btn img{height:clamp(34px,10cqw,50px)!important;width:auto!important;max-width:none!important;display:block;filter:drop-shadow(0 2px 4px #0008)}
+html body .sr .sr-menu .sr-btn,html body .sr .sr-menuW{height:auto!important;width:auto!important;display:block}
+html body .sr .sr-title{display:grid;place-items:center;height:clamp(40px,13cqw,66px);min-width:0;overflow:hidden}
+html body .sr .sr-title img{height:clamp(40px,13cqw,66px)!important;width:auto!important;max-height:100%!important;max-width:100%!important;object-fit:contain;display:block;filter:drop-shadow(0 2px 6px #000a)}
+html body .sr .sr-title h2{margin:0;font:900 var(--fs-lg)/1 var(--lm-font)!important;color:var(--lm-ink)!important;-webkit-text-stroke:0!important;text-shadow:0 2px 0 #0008,0 0 12px #0008!important;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}
+/* Region 2: seats arch */
+html body .sr .sr-seats{display:block;padding:0 2%}
+html body .sr .sr-seats .seats,html body .sr #onSeats,html body .sr #seats{display:grid!important;max-width:none!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:start!important;justify-items:center;gap:0!important;padding:0 0 calc(var(--seat)*.36)!important;margin:0!important;max-width:none!important;width:100%!important;position:static!important;height:auto!important}
+html body .sr .seats>.seat{position:relative!important;left:auto!important;top:auto!important;transform:none;width:var(--seat)!important;height:var(--seat)!important;aspect-ratio:1;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:url(assets/sp-seat.webp) center/100% 100% no-repeat!important;box-shadow:0 4px 10px #0009!important;display:grid!important;place-items:center!important;animation:none!important;min-height:0!important;overflow:visible!important;color:var(--lm-ink)}
+html body .sr .seats>.seat:nth-child(1),html body .sr .seats>.seat:nth-child(5){transform:translateY(calc(var(--seat)*.34))!important}
+html body .sr .seats>.seat:nth-child(2),html body .sr .seats>.seat:nth-child(4){transform:translateY(calc(var(--seat)*.12))!important}
+html body .sr .seats>.seat>.ring,html body .sr .seats>.seat>.sf{position:absolute!important;inset:9%!important;width:auto!important;height:auto!important;padding:0!important;border-radius:50%!important;overflow:hidden;background:#17120e!important;box-shadow:none!important;display:grid;place-items:center;animation:none!important;aspect-ratio:auto!important;max-width:none!important}
+html body .sr .seats .face{width:100%!important;height:100%!important;border:0!important;border-radius:50%;overflow:hidden;background:transparent!important;display:grid!important;place-items:center}
+html body .sr .seats .face img,html body .sr .seats .face svg{width:100%;height:100%;object-fit:cover}
+html body .sr .seats .ini{font:900 calc(var(--seat)*.38)/1 var(--lm-font)!important;color:var(--lm-ink)}
+html body .sr .seats .glow,html body .sr .seats .nm,html body .sr .seats .wt,html body .sr .seats em.plus{display:none!important}
+html body .sr .seats .invT{position:absolute;inset:9%;display:grid;place-content:center;justify-items:center;gap:1px;border-radius:50%;background:#17120e;line-height:1}
+html body .sr .seats .invT b{font:300 calc(var(--seat)*.36)/.8 var(--lm-font)!important;color:#fff}
+html body .sr .seats .invT small{font:800 clamp(7px,calc(var(--seat)*.15),11px)/1 var(--lm-font)!important;color:var(--lm-ink-2);background:none!important;padding:0!important}
+html body .sr .seats .gb{position:absolute;left:50%;bottom:-14%;transform:translateX(-50%);display:flex;gap:1px;z-index:2}
+/* Region 3: feature */
+html body .sr .sr-feature{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:clamp(2px,1cqw,6px)!important;justify-items:center;background:none!important;border:0!important;padding:0!important}
+html body .sr .sr-feature:empty{display:none}
+html body .sr .sr-board{position:relative!important;width:100%!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;background-color:transparent!important;display:block!important}
+html body .sr .sr-board>*{position:absolute!important}
+html body .sr .sr-fit{display:flex!important;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;line-height:1!important;font-family:var(--lm-font)!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+/* SP jackpot */
+html body .sr .sr-jp{aspect-ratio:556/79;width:min(94%,470px)!important;background-image:url(assets/sp-jpbar.webp)!important}
+html body .sr .sr-jp #onJp{left:39%;right:3%;top:14%;bottom:14%;font-weight:900;font-size:clamp(14px,6cqw,30px);color:#ffe9a6;text-shadow:0 2px 0 #5a3a08,0 0 10px #ffcf5a66}
+/* Candy pot + vault */
+html body .sr .cw-pot{aspect-ratio:860/132;background-image:url(assets/cw-pot.webp)!important}
+html body .sr .cw-vault{aspect-ratio:880/102;background-image:url(assets/cw-vault.webp)!important}
+html body .sr #potLbl{left:16.3%;top:11.4%;width:44.2%;height:22.7%;font-weight:800;font-size:clamp(8px,3cqw,15px);letter-spacing:.06em;color:#5a1a2a}
+html body .sr #potTxt{left:16.3%;top:43.9%;width:44.2%;height:40.9%;font-weight:900;font-size:clamp(14px,6.4cqw,32px);color:#ffe9a6;text-shadow:0 2px 0 #7a1030,0 0 10px #ffcf5a55}
+html body .sr #trailBtn{left:66.9%;top:9%;width:27.5%;height:84%;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;display:block!important;border-radius:999px;animation:none!important}
+html body .sr #trailBtn img{display:none}
+html body .sr #trailTxt{position:absolute;left:46%;right:4%;top:22%;bottom:22%;font-weight:800;font-size:clamp(8px,3cqw,15px);color:#5a1a2a;background:none!important;padding:0!important;transform:none!important}
+html body .sr .cw-vault .keyRow{position:absolute!important;inset:0;display:block!important;background:none!important;border:0!important;padding:0!important;margin:0!important}
+html body .sr .cw-vault .keyRow>b{position:absolute;left:10.2%;top:30%;width:27%;height:42%;display:flex!important;align-items:center;justify-content:center;gap:.6em;font:900 clamp(8px,3.2cqw,16px)/1 var(--lm-font)!important;color:#ffe9a6!important;white-space:nowrap;overflow:hidden}
+html body .sr .cw-vault #slots{position:absolute;left:44.9%;top:16%;width:45%;height:72%;display:grid!important;grid-template-columns:repeat(10,1fr);grid-template-rows:1fr 1fr;place-items:center;gap:0!important;padding:0!important;background:none!important;border:0!important}
+html body .sr .cw-vault #slots img{width:70%;max-height:90%;object-fit:contain;opacity:.35;filter:grayscale(.6)}html body .sr .cw-vault #slots img.on{opacity:1;filter:drop-shadow(0 0 4px #ffd23d)}
+/* Region 4: reels */
+html body .sr .sr-play{container-type:size;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:var(--gapP);min-height:0}
+html body .sr .sr-reels{display:grid;place-items:center;flex:none}
+html body .sr .sr-frame{--avail:calc(100cqh - var(--winH) - var(--chatH) - var(--gapP)*2);position:relative!important;width:min(100cqw,calc(var(--avail)*5/3))!important;height:min(var(--avail),calc(min(100cqw,var(--avail)*5/3)*.8))!important;margin:0!important;left:auto!important;top:auto!important}
+html body .sr .sr-frame .reels{container-type:size;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;border:clamp(3px,1.2cqw,6px) solid transparent!important;border-radius:clamp(8px,2.6cqw,16px)!important;background:linear-gradient(var(--reelBg1,var(--win,#103d22)),var(--reelBg2,var(--win,#103d22))) padding-box,linear-gradient(180deg,#fff6c4,#f4c542 35%,#a8740f 60%,#ffe27a 85%,#c8901a) border-box!important;box-shadow:0 0 0 2px #6a3f05,0 10px 26px #000a,inset 0 8px 16px #0007!important;overflow:hidden!important}
+html body .sr .sr-frame .reel{aspect-ratio:auto!important;height:100%!important;overflow:hidden;border-left:1px solid #e7c47a55!important;border-top:0!important;border-bottom:0!important;border-right:0!important;box-shadow:none!important;background:none!important}
+html body .sr .sr-frame .reel:first-child{border-left:0!important}
+html body .sr .sr-frame .cell{aspect-ratio:auto!important;height:calc(100cqh/3)!important;width:100%!important;padding:min(9cqw,12%)!important;display:grid!important;place-items:center}
+html body .sr .sr-frame .cell>*{max-width:100%;max-height:100%;object-fit:contain}
+/* Region 5: win */
+html body .sr .sr-win{display:grid;place-items:center;height:var(--winH);flex:none}
+html body .sr .sr-win>*{position:static!important;transform:none!important;left:auto!important;bottom:auto!important;height:100%;min-width:42%;max-width:100%;padding:0 1.2em!important;display:flex!important;align-items:center;justify-content:center;gap:.4em;white-space:nowrap;overflow:hidden;font:900 clamp(11px,3.8cqw,17px)/1 var(--lm-font)!important;color:var(--lm-ink)!important;border-radius:var(--r-pill)!important;border:var(--bw) solid transparent!important;background:var(--panel) padding-box,var(--gold-ring) border-box!important;box-shadow:var(--sh-1)!important}
+html body .sr .sr-win>.hidden{display:none!important}
+html body .sr .sr-win>*>span,html body .sr .sr-win>*>b{color:inherit;background:none!important;padding:0!important;font:inherit!important}
+/* Region 6: chat */
+html body .sr .sr-chat{position:relative;height:var(--chatH);flex:none}
+html body .sr .sr-chatbar{position:relative!important;height:100%;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--sp-2);padding:0 var(--sp-2)!important;margin:0!important;border-radius:var(--r-pill)!important;border:var(--bw) solid transparent!important;background:var(--panel) padding-box,var(--gold-ring) border-box!important;box-shadow:var(--sh-1)!important;left:auto!important;top:auto!important;width:auto!important}
+html body .sr .sr-chatbar .chatIco,html body .sr .sr-chatbar .sr-ico{width:auto!important;height:70%!important;aspect-ratio:1.2;border-radius:var(--r-sm)!important;background:none!important;display:grid!important;place-items:center;padding:0!important;border:0!important;min-height:0!important;position:static!important}
+html body .sr .sr-chatbar .chatIco svg,html body .sr .sr-chatbar .sr-ico svg{width:100%;height:100%}
+html body .sr #chatLog{position:static!important;height:100%;max-height:none!important;display:flex!important;align-items:center;overflow:hidden;font:700 clamp(10px,3.3cqw,15px)/1.2 var(--lm-font)!important;color:var(--lm-ink-2);cursor:text;min-width:0;grid-column:2/4}
+html body .sr #chatLog p{display:none;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}html body .sr #chatLog p:last-child{display:block}
+html body .sr .sr-chatbar input{position:static!important;width:100%!important;height:70%!important;min-width:0;border:0!important;border-radius:var(--r-pill);background:#0006!important;color:#fff;font:700 clamp(10px,3.3cqw,15px) var(--lm-font)!important;padding:0 .8em!important;outline:0}
+html body .sr .sr-chatbar .sr-send{position:static!important;height:70%;aspect-ratio:1;padding:0!important;border:0!important;background:none!important;color:var(--lm-gold);font-size:clamp(14px,4.4cqw,20px);min-height:0!important}
+html body .sr .chatIn{position:absolute;inset:12% 3% 12% 13%}
+/* Region 7: controls */
+html body .sr .sr-ctrl{position:relative!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) clamp(82px,25cqw,124px)!important;grid-template-rows:auto!important;align-items:center;gap:clamp(4px,1.6cqw,10px)!important;
+  margin:0 calc(-1*clamp(4px,1.8cqw,10px))!important;padding:clamp(6px,2cqw,12px) clamp(6px,2.2cqw,12px) max(clamp(6px,2cqw,12px),env(safe-area-inset-bottom))!important;height:auto!important;min-height:var(--ctrlH);
+  border:0!important;border-top:var(--bw) solid var(--lm-gold)!important;border-radius:var(--r-lg) var(--r-lg) 0 0!important;background:linear-gradient(#25221f,#0e0d0c)!important;box-shadow:0 -6px 18px #0009,inset 0 1px 0 #fff2!important;left:auto!important;top:auto!important;width:auto!important}
+html body .sr .sr-ctrl .me{grid-column:1!important;grid-row:1!important;position:relative!important;padding:0!important;display:grid;place-items:center;left:auto!important;top:auto!important}
+html body .sr .sr-ctrl .me .ring{width:clamp(48px,15cqw,68px)!important;aspect-ratio:1;padding:clamp(3px,1cqw,5px)!important}
+html body .sr .sr-ctrl .me .face{border-radius:50%!important;overflow:hidden;width:100%!important;height:100%!important;position:static!important}
+html body .sr .sr-ctrl .me .face img,html body .sr .sr-ctrl .me .face svg{width:100%;height:100%;object-fit:cover}
+html body .sr .sr-ctrl .me .lvlStar{position:absolute!important;right:-8%!important;left:auto!important;bottom:-6%!important;top:auto!important;transform:none!important;width:clamp(20px,6cqw,28px)!important;height:clamp(20px,6cqw,28px)!important;font:900 clamp(8px,2.4cqw,11px)/1 var(--lm-font)!important;padding-top:2px!important}
+html body .sr .sr-ctrl .me .meWon,html body .sr .sr-ctrl .me>b{display:none!important}
+html body .sr .sr-mid{grid-column:2;min-width:0;display:grid;gap:clamp(3px,1.2cqw,6px)}
+html body .sr .sr-bal{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:clamp(26px,8cqw,36px)!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px;padding:0 3px 0 6px!important;margin:0!important;grid-column:auto!important;grid-row:auto!important;border-radius:var(--r-pill)!important;border:var(--bw) solid transparent!important;background:var(--panel) padding-box,var(--gold-ring) border-box!important;box-shadow:var(--sh-1),var(--sh-in)!important}
+html body .sr .sr-bal .bcoin,html body .sr .sr-bal>img{height:clamp(18px,5.8cqw,26px)!important;width:auto!important;display:block;position:static!important}
+html body .sr .sr-bal>b{position:static!important;height:100%;min-width:0;width:100%;font:900 clamp(11px,4cqw,19px)/1 var(--lm-font)!important;color:#fff3d6!important;text-shadow:0 1px 0 #000!important}
+html body .sr .sr-bal .plus,html body .sr .sr-bal .sr-add{position:static!important;height:clamp(20px,6.4cqw,30px)!important;width:clamp(20px,6.4cqw,30px)!important;aspect-ratio:1;font-size:clamp(13px,4cqw,18px)!important;padding:0!important;min-height:0!important;border:0}
+html body .sr .sr-bet{position:relative!important;left:auto!important;top:auto!important;width:auto!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-rows:auto!important;align-items:center;gap:4px!important;grid-column:auto!important;grid-row:auto!important;height:clamp(30px,9cqw,40px)}
+html body .sr .sr-bet .rnd,html body .sr .sr-bet .sr-rnd{position:static!important;height:clamp(28px,8.6cqw,38px)!important;width:clamp(28px,8.6cqw,38px)!important;aspect-ratio:1;border-radius:50%!important;padding:0!important;min-height:0!important;font:900 clamp(14px,4.6cqw,20px)/1 var(--lm-font)!important;border:var(--bw) solid transparent!important;background:linear-gradient(#2e2a24,#0e0c0a) padding-box,var(--gold-ring) border-box!important;color:var(--lm-gold)!important;display:grid!important;place-items:center;box-shadow:var(--sh-1)!important}
+html body .sr .sr-bet .betMid,html body .sr .sr-betv{position:relative!important;height:100%;display:grid!important;grid-template-rows:auto minmax(0,1fr);align-items:center;justify-items:center;padding:2px 6px!important;grid-column:auto!important;border-radius:var(--r-pill)!important;border:var(--bw) solid transparent!important;background:var(--panel) padding-box,var(--gold-ring) border-box!important;line-height:1;min-width:0;overflow:hidden}
+html body .sr .sr-bet small{font:800 clamp(6px,1.9cqw,9px)/1 var(--lm-font)!important;letter-spacing:.12em;color:var(--lm-gold)!important;display:block}
+html body .sr .sr-bet .betMid>b,html body .sr .sr-betv>b{position:static!important;width:100%;height:100%;font:900 clamp(10px,3.6cqw,17px)/1 var(--lm-font)!important;color:#fff3d6!important}
+html body .sr .sr-bet .betLines,html body .sr #betLbl{display:none!important}
+html body .sr .sr-spin{grid-column:3!important;grid-row:1!important;position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;aspect-ratio:1.45;align-self:center;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0!important;min-height:0!important;
+  border-radius:var(--r-pill)!important;border:3px solid #fff0c0!important;background:radial-gradient(ellipse at 50% 26%,#fff6cf,#f4cf6a 36%,#c9902a 70%,#8a5a12)!important;color:var(--lm-dark-ink)!important;text-shadow:0 1px 0 #fff6cf!important;box-shadow:0 4px 0 #5a3a08,0 8px 18px #000a!important;font:900 clamp(16px,6cqw,28px)/1 var(--lm-font)!important;letter-spacing:.02em;overflow:hidden;animation:none!important}
+html body .sr .sr-spin small{font:800 clamp(7px,2.2cqw,11px)/1 var(--lm-font)!important;color:var(--lm-dark-ink)!important;opacity:.85;margin:0!important}
+html body .sr .sr-spin:disabled{filter:brightness(.88)}
+html body .sr .sr-spin:active{transform:translateY(2px)}
+html body .sr .sr-spin.auto,html body .sr .sr-spin.fs{background:radial-gradient(ellipse at 50% 26%,#e9fff2,#5fe3a4 36%,#1f9a62 70%,#0c5a37)!important}
+/* hide legacy/staging leftovers inside a SlotRoomLayout */
+html body .sr .gstage,html body .sr .spk{display:none!important}
+
+html body .onl>.sr{max-width:430px;height:min(100dvh,932px)}
+html body .onl{display:grid!important;place-items:center!important;padding:0!important;background:#05060c!important}
+html body .sr .sr-menuW{position:relative;height:100%}
+html body .sr .sr-menuW .onMenuW{position:absolute!important;left:0;top:100%;width:auto!important;height:auto!important;z-index:30}
+html body .sr .sr-menuW .onMenu{position:static!important;margin-top:6px;min-width:190px}
+html body .sr .chatIco{font-size:0!important}
+html body .sr .chatPop{position:absolute!important;left:0;right:0;bottom:calc(100% + 6px);top:auto!important;z-index:40;max-height:min(60vh,420px)}
+html body .sr .sr-frame .msg{display:none!important}
+/* themes */
+.sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
+.sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
+.sr[data-theme="tf"]{--sr-bg:url(assets/tl-bg.webp);--reelBg1:#16442a;--reelBg2:#0b2b18}
+.sr[data-theme="cv"]{--sr-bg:linear-gradient(#1d3f86,#0b1d44);--reelBg1:#13245e;--reelBg2:#0b1638}
+.sr[data-theme="nf"]{--sr-bg:linear-gradient(#8a1f52,#3d0d26);--reelBg1:#4a1238;--reelBg2:#2a0820}
+
 </style>
 <div class="ov hidden" id="ov"><div class="box" id="ovBox"></div></div>
 <div class="toast hidden" id="toast"></div>
@@ -1373,8 +1512,7 @@ function credit(x){x=Math.round(x);if(x<=0)return;S.chips+=x;today().won+=x}
 function say(html){const l=$('chatLog');const p=document.createElement('p');p.innerHTML=html;l.appendChild(p);while(l.children.length>20)l.firstChild.remove()}
 function faceHTML(){return S.photo?`<img src="${S.photo}" alt="">`:svg('@lolly')}
 function seats(){
-  const gst=document.querySelector('#game.staged .gstage');if(gst){const P=JSON.parse(gst.dataset.seats);$('seats').innerHTML=P.map(p=>`<button class="seat empty st" data-inv="1" style="${p}"><span class="invT"><b>+</b><small>Invite</small></span></button>`).join('');$('meFace').innerHTML=faceHTML();return}
-  $('seats').innerHTML=[0,1,2,3,4].map(i=>i===1?`<div class="seat me"><div class="ring"><div class="face">${faceHTML()}</div></div><small>${short(today().won)} today</small></div>`:`<button class="seat empty" data-inv="1"><div class="ring"><div class="face">${isCandy()?`<img src="assets/seat${[0,0,1,2,3][i]}.webp" alt="">`:'+'}</div></div><em class="plus">+</em><small>Invite</small></button>`).join('');
+  $('seats').innerHTML=[0,1,2,3,4].map(()=>`<button class="seat empty st" data-inv="1"><span class="invT"><b>+</b><small>Invite</small></span></button>`).join('');
   $('meFace').innerHTML=faceHTML();
 }
 function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),2200)}
@@ -1681,14 +1819,10 @@ const fillPick=()=>isCandy()?cpick():pick();
 const GSTAGE={"Candy Works":{"img": "cw-room", "ar": 0.5128498001142204, "ca": "170.8/223.33333333333334", "seats": ["left:17.483%;top:4.797%;width:9.800%;height:5.026%", "left:30.401%;top:2.741%;width:9.800%;height:5.026%", "left:44.098%;top:0.286%;width:11.581%;height:5.939%", "left:59.688%;top:2.741%;width:9.800%;height:5.026%", "left:72.717%;top:4.797%;width:9.800%;height:5.026%"], "P": {"#menuBtn": "left:2.004%;top:0.571%;width:9.354%;height:4.854%", "#cShop": "left:77.394%;top:1.028%;width:21.158%;height:3.427%", "#potLbl": "left:17.817%;top:21.873%;width:42.316%;height:1.713%", "#potTxt": "left:17.817%;top:24.329%;width:42.316%;height:3.084%", "#trailBtn": "left:66.815%;top:21.987%;width:26.726%;height:5.997%", ".keyRow>b": "left:11.136%;top:30.668%;width:26.503%;height:2.456%", "#slots": "left:45.100%;top:29.812%;width:43.987%;height:4.226%", "#reels": "left:2.450%;top:36.094%;width:95.100%;height:38.264%", "#msg": "left:35.412%;top:76.927%;width:29.399%;height:2.456%", "#fsBar": "left:35.412%;top:76.927%;width:29.399%;height:2.456%", "#chatLog": "left:13.920%;top:80.525%;width:82.962%;height:3.427%", "#meFace": "left:2.561%;top:88.235%;width:11.581%;height:5.939%", "#lvlStar": "left:11.136%;top:92.633%;width:4.009%;height:2.627%", "#addBtn": "left:26.281%;top:87.778%;width:5.568%;height:2.570%", "#balTxt": "left:32.517%;top:87.778%;width:35.189%;height:2.570%", "#betDown": "left:22.049%;top:91.491%;width:6.904%;height:3.598%", "#betTxt": "left:31.737%;top:92.975%;width:25.278%;height:2.513%", "#betUp": "left:59.577%;top:91.491%;width:7.238%;height:3.598%", "#spinBtn": "left:72.383%;top:87.379%;width:26.169%;height:8.281%"}},"Tulip Fields":{"img": "tf-room", "ar": 0.75, "ca": "208.0/257.3333333333333", "seats": ["left:13.536%;top:10.843%;width:10.681%;height:8.011%", "left:29.650%;top:6.215%;width:10.681%;height:8.011%", "left:44.659%;top:2.693%;width:10.681%;height:8.011%", "left:59.761%;top:6.215%;width:10.681%;height:8.011%", "left:75.875%;top:10.843%;width:10.681%;height:8.011%"], "P": {"#menuBtn": "left:2.026%;top:1.036%;width:7.919%;height:5.525%", "#cShop": "left:83.333%;top:1.381%;width:15.654%;height:4.144%", "#reels": "left:2.210%;top:21.064%;width:95.764%;height:53.315%", "#msg": "left:34.991%;top:75.622%;width:29.926%;height:3.660%", "#fsBar": "left:34.991%;top:75.622%;width:29.926%;height:3.660%", "#chatLog": "left:26.243%;top:80.456%;width:71.363%;height:3.315%", "#meFace": "left:1.842%;top:87.431%;width:9.576%;height:7.182%", "#lvlStar": "left:8.932%;top:92.887%;width:3.499%;height:2.762%", "#addBtn": "left:21.639%;top:86.878%;width:5.064%;height:3.729%", "#balTxt": "left:28.085%;top:86.809%;width:43.278%;height:4.006%", "#betDown": "left:17.956%;top:91.851%;width:6.169%;height:4.489%", "#betTxt": "left:27.624%;top:93.577%;width:31.768%;height:2.762%", "#betUp": "left:62.615%;top:91.851%;width:6.262%;height:4.489%", "#spinBtn": "left:73.665%;top:86.671%;width:25.046%;height:9.323%"}}};
 let gMoved=[];
 function fitText(el){fitOne(el)}
-function unstageGame(){const g=$('game');gMoved.reverse().forEach(([e,p,n,st])=>{if(n&&n.parentNode===p)p.insertBefore(e,n);else p.appendChild(e);if(st===null)e.removeAttribute('style');else e.setAttribute('style',st);e.classList.remove('gpos')});gMoved=[];g.querySelector('.gstage')?.remove();g.classList.remove('staged');g.style.removeProperty('--ar');g.style.removeProperty('--ca')}
-function stageGame(m){unstageGame();const cfg=GSTAGE[m.name];if(!cfg)return;const g=$('game');g.classList.add('staged');g.style.setProperty('--ar',cfg.ar);g.style.setProperty('--ca',cfg.ca);g.style.setProperty('--gsbg',`url(assets/${cfg.img}.webp)`);
-  const st=document.createElement('div');st.className='gstage';st.style.backgroundImage=`url(assets/${cfg.img}.webp)`;g.appendChild(st);
-  const mv=(e,pos)=>{if(!e)return;gMoved.push([e,e.parentNode,e.nextSibling,e.getAttribute('style')]);e.classList.add('gpos');e.setAttribute('style',(e.getAttribute('style')||'')+';'+pos);st.appendChild(e)};
-  mv($('seats'),'left:0;top:0;width:100%;height:100%');for(const k in cfg.P)mv(g.querySelector(k),cfg.P[k]);
-  st.dataset.seats=JSON.stringify(cfg.seats);
-  ['balTxt','betTxt','potTxt','msg','trailTxt','potLbl','fsBar'].forEach(id=>{const el=$(id);if(el&&!el._fit){el._fit=1;new MutationObserver(()=>requestAnimationFrame(()=>fitText(el))).observe(el,{childList:true,characterData:true,subtree:true})}});
-  requestAnimationFrame(()=>['balTxt','betTxt','potTxt','msg','trailTxt'].forEach(id=>fitText($(id))))}
+function unstageGame(){}
+const SRTHEME={'Summer Paradise':{t:'sp',logo:'sp-logo'},'Candy Works':{t:'cw',logo:'logo'},'Tulip Fields':{t:'tf'},'Cosmic Voyage':{t:'cv'},'Neon Fruit':{t:'nf'}};
+function srFitWatch(root){root.querySelectorAll('.sr-fit,.sr-win>*').forEach(el=>{if(el._fit)return;el._fit=1;new MutationObserver(()=>requestAnimationFrame(()=>fitOne(el))).observe(el,{childList:true,characterData:true,subtree:true})});requestAnimationFrame(()=>root.querySelectorAll('.sr-fit,.sr-win>*').forEach(fitOne))}
+function stageGame(m){const g=$('game'),th=SRTHEME[m.name]||{t:'cv'};g.dataset.theme=th.t;const lg=$('gLogo');if(th.logo){lg.src='assets/'+th.logo+'.webp';lg.alt=m.name;lg.style.display='';$('gName').style.display='none'}else{lg.style.display='none';$('gName').style.display=''}srFitWatch(g)}
 function openMachine(i,r='n'){
   mi=i;room=r;BETS=ROOMS[r].bets;S.betIdx=0;const m=M[i],g=$('game');setEng(m);
   g.style.setProperty('--mbg',m.bg);g.style.setProperty('--win',m.win);g.style.setProperty('--acc',m.acc);
@@ -2129,25 +2263,30 @@ async function openOnline(i,rtype){
 }
 function renderOnline(){
   const ov=$('on'),R=OL.room;
-  ov.innerHTML=`<div class="stage" id="stage">
-  <div class="spk" aria-hidden="true">${Array.from({length:12},(_,k)=>`<i style="left:${(k*37)%100}%;animation-delay:${(k*0.7)%6}s;animation-duration:${6+k%5}s"></i>`).join('')}</div>
-  <button class="hit round" id="onMenu" aria-label="Menu" aria-expanded="false" style="left:2.450%;top:2.169%;width:8.909%;height:4.566%"><i id="frDot" class="dot2 hidden"></i></button>
-  <div class="onMenuW" style="left:2.450%;top:6.735%;width:8.909%;height:0.114%"><div class="onMenu hidden" id="onMenuL"><button id="onBack"><b class="iIc">‹</b>Leave room</button><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div>
-  <button class="hit pill" id="onShop" aria-label="Shop" style="left:78.285%;top:2.740%;width:19.710%;height:3.425%"></button>
-  <div class="seats sSeats" id="onSeats"></div>
-  <div class="sJp" style="left:45.100%;top:31.564%;width:35.969%;height:4.110%"><b id="onJp">–</b><i class="jpShine"></i></div>
-  <div class="reelWrap sReels" style="left:2.004%;top:36.986%;width:96.214%;height:39.041%"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"></div></div>
-  <div class="sWin" style="left:33.408%;top:77.169%;width:33.185%;height:2.454%">WIN: <b id="onWinTxt">0</b></div>
-  <form class="sChat" id="onChatF2"><button type="button" class="hit round" id="chatBar" aria-label="Open chat" style="left:4.454%;top:80.879%;width:6.682%;height:3.425%"></button><span id="chatLast" hidden></span><input id="onChatI2" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off" style="left:13.808%;top:81.336%;width:73.608%;height:2.568%"><button class="hit round" aria-label="Send" style="left:88.196%;top:80.879%;width:6.682%;height:3.425%"></button></form>
-  ${''}<div class="chatPop hidden" id="chatPop"><div class="cpHead"><b>Chat options</b><button class="cpX" id="cpX" aria-label="Close chat">✕</button></div><div class="cpSeg"><button type="button" id="cpClub">Club Chat</button><button type="button" class="on">Slot Chat ✓</button></div><div id="onLog" class="chatLog"></div><small class="cpLbl">Quick replies</small><div class="quick">${QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="chatIn" id="onChatF"><input id="onChatI" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="cb gold">Send</button></form></div>
-  <div class="sFace" style="left:2.895%;top:87.386%;width:12.027%;height:6.164%">${faceHTML()}</div><b class="sLvl" style="left:12.249%;top:91.610%;width:4.454%;height:2.283%">${S.level}</b><b class="meWon" id="onWon" hidden>0</b>
-  <button class="hit" id="onAdd" aria-label="Get chips" style="left:20.713%;top:88.584%;width:5.791%;height:3.196%"></button>
-  <b class="sBal" id="onBal" style="left:27.617%;top:86.872%;width:44.098%;height:2.511%">0</b>
-  <button class="hit round" id="onDown" aria-label="Lower bet" style="left:21.381%;top:90.240%;width:6.904%;height:3.539%"></button>
-  <b class="sBet" id="onBet" style="left:30.290%;top:90.411%;width:32.962%;height:3.196%">0</b>
-  <button class="hit round" id="onUp" aria-label="Higher bet" style="left:65.033%;top:90.240%;width:6.904%;height:3.539%"></button>
-  <button class="spin sSpin" id="onSpin" style="left:76.281%;top:87.043%;width:21.715%;height:6.450%">SPIN<small>hold = auto</small></button>
+  ov.innerHTML=`<div class="sr" data-theme="sp" id="stage">
+  <header class="sr-menu">
+    <div class="sr-menuW"><button class="sr-btn" id="onMenu" aria-label="Menu" aria-expanded="false"><img src="assets/sp-menu.webp" alt=""><i id="frDot" class="dot2 hidden"></i></button><div class="onMenuW"><div class="onMenu hidden" id="onMenuL"><button id="onBack"><b class="iIc">‹</b>Leave room</button><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div></div>
+    <div class="sr-title"><img src="assets/sp-logo.webp" alt="Summer Paradise"></div>
+    <button class="sr-btn" id="onShop" aria-label="Shop"><img src="assets/sp-shop.webp" alt="Shop"></button>
+  </header>
+  <section class="sr-seats"><div class="seats" id="onSeats"></div></section>
+  <section class="sr-feature"><div class="sr-board sr-jp"><b class="sr-fit" id="onJp">–</b></div></section>
+  <div class="sr-play">
+    <section class="sr-reels"><div class="sr-frame reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg hidden" id="onMsg"></div></div></section>
+    <section class="sr-win"><div class="sWin">WIN:&nbsp;<b id="onWinTxt">0</b></div></section>
+    <section class="sr-chat"><form class="sr-chatbar" id="onChatF2"><button type="button" class="sr-ico" id="chatBar" aria-label="Open chat"><svg viewBox="0 0 24 20"><path d="M3 2h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#f3e6c6"/><circle cx="7" cy="8.5" r="1.6" fill="#2a1600"/><circle cx="12" cy="8.5" r="1.6" fill="#2a1600"/><circle cx="17" cy="8.5" r="1.6" fill="#2a1600"/></svg></button><span id="chatLast" hidden></span><input id="onChatI2" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="sr-send" aria-label="Send">➤</button></form>
+    <div class="chatPop hidden" id="chatPop"><div class="cpHead"><b>Chat options</b><button class="cpX" id="cpX" aria-label="Close chat">✕</button></div><div class="cpSeg"><button type="button" id="cpClub">Club Chat</button><button type="button" class="on">Slot Chat ✓</button></div><div id="onLog" class="chatLog"></div><small class="cpLbl">Quick replies</small><div class="quick">${QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="chatIn" id="onChatF"><input id="onChatI" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="cb gold">Send</button></form></div></section>
+  </div>
+  <footer class="sr-ctrl">
+    <div class="me"><span class="lvlStar">${S.level}</span><div class="ring xpRing"><div class="face sFace">${faceHTML()}</div></div><b class="meWon" id="onWon" hidden>0</b></div>
+    <div class="sr-mid">
+      <div class="sr-bal"><img class="bcoin" src="assets/ic-coins.webp" alt=""><b class="sr-fit" id="onBal">0</b><button class="plus sr-add" id="onAdd" aria-label="Get chips">+</button></div>
+      <div class="sr-bet"><button class="rnd" id="onDown" aria-label="Lower bet">−</button><div class="sr-betv"><small>TOTAL BET</small><b class="sr-fit" id="onBet">0</b></div><button class="rnd" id="onUp" aria-label="Higher bet">+</button></div>
+    </div>
+    <button class="spin sr-spin" id="onSpin">SPIN<small>hold = auto</small></button>
+  </footer>
   </div>`;
+  srFitWatch(ov);
   const mL=ov.querySelector('#onMenuL'),mB=ov.querySelector('#onMenu'),mClose=()=>{mL.classList.add('hidden');mB.setAttribute('aria-expanded','false')};
   mB.onclick=e=>{e.stopPropagation();const h=mL.classList.toggle('hidden');mB.setAttribute('aria-expanded',String(!h))};
   ov.addEventListener('click',e=>{if(!e.target.closest('.onMenuW'))mClose()});
@@ -2192,7 +2331,7 @@ async function refreshSeats(){
   const {data}=await SB.from('lumora_seats').select('seat,player_id,won_today,lumora_players(name)').eq('room_id',OL.room.id);
   const by={};(data||[]).forEach(r=>by[r.seat]=r);OL.seatsBy=by;
   const el=$('onSeats');if(!el)return;
-  el.innerHTML=[0,1,2,3,4].filter(i=>!(by[i]&&by[i].player_id===OL.meId)&&!(i===OL.seat)).concat([-1]).map(i=>{const r=by[i];if(!r)return `<button class="seat empty st" data-inv="1"><span class="invT"><b>+</b><small>Invite</small></span></button>`;
+  el.innerHTML=(a=>{a=a.slice(0,5);while(a.length<5)a.push(-1);return a})([0,1,2,3,4].filter(i=>!(by[i]&&by[i].player_id===OL.meId)&&!(i===OL.seat))).map(i=>{const r=by[i];if(!r)return `<button class="seat empty st" data-inv="1"><span class="invT"><b>+</b><small>Invite</small></span></button>`;
     return `<button class="seat st" id="seat${i}" data-p="${r.player_id}"><div class="glow"></div><div class="sf"><b class="ini"></b></div><div class="gb" id="gb${i}"></div><small class="nm" hidden></small><small class="wt" hidden></small></button>`}).join('');
   [0,1,2,3,4].forEach(i=>{const r=by[i];if(!r)return;const e2=$('seat'+i),nm=(r.lumora_players&&r.lumora_players.name)||'Player';if(r.player_id===OL.meId&&$('onWon'))$('onWon').textContent=short(r.won_today);if(!e2)return;e2.querySelector('.nm').textContent=nm;e2.querySelector('.wt').textContent=short(r.won_today);if(r.player_id===OL.meId&&$('onWon'))$('onWon').textContent=short(r.won_today);const ini=e2.querySelector('.ini');if(ini)ini.textContent=nm.slice(0,1).toUpperCase()});
   el.onclick=e=>{if(e.target.closest('[data-inv]')){toast('Share your friend code '+(S.fcode||'')+' to invite friends');return}const b=e.target.closest('[data-p]');if(b&&b.dataset.p!==OL.meId)openCard(b.dataset.p)};
