@@ -131,6 +131,21 @@ button:disabled{opacity:.45;cursor:default}
 .xpRing .face{border:2px solid #06262d}
 .meWon{font-family:"Lilita One",sans-serif;font-weight:400;font-size:14px;color:#5dff8a;text-shadow:0 1px 0 #000a;line-height:1.1;max-width:72px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .balPill{grid-column:2/4!important}
+
+.shopImg{background:none;padding:0;border:0;flex:none;filter:drop-shadow(0 4px 8px #0009);animation:shopGlint 3s ease-in-out infinite}
+.shopImg img{height:46px;width:auto;display:block}
+.shopImg:active{transform:scale(.95)}
+@keyframes shopGlint{50%{filter:drop-shadow(0 4px 8px #0009) drop-shadow(0 0 6px #ffd23d88)}}
+.onl>.onTop{max-width:none!important}
+.onTop{grid-template-columns:auto minmax(0,1fr) auto!important}
+.onTop .shopImg{justify-self:end}
+.onl #onSeats{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:340px;justify-self:center;width:100%}
+.gtop .shopImg{margin-left:auto}
+.menuImg{background:none;border:0;padding:0;flex:none;position:relative;filter:drop-shadow(0 4px 8px #0009)}
+.menuImg img{width:46px;height:46px;display:block}.menuImg:active{transform:scale(.94)}
+.menuImg .dot2{position:absolute;top:-3px;right:-3px}
+.lvlStar{background:url(assets/sp-star.webp) center/contain no-repeat!important;clip-path:none!important;color:#4a2c00!important;font-family:"Lilita One",sans-serif!important;text-shadow:0 1px 0 #fff6c8;padding-top:2px}
+.bottom .me .lvlStar{width:34px!important;height:34px!important;font-size:13px!important;top:-9px!important}
 </style>
 </head>
 <body>
@@ -299,9 +314,9 @@ body.ingame .top{display:none}
 <div id="gbg"></div>
 <main id="game" class="hidden">
   <div class="gtop">
-    <button class="cb burger" id="menuBtn" aria-label="Menu"><i></i></button>
+    <button class="menuImg" id="menuBtn" aria-label="Menu"><img src="assets/sp-menu.webp" alt="Menu"></button>
     <h2 id="gName">Candy Works</h2><img class="logo" id="gLogo" src="assets/logo.webp" alt="Candy Works">
-    <button class="cb gold" id="freeBtn">Free chips</button>
+    <button class="shopImg" id="cShop" aria-label="Shop"><img src="assets/sp-shop.webp" alt="Shop"></button>
   </div>
   <div class="seats" id="seats"></div>
   <div class="feat" id="cFeat">
@@ -860,8 +875,6 @@ function hud(){
   $('cFeat').classList.toggle('hidden',!cm);
   if(cm){$('potTxt').textContent=fmt(C.pots[room]);$('potLbl').textContent='FACTORY POT · '+ROOMS[room].name.toUpperCase();$('trailTxt').textContent='Lap '+C.laps;$('keyTxt').textContent=C.keys+'/'+KEY_NEED;
     $('slots').innerHTML=Array.from({length:KEY_NEED},(_,i)=>`<img src="assets/key.webp" alt="" class="${i<C.keys?'on':''}">`).join('')}
-  const fb=$('freeBtn'),left=S.lastBonus+BONUS_MS-Date.now();
-  fb.textContent=left<=0?'Free chips!':'Bonus '+Math.ceil(left/60e3)+'m';
 }
 function today(){const d=dstr(new Date());if(!S.today||S.today.d!==d)S.today={d,won:0};return S.today}
 function credit(x){x=Math.round(x);if(x<=0)return;S.chips+=x;today().won+=x}
@@ -1363,9 +1376,9 @@ async function openOnline(i,rtype){
 }
 function renderOnline(){
   const ov=$('on'),R=OL.room;
-  ov.innerHTML=`<div class="onTop"><div class="onMenuW"><button class="onMenuB" id="onMenu" aria-label="Menu" aria-expanded="false">☰<i id="frDot" class="dot2 hidden"></i></button>
+  ov.innerHTML=`<div class="onTop"><div class="onMenuW"><button class="menuImg onMenuB2" id="onMenu" aria-label="Menu" aria-expanded="false"><img src="assets/sp-menu.webp" alt="Menu"><i id="frDot" class="dot2 hidden"></i></button>
    <div class="onMenu hidden" id="onMenuL"><button id="onBack"><b class="iIc">‹</b>Leave room</button><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div>
-   <div class="seats" id="onSeats"></div><button class="onShop" id="onShop"><svg viewBox="0 0 24 24" width="22"><path d="M2 3h3l2.6 11.2a2 2 0 0 0 2 1.5h8.2a2 2 0 0 0 1.9-1.4L22 7H6" fill="none" stroke="#ffd23d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="20" r="1.8" fill="#ffd23d"/><circle cx="18" cy="20" r="1.8" fill="#ffd23d"/></svg>Shop</button></div>
+   <div class="seats" id="onSeats"></div><button class="shopImg" id="onShop" aria-label="Shop"><img src="assets/sp-shop.webp" alt="Shop"></button></div>
   <div class="onGap"></div><div class="jpPlaque2"><img class="jpImg" src="assets/sp-plaque.webp" alt="Jackpot"><b id="onJp">–</b><i class="jpShine"></i></div><div class="spk" aria-hidden="true"><i style="left:0%;animation-delay:0.0s;animation-duration:6s"></i><i style="left:37%;animation-delay:0.7s;animation-duration:7s"></i><i style="left:74%;animation-delay:1.4s;animation-duration:8s"></i><i style="left:11%;animation-delay:2.1s;animation-duration:9s"></i><i style="left:48%;animation-delay:2.8s;animation-duration:10s"></i><i style="left:85%;animation-delay:3.5s;animation-duration:6s"></i><i style="left:22%;animation-delay:4.2s;animation-duration:7s"></i><i style="left:59%;animation-delay:4.9s;animation-duration:8s"></i><i style="left:96%;animation-delay:5.6s;animation-duration:9s"></i><i style="left:33%;animation-delay:0.3s;animation-duration:10s"></i><i style="left:70%;animation-delay:1.0s;animation-duration:6s"></i><i style="left:7%;animation-delay:1.7s;animation-duration:7s"></i><i style="left:44%;animation-delay:2.4s;animation-duration:8s"></i><i style="left:81%;animation-delay:3.1s;animation-duration:9s"></i></div>
   <div class="modeBox" id="onMode"></div>
   <div class="reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"><span>Scatters pay everyone in the room!</span></div></div>
@@ -1418,10 +1431,10 @@ async function refreshSeats(){
   const {data}=await SB.from('lumora_seats').select('seat,player_id,won_today,lumora_players(name)').eq('room_id',OL.room.id);
   const by={};(data||[]).forEach(r=>by[r.seat]=r);OL.seatsBy=by;
   const el=$('onSeats');if(!el)return;
-  el.innerHTML=[0,1,2,3,4].map(i=>{const r=by[i];if(!r)return `<button class="seat empty" data-inv="1"><div class="ring"><div class="face"><svg viewBox="0 0 24 24" width="60%"><circle cx="9" cy="8" r="4" fill="#ffd23d"/><path d="M1.5 21c0-4.4 3.4-7.5 7.5-7.5s7.5 3.1 7.5 7.5z" fill="#ffd23d"/><path d="M19 7v8M15 11h8" stroke="#ffd23d" stroke-width="2.4" stroke-linecap="round"/></svg></div></div><small>Invite</small></button>`;
+  el.innerHTML=[0,1,2,3,4].filter(i=>!(by[i]&&by[i].player_id===OL.meId)&&!(i===OL.seat)).map(i=>{const r=by[i];if(!r)return `<button class="seat empty" data-inv="1"><div class="ring"><div class="face"><svg viewBox="0 0 24 24" width="60%"><circle cx="9" cy="8" r="4" fill="#ffd23d"/><path d="M1.5 21c0-4.4 3.4-7.5 7.5-7.5s7.5 3.1 7.5 7.5z" fill="#ffd23d"/><path d="M19 7v8M15 11h8" stroke="#ffd23d" stroke-width="2.4" stroke-linecap="round"/></svg></div></div><small>Invite</small></button>`;
     const mine=r.player_id===OL.meId;
     return `<button class="seat ${mine?'me':''}" id="seat${i}" data-p="${r.player_id}"><div class="glow"></div><div class="ring"><div class="face">${mine?faceHTML():`<b class="ini"></b>`}</div></div><div class="gb" id="gb${i}"></div><small class="nm"></small><small class="wt"></small></button>`}).join('');
-  [0,1,2,3,4].forEach(i=>{const r=by[i];if(!r)return;const e2=$('seat'+i),nm=(r.lumora_players&&r.lumora_players.name)||'Player';e2.querySelector('.nm').textContent=nm;e2.querySelector('.wt').textContent=short(r.won_today);if(r.player_id===OL.meId&&$('onWon'))$('onWon').textContent=short(r.won_today);const ini=e2.querySelector('.ini');if(ini)ini.textContent=nm.slice(0,1).toUpperCase()});
+  [0,1,2,3,4].forEach(i=>{const r=by[i];if(!r)return;const e2=$('seat'+i),nm=(r.lumora_players&&r.lumora_players.name)||'Player';if(r.player_id===OL.meId&&$('onWon'))$('onWon').textContent=short(r.won_today);if(!e2)return;e2.querySelector('.nm').textContent=nm;e2.querySelector('.wt').textContent=short(r.won_today);if(r.player_id===OL.meId&&$('onWon'))$('onWon').textContent=short(r.won_today);const ini=e2.querySelector('.ini');if(ini)ini.textContent=nm.slice(0,1).toUpperCase()});
   el.onclick=e=>{if(e.target.closest('[data-inv]')){toast('Share your friend code '+(S.fcode||'')+' to invite friends');return}const b=e.target.closest('[data-p]');if(b&&b.dataset.p!==OL.meId)openCard(b.dataset.p)};
   refreshGifts();
 }
@@ -1431,7 +1444,7 @@ async function refreshGifts(){
   OL.gifts={};(data||[]).forEach(g=>{if(OL.blocks.has(g.from_id))return;const o=OL.gifts[g.to_id]=OL.gifts[g.to_id]||{};o[g.kind]=(o[g.kind]||0)+1});
   Object.entries(OL.seatsBy).forEach(([i,r])=>{const el=$('gb'+i);if(!el)return;const g=OL.gifts[r.player_id]||{};el.innerHTML=Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,n])=>`<span class="gi g-${k}">${GIFTI[k]}${n>1?'<em>'+n+'</em>':''}</span>`).join('')});
 }
-function glow(seat,kind){const e=$('seat'+seat);if(!e)return;e.classList.remove('g-spin','g-small','g-big');void e.offsetWidth;if(kind)e.classList.add('g-'+kind);clearTimeout(e._gt);e._gt=setTimeout(()=>e.classList.remove('g-spin','g-small','g-big'),kind==='big'?6000:kind==='small'?2500:1800)}
+function glow(seat,kind){const e=seat===OL?.seat?document.querySelector('.onl .bottom .me'):$('seat'+seat);if(!e)return;e.classList.remove('g-spin','g-small','g-big');void e.offsetWidth;if(kind)e.classList.add('g-'+kind);clearTimeout(e._gt);e._gt=setTimeout(()=>e.classList.remove('g-spin','g-small','g-big'),kind==='big'?6000:kind==='small'?2500:1800)}
 function coinFly(cell){return new Promise(res=>{const t=document.createElement('span');t.className='key coinT';t.innerHTML=coinTok+'<em>+1</em>';cell.appendChild(t);snd(1320,.12,'triangle',.07);setTimeout(()=>{const slots=$('coinSlots');const target=slots?slots.children[Math.min(OL.coins,2)]||slots:$('onBal');const a=t.getBoundingClientRect(),b=target.getBoundingClientRect();const f=document.createElement('div');f.className='flyKey';f.innerHTML=coinTok;f.style.left=(a.left+a.width/2-26)+'px';f.style.top=(a.top+a.height/2-26)+'px';document.body.appendChild(f);const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);const an=f.animate([{transform:'translate(0,0) scale(1.4)'},{transform:`translate(${dx*.4}px,${dy*.4-70}px) scale(1.1) rotate(200deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.4) rotate(360deg)`}],{duration:800,easing:'ease-in-out'});an.onfinish=()=>{f.remove();res()}},600)})}
 async function sendChat(t){t=(t||'').trim();if(!t)return;try{await rpc('lumora_chat',{p_token:OL.tok,p_text:t})}catch(e){toast(e.message==='slow_down'?'Slow down a little':'Message not sent')}}
 async function openCard(pid){
@@ -1645,7 +1658,7 @@ $('betDown').onclick=()=>{if(S.betIdx>0){S.betIdx--;snd(440);hud();save()}};
 $('betUp').onclick=()=>{if(S.betIdx<maxBetIdx()){S.betIdx++;snd(660);hud();save()}};
 $('muteBtn').onclick=()=>{S.muted=!S.muted;muteIcon();save()};
 const freeChips=()=>{if(S.lastBonus+BONUS_MS>Date.now()){toast('Next free chips in '+Math.ceil((S.lastBonus+BONUS_MS-Date.now())/60e3)+' min');return}const amt=freeAmt();S.chips+=amt;S.lastBonus=Date.now();chime();coins(20);save();hud();toast('+'+short(amt)+' chips');say('<b>You</b> collected '+short(amt)+' free chips')};
-$('freeBtn').onclick=freeChips;$('addBtn').onclick=freeChips;
+$('cShop').onclick=()=>typeof openShop==='function'?openShop():toast('Shop coming soon');$('addBtn').onclick=freeChips;
 $('seats').onclick=e=>{if(e.target.closest('[data-inv]'))toast('Invites work once rooms go online')};
 $('menuBtn').onclick=()=>{
   openOv(`<h2>Menu</h2><div class="menuL"><button class="cb gold" id="mLobby">Back to lobby</button><button class="cb" id="mPay">Paytable &amp; rules</button><button class="cb" id="mMax">Max bet</button><button class="cb" id="mProf">My profile</button><button class="cb" id="mHelp">Help center</button><button class="cb" id="mSnd">Sound: ${S.muted?'off':'on'}</button></div><button class="ok" id="ovOk">Close</button>`);
