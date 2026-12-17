@@ -477,6 +477,21 @@ button:disabled{opacity:.45;cursor:default}
 .lcDots{position:absolute;left:0;right:0;bottom:1.2%;display:flex;justify-content:center;gap:1.2cqw;pointer-events:auto}
 .lcDots i{width:1.3cqw;height:1.3cqw;border-radius:50%;background:#ffffff55;cursor:pointer}.lcDots i.on{background:#ffd45a;box-shadow:0 0 1cqw #ffd45a}
 @keyframes lcBob{50%{transform:translateY(-6%)}}@keyframes lcSpin{50%{transform:scale(1.08) rotate(8deg)}}
+.pfOv{position:fixed;inset:0;z-index:80;background:#000c;display:grid;place-items:center;container-type:size}
+.pfStage{position:relative;width:min(100cqw,calc(100cqh*0.59938));aspect-ratio:971/1620;background:url(assets/pf-bg.webp) center/100% 100% no-repeat;container-type:inline-size;font-family:"Trebuchet MS",system-ui,sans-serif}
+.pfStage>*{position:absolute;margin:0;padding:0;border:0;background:none;color:#f8ecd2;white-space:nowrap;min-height:0;box-shadow:none}
+.pfHit{cursor:pointer;border-radius:3cqw}
+.pfFace{border-radius:50%;overflow:hidden;cursor:pointer;display:block}.pfFace img,.pfFace svg{width:100%;height:100%;object-fit:cover;display:block}
+.pfLv{display:grid;place-items:center;font:900 4.2cqw/1 "Trebuchet MS",sans-serif;color:#fff6d8;text-shadow:0 .2cqw .4cqw #000,0 0 .8cqw #2b3a99}
+.pfNm{display:flex;align-items:center;justify-content:flex-end;padding-right:1.5cqw!important;font:800 10cqw/1 "Trebuchet MS",sans-serif;color:#fbecc6;text-shadow:0 .4cqw 0 #8a5a18,0 .6cqw 1.6cqw #000;cursor:text}
+.pfInp2{width:100%;font:800 7cqw "Trebuchet MS",sans-serif;background:#0008;color:#fff;border:.3cqw solid #d9b25c;border-radius:2cqw;padding:.5cqw 1.5cqw;text-align:center}
+.pfPill{display:flex;align-items:center;gap:2cqw;font:700 3.6cqw "Trebuchet MS",sans-serif;color:#f3e6c6}.pfPill i{font-style:normal;opacity:.8}
+.pfSel{opacity:0;cursor:pointer;appearance:none}
+.pfCh{display:flex;align-items:center;font:900 9.4cqw/1 "Trebuchet MS",sans-serif;color:#fff0c8;text-shadow:0 .35cqw 0 #a46b1c,0 .6cqw 1.6cqw #000;letter-spacing:-.02em}
+.pfTi{display:grid;place-items:center;font:700 3.5cqw "Trebuchet MS",sans-serif;color:#f6ead0;text-shadow:0 .2cqw .6cqw #000}
+.pfBar{border-radius:99px;overflow:hidden}.pfBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(#ffe9a6,#d59a2e 60%,#a8711b);box-shadow:0 0 1.5cqw #ffcf5a99}
+.pfStat{display:grid;place-items:center;cursor:pointer;font:800 6cqw "Trebuchet MS",sans-serif;color:#3a2408;text-shadow:0 .2cqw 0 #fff5}
+.pfHe,.pfCode{display:flex;align-items:center;font:700 3.7cqw "Trebuchet MS",sans-serif;color:#f8ecd2}
 .shH{font:700 18px Georgia,serif!important;color:#e7c47a;margin:14px 2px 6px!important}
 .mems{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mem{display:grid;gap:4px;padding:10px;border-radius:16px;border:1.5px solid #d9b25c;text-align:center}.mem.v{background:linear-gradient(135deg,#2a2c7a,#0d0f30)}.mem.u{background:linear-gradient(135deg,#5a4520,#1b140a)}
@@ -1916,37 +1931,46 @@ const CHARMS=[['@lolly','Sweet Start','Reach level 2',()=>S.level>=2],['@trail',
 const STATUSES=['Chatty','No chat / on auto','Here for the wins','Away','Looking for friends'];
 function openProfile(){
   if(!S.fcode){S.fcode=String(Math.floor(1e7+Math.random()*9e7));save()}
-  const t=tier(),nxt=TIERS[t]||null,prog=nxt?Math.min(100,((S.wagered||0)-TIERS[t-1])/(nxt-TIERS[t-1])*100):100;
-  const ov=document.createElement('div');ov.className='fov pf';
+  const ov=document.createElement('div');ov.className='pfOv';
   const draw=()=>{
-    const got=CHARMS.filter(c=>c[3]()).length;
-    ov.innerHTML=`<div class="pfIn"><div class="pfTop"><h2>My profile</h2><button class="pfX" id="pfX" aria-label="Close">&#10005;</button></div>
-    <div class="pfAv" id="pfAv"><div class="face">${faceHTML()}</div><img class="ring2" src="assets/ic-ring.webp" alt=""><span class="lvlB">${S.level}</span></div>
-    <div class="pfName"><span id="pfN"></span><button id="pfEdit" aria-label="Edit name">&#9998;</button></div>
-    <div class="pfSub">Tier ${t} · <select id="pfG" aria-label="Gender">${['Prefer not to say','Female','Male','Other'].map(g=>`<option ${S.gender===g?'selected':''}>${g}</option>`).join('')}</select></div>
-    <div class="pfChips"><img src="assets/ic-coins.webp" alt="">${fmt(S.chips)}</div>
-    <div class="pfTier"><small>Tier ${t}${nxt?' → '+(t+1)+': '+short(nxt-(S.wagered||0))+' more to bet':' · max'}</small><div class="bar"><i style="width:${prog}%"></i></div></div>
-    <button class="pfStatus" id="pfS">${S.status||STATUSES[0]}</button>
-    <div class="pfRow"><span><img src="assets/ic-heart.webp" alt=""> ${short(S.hearts||0)}</span><span>Friend code: <b>${S.fcode}</b> <button id="pfCopy" class="pfCopy">Copy</button></span></div>
-    <div class="pfBtns"><button class="gbtn" id="pfGift"><img src="assets/ic-gift.webp" alt=""> Send a gift</button><button class="bbtn" id="pfInbox">Inbox</button></div>
-    <div class="pfCard"><img src="assets/ic-friends.webp" alt=""><b>Find your club</b><button class="obtn" id="pfClub">Explore</button></div>
-    <div class="pfCard"><img src="assets/ic-star.webp" alt=""><b>Membership: ${S.member==='ultra'?'Ultra VIP':S.member==='vip'?'VIP':'None'}</b><button class="obtn" id="pfMem">Plans</button></div>
-    <div class="pfInvH"><h3>Inventory <small>${got}/${CHARMS.length}</small></h3><button class="link" id="pfAll">See all</button></div>
-    <div class="inv" id="pfInv">${CHARMS.slice(0,4).map(c=>`<div class="ch ${c[3]()?'':'lk'}">${svg(c[0])}</div>`).join('')}</div></div>`;
+    const t=tier(),nxt=TIERS[t]||null,prog=nxt?Math.max(0,Math.min(100,((S.wagered||0)-TIERS[t-1])/(nxt-TIERS[t-1])*100)):100;
+    ov.innerHTML=`<div class="pfStage">
+    <button class="pfHit" id="pfX" style="left:84.449%;top:3.086%;width:8.239%;height:4.938%" aria-label="Close"></button>
+    <button class="pfFace" id="pfAv" style="left:38.311%;top:11.543%;width:23.275%;height:13.951%" aria-label="Change photo">${faceHTML()}</button>
+    <span class="pfLv" style="left:46.859%;top:26.420%;width:5.973%;height:3.086%">${S.level}</span>
+    <div class="pfNm" id="pfN" style="left:20.597%;top:31.481%;width:46.344%;height:6.049%"></div>
+    <button class="pfHit" id="pfEdit" style="left:66.941%;top:32.099%;width:7.209%;height:4.630%" aria-label="Edit name"></button>
+    <div class="pfPill" style="left:27.394%;top:39.506%;width:41.607%;height:3.086%">Tier ${t} <i>•</i> ${S.gender&&S.gender!=='Prefer not to say'?S.gender:'Gender'}</div>
+    <select class="pfSel" id="pfG" style="left:23.687%;top:38.765%;width:52.523%;height:4.444%" aria-label="Gender">${['Prefer not to say','Female','Male','Other'].map(g=>`<option ${S.gender===g?'selected':''}>${g}</option>`).join('')}</select>
+    <div class="pfCh" id="pfCh" style="left:24.305%;top:45.556%;width:68.898%;height:5.988%">${fmt(S.chips)}</div>
+    <div class="pfTi" style="left:12.358%;top:52.593%;width:75.180%;height:3.333%">${nxt?'Tier '+t+' → '+(t+1)+': '+short(nxt-(S.wagered||0))+' more to bet':'Tier '+t+' · maximum'}</div>
+    <div class="pfBar" style="left:8.651%;top:56.481%;width:82.698%;height:0.988%"><i style="width:${prog}%"></i></div>
+    <button class="pfStat" id="pfS" style="left:16.272%;top:59.877%;width:67.147%;height:5.926%">${esc(S.status||STATUSES[0])}</button>
+    <span class="pfHe" style="left:20.185%;top:67.901%;width:6.797%;height:3.086%">${short(S.hearts||0)}</span>
+    <span class="pfCode" style="left:53.038%;top:67.901%;width:20.288%;height:3.086%">${S.fcode}</span>
+    <button class="pfHit" id="pfCopy" style="left:73.738%;top:67.531%;width:15.036%;height:4.074%" aria-label="Copy friend code"></button>
+    <button class="pfHit" id="pfGift" style="left:3.913%;top:73.765%;width:45.726%;height:8.827%" aria-label="Send a gift"></button>
+    <button class="pfHit" id="pfInbox" style="left:51.184%;top:73.765%;width:44.799%;height:8.827%" aria-label="Inbox"></button>
+    <button class="pfHit" id="pfClub" style="left:3.913%;top:84.568%;width:92.379%;height:11.111%" aria-label="Find your club"></button>
+    </div>`;
     ov.querySelector('#pfN').textContent=S.pname||'Player';
     ov.querySelector('#pfX').onclick=()=>{ov.remove();lobby();hud()};
+    ov.onclick=e=>{if(e.target===ov){ov.remove();lobby();hud()}};
     ov.querySelector('#pfAv').onclick=()=>$('photoIn').click();
-    ov.querySelector('#pfEdit').onclick=()=>{const n=ov.querySelector('#pfN');const inp=document.createElement('input');inp.maxLength=16;inp.value=S.pname||'';inp.className='pfInp';n.replaceWith(inp);inp.focus();const done=()=>{S.pname=inp.value.trim().slice(0,16)||'Player';save();draw()};inp.onblur=done;inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()}};
-    ov.querySelector('#pfG').onchange=e=>{S.gender=e.target.value;save()};
+    const edit=()=>{const n=ov.querySelector('#pfN');if(n.querySelector('input'))return;const inp=document.createElement('input');inp.maxLength=16;inp.value=S.pname||'';inp.className='pfInp2';n.textContent='';n.appendChild(inp);inp.focus();const done=()=>{S.pname=inp.value.trim().slice(0,16)||'Player';save();draw()};inp.onblur=done;inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()}};
+    ov.querySelector('#pfEdit').onclick=edit;ov.querySelector('#pfN').onclick=edit;
+    ov.querySelector('#pfG').onchange=e=>{S.gender=e.target.value;save();draw()};
     ov.querySelector('#pfS').onclick=()=>{const i=STATUSES.indexOf(S.status||STATUSES[0]);S.status=STATUSES[(i+1)%STATUSES.length];save();draw()};
     ov.querySelector('#pfCopy').onclick=()=>{try{navigator.clipboard.writeText(S.fcode).then(()=>toast('Friend code copied'),()=>toast('Code: '+S.fcode))}catch(e){toast('Code: '+S.fcode)}};
-    ['pfGift','pfInbox','pfClub'].forEach(id=>ov.querySelector('#'+id).onclick=()=>toast('Available when rooms go online'));
-    ov.querySelector('#pfMem').onclick=()=>memberModal();
-    ov.querySelector('#pfAll').onclick=()=>{ov.querySelector('#pfInv').outerHTML=`<div class="invAll">${CHARMS.map(c=>`<div class="ch ${c[3]()?'':'lk'}">${svg(c[0])}<b>${c[1]}</b><small>${c[2]}</small></div>`).join('')}</div>`;ov.querySelector('#pfAll').remove()};
+    ov.querySelector('#pfGift').onclick=()=>{ov.remove();openShop('chq')};
+    ov.querySelector('#pfInbox').onclick=()=>toast('Your inbox is empty');
+    ov.querySelector('#pfClub').onclick=()=>{ov.remove();openClubs()};
+    requestAnimationFrame(()=>ov.querySelectorAll('.pfNm,.pfCh,.pfTi,.pfStat,.pfPill').forEach(fitOne));
   };
-  draw();document.body.appendChild(ov);
-  const ph=$('photoIn');const prev=ph.onchange;ph.onchange=e=>{prev&&prev(e);setTimeout(()=>{if(document.body.contains(ov))draw()},400)};
+  draw();document.body.appendChild(ov);requestAnimationFrame(()=>ov.querySelectorAll('.pfNm,.pfCh,.pfTi,.pfStat,.pfPill').forEach(fitOne));
 }
+function fitOne(el){el.style.fontSize='';const f=parseFloat(getComputedStyle(el).fontSize),r=document.createRange();r.selectNodeContents(el);const tw=r.getBoundingClientRect().width,aw=el.clientWidth-4;if(tw>aw&&aw>0)el.style.fontSize=Math.max(6,f*aw/tw)+'px'}
+
 
 /* ---------- help center (original Lumora text) ---------- */
 const HELP=[
@@ -2393,7 +2417,7 @@ $('menuBtn').onclick=()=>{
   $('mHelp').onclick=()=>{closeOv();openHelp()};
   $('mSnd').onclick=()=>{S.muted=!S.muted;muteIcon();save();$('mSnd').textContent='Sound: '+(S.muted?'off':'on')};
 };
-$('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);S.photo=c.toDataURL('image/jpeg',.8);save();seats();$('lFace').innerHTML=faceHTML();URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);e.target.value=''};
+$('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);S.photo=c.toDataURL('image/jpeg',.8);save();seats();$('lFace').innerHTML=faceHTML();const pa=document.querySelector('.pfOv #pfAv');if(pa)pa.innerHTML=faceHTML();URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);e.target.value=''};
 let idleT=null;const idle=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(!$('game').classList.contains('hidden')&&$('ov').classList.contains('hidden')&&!busy&&auto===0)modal('Still there?','<p>Your seat is waiting. Spin to keep playing.</p>','I\u2019m here')},5*60e3)};
 ['pointerdown','keydown'].forEach(t=>addEventListener(t,idle,true));
 $('trailBtn').onclick=()=>{
