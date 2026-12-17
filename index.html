@@ -1306,7 +1306,7 @@ function openShop(){
   <p class="shNote">Play to fill your glow. A purchase uses your glow bonus and your glow starts again at Spark. Buying at Sun or higher earns a permanent star.</p>
   <div class="packs">${PACKS.map((p,k)=>`<div class="pk ${p.best?'best':''}">${p.best?'<span class="bv">BEST VALUE</span>':''}${coinStack(Math.min(5,k+1))}<div class="pkI"><b>${fmt(p.c*(1+bonus/100))}</b>${bonus?`<s>${fmt(p.c)}</s><small>+${bonus}% Radiance</small>`:'<small>chips</small>'}</div><button class="pkB" data-k="${k}">${p.p}</button></div>`).join('')}</div>
   <h3 class="shH">Memberships</h3>
-  <div class="mems"><div class="mem v"><b>VIP</b><small>VIP rooms · higher daily bonus</small><button class="pkB" data-m="vip">€9,99 / month</button></div><div class="mem u"><b>Ultra VIP</b><small>All rooms · highest bonus</small><button class="pkB" data-m="ultra">€24,99 / month</button></div></div>
+  <div class="mems"><div class="mem v"><b>VIP</b><small>VIP rooms · higher daily bonus · forever</small><button class="pkB" data-m="vip">€15 one-time</button></div><div class="mem u"><b>Ultra VIP</b><small>All rooms · highest bonus · forever</small><button class="pkB" data-m="ultra">€35 one-time</button></div></div>
   <p class="shTest">Test mode: nothing is charged.</p></div>`;
   document.body.appendChild(ov);
   ov.querySelector('.shX').onclick=()=>ov.remove();
