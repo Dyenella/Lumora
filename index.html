@@ -34,7 +34,7 @@ button:disabled{opacity:.45;cursor:default}
 .onMenuB{width:44px;height:52px!important;font-size:24px;position:relative}
 .onShop{display:grid;place-items:center;width:52px;height:52px!important;padding:2px 0;font-size:11px;line-height:1}.onShop img{width:24px}
 .onMenu{left:0;right:auto!important}
-.onl .onGap{flex:2 1 0;min-height:24px}.onl .onGap2{flex:1 1 0;min-height:8px}
+.onl .onGap{flex:1 1 0;min-height:24px}.onl .onGap2{flex:0 0 10px;min-height:10px}
 .onl .reelWrap{border:4px solid #ffd23d;border-radius:20px;background:#06262d;box-shadow:0 0 0 3px #8a5a12,0 12px 30px #000a}
 .onl .reels{background:radial-gradient(ellipse at 50% 0%,#ffffff22,transparent 55%) padding-box,repeating-radial-gradient(circle at 30% 20%,#ffffff08 0 2px,transparent 3px 14px) padding-box,linear-gradient(#0c4a55,#06303a 60%,#041f26) padding-box,linear-gradient(180deg,#fff6c4,#f4c542 35%,#a8740f 60%,#ffe27a 85%,#c8901a) border-box!important}
 .onl .cell{background:none;box-shadow:none;border-radius:0;margin:0;padding:4%}
@@ -146,6 +146,58 @@ button:disabled{opacity:.45;cursor:default}
 .menuImg .dot2{position:absolute;top:-3px;right:-3px}
 .lvlStar{background:url(assets/sp-star.webp) center/contain no-repeat!important;clip-path:none!important;color:#4a2c00!important;font-family:"Lilita One",sans-serif!important;text-shadow:0 1px 0 #fff6c8;padding-top:2px}
 .bottom .me .lvlStar{width:34px!important;height:34px!important;font-size:13px!important;top:-9px!important}
+
+/* ===== Summer Paradise room (user mockup v2) ===== */
+.onl{background:url(assets/sp-floor.webp) bottom center/100% auto no-repeat,linear-gradient(#0b1a5c10,#0b1a5c00),#f6b48a url(assets/sp-bg.webp) top center/cover!important;padding-bottom:6px!important}
+.onTop{grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important}
+.spLogo{justify-self:center;width:min(58vw,260px);filter:drop-shadow(0 4px 8px #0008);animation:logoFloat 5s ease-in-out infinite}
+@keyframes logoFloat{50%{transform:translateY(-3px)}}
+.onTop .shopImg img{height:40px}
+.onTop .menuImg img{width:44px;height:44px;border-radius:50%}
+.onl #onSeats{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:300px!important;margin:2px auto 0!important;gap:8px!important}
+.onl .seat small.nm{display:none}
+.onl .seat .ring{max-width:62px!important;background:linear-gradient(#fff3b0,#d9a43a 50%,#8a5a12)!important;box-shadow:0 4px 10px #0008}
+.onl .seat .face{background:radial-gradient(circle at 40% 35%,#2a2a2a,#0d0d0d)!important}
+.onl .seat.empty .face{display:grid;place-items:center;align-content:center;gap:0}
+.onl .seat.empty .face svg{display:none}
+.onl .seat.empty .face::before{content:"+";color:#fff;font-size:24px;line-height:1;font-weight:300}
+.onl .seat.empty .face::after{content:"Invite";color:#fff;font-family:Georgia,serif;font-size:11px}
+.onl .seat.empty small{display:none}
+/* jackpot bar */
+.jpBar{position:relative;width:min(84%,400px);margin:0 auto -14px!important;z-index:4;filter:drop-shadow(0 6px 10px #0009)}
+.jpBarImg{width:100%;display:block;border-radius:30px}
+.jpBar b{position:absolute;left:41%;right:4%;top:8%;bottom:19%;display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(22px,7.4vw,34px);line-height:1;background:linear-gradient(#fff6cf,#ffd56a 45%,#c98f25 72%,#fff0b0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a1600)}
+.jpBar.bump b,.jpBar b.bump{animation:jpBump .5s ease}
+.jpBar .jpShine{left:3%;right:3%;top:10%;bottom:20%}
+.jbFl{position:absolute;top:50%;width:17%;z-index:2;pointer-events:none;filter:drop-shadow(0 3px 4px #0008)}
+.jbFl.l{left:-14%;transform:translateY(-50%)}.jbFl.r{right:-14%;transform:translateY(-50%) scaleX(-1)}
+/* reels: wooden frame, gold rim, dark emerald */
+.onl .reelWrap{padding:9px!important;border:0!important;border-radius:22px!important;background:url(assets/sp-wood.webp) center/180px auto!important;box-shadow:inset 0 0 0 2px #3a1f0a,0 12px 26px #000b!important}
+.onl .reels{border:4px solid transparent!important;border-radius:16px!important;background:linear-gradient(90deg,#0b3a33,#0e4a40 50%,#0b3a33) padding-box,linear-gradient(180deg,#fff6c4,#e8b74a 35%,#8a5a12 60%,#ffe27a 85%,#b8801a) border-box!important;box-shadow:inset 0 0 30px #000a!important}
+.onl .cell{background:none!important;border:0!important;box-shadow:none!important}
+.onl .reel{border-left:1.5px solid #d9a43a88!important;box-shadow:none!important}
+.onl .reel:first-child{border-left:0!important}
+.onl #onMsg{display:none!important}
+.winPlate{align-self:center;width:auto!important;margin:-16px auto 0!important;z-index:4;background:linear-gradient(#2b2b2b,#0f0f0f);border:2px solid #d9a43a;border-radius:999px;padding:3px 34px;box-shadow:0 0 0 2px #3a1f0a,0 6px 12px #0009;position:relative}
+.winPlate::before,.winPlate::after{content:"";position:absolute;top:50%;width:22px;height:2px;background:linear-gradient(90deg,transparent,#d9a43a)}
+.winPlate::before{left:8px}.winPlate::after{right:8px;transform:scaleX(-1)}
+.winPlate span{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;color:#f4d488;letter-spacing:.04em}
+.winPlate b{font-weight:700;color:#fff2c4}
+/* chat row */
+.chatRow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;background:linear-gradient(#2b2b2b,#141414);border:2px solid #d9a43a;border-radius:999px;padding:4px 8px;box-shadow:0 6px 12px #0008}
+.chatIco2,.sendBtn{background:none;border:0;padding:2px;display:grid;place-items:center}
+.chatRow input{min-width:0;font:italic 16px Georgia,serif;color:#fff;background:#0c0c0c;border:1.5px solid #d9a43a66;border-radius:999px;padding:6px 12px}
+.chatRow input::placeholder{color:#b9b9b9}
+/* bottom bar: graphite + gold */
+.onl .bottom,.bottom{background:linear-gradient(#2e2e2e,#161616 55%,#0c0c0c)!important;border:2px solid #d9a43a!important}
+.balPill{background:linear-gradient(#262626,#0e0e0e)!important;border-color:#d9a43a!important}
+.betBox .rnd{background:linear-gradient(#2e2e2e,#0e0e0e)!important;border:2px solid #d9a43a!important;color:#f4d488!important}
+.betBox .betMid{background:#0c0c0c!important;border-color:#d9a43a!important}
+.betBox .betLines{background:#0c0c0c!important;border-color:#d9a43a80!important}
+.bottom .spin{background:radial-gradient(ellipse at 50% 25%,#fff6cf,#f4cf6a 35%,#c9902a 70%,#8a5a12)!important;border:3px solid #fff0b0!important;color:#2a1600!important;text-shadow:0 1px 0 #fff6cf!important;box-shadow:0 5px 0 #5a3a08,0 0 0 2px #8a5a12,0 10px 18px #0008!important;font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important}
+.bottom .spin small{color:#2a1600!important;font-family:Georgia,serif!important}
+@keyframes spinBreath{50%{box-shadow:0 5px 0 #5a3a08,0 0 0 2px #8a5a12,0 0 22px #ffd23daa,0 10px 18px #0008}}
+.xpRing .face{border-color:#0c0c0c!important}
 </style>
 </head>
 <body>
@@ -1378,11 +1430,13 @@ function renderOnline(){
   const ov=$('on'),R=OL.room;
   ov.innerHTML=`<div class="onTop"><div class="onMenuW"><button class="menuImg onMenuB2" id="onMenu" aria-label="Menu" aria-expanded="false"><img src="assets/sp-menu.webp" alt="Menu"><i id="frDot" class="dot2 hidden"></i></button>
    <div class="onMenu hidden" id="onMenuL"><button id="onBack"><b class="iIc">‹</b>Leave room</button><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div>
-   <div class="seats" id="onSeats"></div><button class="shopImg" id="onShop" aria-label="Shop"><img src="assets/sp-shop.webp" alt="Shop"></button></div>
-  <div class="onGap"></div><div class="jpPlaque2"><img class="jpImg" src="assets/sp-plaque.webp" alt="Jackpot"><b id="onJp">–</b><i class="jpShine"></i></div><div class="spk" aria-hidden="true"><i style="left:0%;animation-delay:0.0s;animation-duration:6s"></i><i style="left:37%;animation-delay:0.7s;animation-duration:7s"></i><i style="left:74%;animation-delay:1.4s;animation-duration:8s"></i><i style="left:11%;animation-delay:2.1s;animation-duration:9s"></i><i style="left:48%;animation-delay:2.8s;animation-duration:10s"></i><i style="left:85%;animation-delay:3.5s;animation-duration:6s"></i><i style="left:22%;animation-delay:4.2s;animation-duration:7s"></i><i style="left:59%;animation-delay:4.9s;animation-duration:8s"></i><i style="left:96%;animation-delay:5.6s;animation-duration:9s"></i><i style="left:33%;animation-delay:0.3s;animation-duration:10s"></i><i style="left:70%;animation-delay:1.0s;animation-duration:6s"></i><i style="left:7%;animation-delay:1.7s;animation-duration:7s"></i><i style="left:44%;animation-delay:2.4s;animation-duration:8s"></i><i style="left:81%;animation-delay:3.1s;animation-duration:9s"></i></div>
+   <img class="spLogo" src="assets/sp-logo.webp" alt="Summer Paradise"><button class="shopImg" id="onShop" aria-label="Shop"><img src="assets/sp-shop.webp" alt="Shop"></button></div>
+  <div class="seats" id="onSeats"></div>
+  <div class="onGap"></div><div class="jpBar"><img class="jpBarImg" src="assets/sp-jpbar.webp" alt="Jackpot"><b id="onJp">–</b><i class="jpShine"></i><img class="jbFl l" src="assets/sp-flower.webp" alt=""><img class="jbFl r" src="assets/sp-flower.webp" alt=""></div><div class="spk" aria-hidden="true"><i style="left:0%;animation-delay:0.0s;animation-duration:6s"></i><i style="left:37%;animation-delay:0.7s;animation-duration:7s"></i><i style="left:74%;animation-delay:1.4s;animation-duration:8s"></i><i style="left:11%;animation-delay:2.1s;animation-duration:9s"></i><i style="left:48%;animation-delay:2.8s;animation-duration:10s"></i><i style="left:85%;animation-delay:3.5s;animation-duration:6s"></i><i style="left:22%;animation-delay:4.2s;animation-duration:7s"></i><i style="left:59%;animation-delay:4.9s;animation-duration:8s"></i><i style="left:96%;animation-delay:5.6s;animation-duration:9s"></i><i style="left:33%;animation-delay:0.3s;animation-duration:10s"></i><i style="left:70%;animation-delay:1.0s;animation-duration:6s"></i><i style="left:7%;animation-delay:1.7s;animation-duration:7s"></i><i style="left:44%;animation-delay:2.4s;animation-duration:8s"></i><i style="left:81%;animation-delay:3.1s;animation-duration:9s"></i></div>
   <div class="modeBox" id="onMode"></div>
   <div class="reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"><span>Scatters pay everyone in the room!</span></div></div>
-  <div class="onGap2"></div><div class="chatBar" id="chatBar"><b class="slotTag">Slot</b><span id="chatLast">Tap here to chat</span><small>Tap here to chat</small></div>
+  <div class="winPlate"><span>WIN: <b id="onWinTxt">0</b></span></div>
+  <div class="onGap2"></div><form class="chatRow" id="onChatF2"><button type="button" class="chatIco2" id="chatBar" aria-label="Open chat"><svg viewBox="0 0 24 22" width="26"><path d="M4 2h16a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4H4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="none" stroke="#ffd23d" stroke-width="1.8"/><circle cx="7.5" cy="9.5" r="1.5" fill="#ffd23d"/><circle cx="12" cy="9.5" r="1.5" fill="#ffd23d"/><circle cx="16.5" cy="9.5" r="1.5" fill="#ffd23d"/></svg></button><span id="chatLast" hidden></span><input id="onChatI2" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="sendBtn" aria-label="Send"><svg viewBox="0 0 24 24" width="22"><path d="M3 11.5 21 3l-7 18-2.6-7.4z" fill="none" stroke="#ffd23d" stroke-width="1.8" stroke-linejoin="round"/><path d="M11.4 13.6 21 3" stroke="#ffd23d" stroke-width="1.8"/></svg></button></form>
   <div class="chatPop hidden" id="chatPop"><div class="cpHead"><b>Chat options</b><button class="cpX" id="cpX" aria-label="Close chat">✕</button></div><div class="cpSeg"><button type="button" id="cpClub">Club Chat</button><button type="button" class="on">Slot Chat ✓</button></div><div id="onLog" class="chatLog"></div><small class="cpLbl">Quick replies</small><div class="quick">${QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="chatIn" id="onChatF"><input id="onChatI" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="cb gold">Send</button></form></div>
   <div class="bottom"><div class="me"><span class="lvlStar">${S.level}</span><div class="ring xpRing" style="--p:${xpPct()}%"><div class="face">${faceHTML()}</div></div><b class="meWon" id="onWon">0</b></div>
   <div class="balPill"><img class="bcoin" src="assets/ic-coins.webp" alt=""><b id="onBal">0</b><button class="plus" id="onAdd" aria-label="Shop">+</button></div>
@@ -1399,6 +1453,7 @@ function renderOnline(){
   const cp=ov.querySelector('#chatPop');ov.querySelector('#chatBar').onclick=()=>{cp.classList.toggle('hidden');const lg=$('onLog');lg.scrollTop=lg.scrollHeight};ov.querySelector('#cpX').onclick=()=>cp.classList.add('hidden');ov.querySelector('#cpClub').onclick=()=>toast('Club chat comes with Clubs');
   new MutationObserver(()=>{const lg=$('onLog'),l=lg&&lg.lastElementChild;if(l)$('chatLast').innerHTML=l.innerHTML}).observe(ov.querySelector('#onLog'),{childList:true});
   ov.querySelector('.quick').onclick=e=>{const b=e.target.closest('[data-q]');if(b)sendChat(b.dataset.q)};
+  ov.querySelector('#onChatF2').onsubmit=e=>{e.preventDefault();const i=$('onChatI2');if(i.value.trim())sendChat(i.value);i.value=''};
   ov.querySelector('#onChatF').onsubmit=e=>{e.preventDefault();const i=$('onChatI');sendChat(i.value);i.value=''};
   ov.querySelector('#onPay').onclick=()=>{mClose();onlinePay()};
   ov.querySelector('#onDown').onclick=()=>{if(OL.bi>0){OL.bi--;onHud()}};
@@ -1552,7 +1607,7 @@ async function onSpin(){
   r.wins.forEach((w,i)=>{const ln=OLINES[w.line];for(let c=0;c<w.n;c++)cellAt2(c,ln[c]).classList.add('win');$('onLines').innerHTML+=`<polyline points="${ln.map((row,c)=>(c*100+50)+','+(row*100+50)).join(' ')}" fill="none" stroke="${LCOL[i%5]}" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`});
   if(r.scatters>=3)r.grid.forEach((v,i)=>{if(v===10)cellAt2(Math.floor(i/3),i%3).classList.add('win')});
   if(r.total>0){const wb=$('onWin');wb.className='winBig show '+(r.total>=bet*15?'huge':r.total>=bet*3?'mid':'');wb.innerHTML='<small>'+(r.scatter_prize?r.scatters+' SCATTERS':'WIN')+'</small><b>'+short(r.total)+'</b>';chime()}
-  $('onMsg').innerHTML=r.scatter_prize?`<b>+${short(r.scatter_prize)}</b><span>everyone else gets ${short(r.share)}</span>`:r.total>0?`<b>+${short(r.total)}</b>`:'<span>No win – spin again</span>';
+  if($('onWinTxt'))$('onWinTxt').textContent=fmt(r.total||0);$('onMsg').innerHTML=r.scatter_prize?`<b>+${short(r.scatter_prize)}</b><span>everyone else gets ${short(r.share)}</span>`:r.total>0?`<b>+${short(r.total)}</b>`:'<span>No win – spin again</span>';
   glow(OL.seat,r.coinman||r.scatter_prize||r.total>=bet*15?'big':r.total>0?'small':'');
   if(r.coin_cell>=0){await coinFly(cellAt2(Math.floor(r.coin_cell/3),r.coin_cell%3));OL.coins=r.coins;OL.cheques=r.cheques;onHud();if(r.cheque){fanfare();coins(30);onLog('You earned a <b>'+short(r.cheque)+' cheque</b>!');await modal('Cheque earned!',chequeArt(r.cheque)+'<p>3 gold coins collected. Find it under Cheques: cash it in or give it away.</p>','Great')}}
   if(r.scatter_prize){onLog('You hit <b>'+r.scatters+' scatters</b>: +'+short(r.scatter_prize)+' and the room gets '+short(r.share)+' each!');coins(24)}
