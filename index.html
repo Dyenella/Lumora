@@ -1206,7 +1206,7 @@ async function openOnline(i,rtype){
 }
 function renderOnline(){
   const ov=$('on'),R=OL.room;
-  ov.innerHTML=`<div class="gtop"><button class="cb" id="onBack" aria-label="Leave room">‹</button><div class="onT"><b>Summer Paradise</b><small>Coinman's Fortune · Room ${R.room_no} · ${ROOMS[OL.rtype].name} · ${MODES[R.mode]}</small></div><button class="cb gold" id="onPay">i</button></div>
+  ov.innerHTML=`<div class="gtop"><button class="cb" id="onBack" aria-label="Leave room">‹</button><div class="onT"><b>Summer Paradise</b><small>Coinman's Fortune · Room ${R.room_no} · ${ROOMS[OL.rtype].name}${MODES[R.mode]?' · '+MODES[R.mode]:''}</small></div><button class="cb gold" id="onPay">i</button></div>
   <div class="onTools"><button class="tb" id="onFr"><img src="assets/ic-friends.webp" alt="">Friends<i id="frDot" class="dot2 hidden"></i></button><button class="tb" id="onCq"><div class="cheque mini"><small>CHEQUE</small></div>Cheques</button><div class="coinM" title="3 gold coins = 1 cheque"><span id="coinSlots"></span><small>3 coins = cheque</small></div></div>
   <div class="seats" id="onSeats"></div>
   <div class="modeBox" id="onMode"></div>
@@ -1236,6 +1236,7 @@ function onHud(){
 }
 function onMode(){
   const s=OL.room.state,m=OL.room.mode,el=$('onMode');if(!el)return;
+  if(!MODES[m]){el.style.display='none';return}el.style.display='';
   if(m==='team')el.innerHTML=`<b>TEAM METER</b><div class="mBar"><i style="width:${Math.min(100,s.meter/s.target*100)}%"></i><span>${s.meter} / ${s.target} scatters</span></div><small>Fill it together: everyone who played in the last 2 minutes gets 10 free spins.</small>`;
   else if(m==='pool')el.innerHTML=`<b>JACKPOT POOL · ${fmt(s.pool)}</b><div class="mBar"><i style="width:${Math.min(100,s.meter/s.target*100)}%"></i><span>${s.meter} / ${s.target} scatters</span></div><small>The scatter that fills the meter wins half the pool. The rest is shared by everyone who added scatters.</small>`;
   else el.innerHTML=`<div class="bossRow">${bossSvg}<div><b>BOSS BATTLE${s.kills?' · '+s.kills+' down':''}</b><div class="mBar hp"><i style="width:${s.hp/s.max*100}%"></i><span>${s.hp} / ${s.max} HP</span></div><small>Every scatter hits the boss. Big prize for the final blow, a share for every hit.</small></div></div>`;
