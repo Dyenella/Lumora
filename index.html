@@ -1216,9 +1216,9 @@ body.ingame .top{display:none}
 .lm-round{border-radius:50%;aspect-ratio:1;border:var(--bw) solid transparent;background:linear-gradient(#2e2a24,#0e0c0a) padding-box,var(--gold-ring) border-box;color:var(--lm-gold);display:grid;place-items:center;box-shadow:var(--sh-1)}
 
 /* ===================== SlotRoomLayout ===================== */
-html body .sr{--seat:min(15.5cqw,74px);--ctrlH:clamp(74px,22cqw,104px);
+html body .sr{--seat:min(18cqw,10dvh,92px);--ctrlH:clamp(74px,22cqw,104px);
   container-type:inline-size;position:relative;box-sizing:border-box;width:100%;max-width:600px;margin:0 auto;height:var(--appH,100dvh);min-height:0!important;
-  display:grid!important;grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:'menu' 'seats' 'feat' 'play' 'ctrl';grid-template-columns:minmax(0,1fr)!important;--winH:clamp(24px,7.4cqw,34px);--chatH:clamp(30px,9cqw,42px);--gapP:clamp(3px,1.4cqw,8px);gap:clamp(3px,1.4cqw,8px)!important;
+  display:grid!important;grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:'menu' 'seats' 'feat' 'play' 'ctrl';grid-template-columns:minmax(0,1fr)!important;--winH:clamp(24px,min(8cqw,4.4dvh),38px);--chatH:clamp(30px,min(10cqw,5.4dvh),46px);--gapP:clamp(3px,1.2dvh,12px);gap:clamp(3px,1.3dvh,14px)!important;
   padding:clamp(4px,1.6cqw,10px) clamp(4px,1.8cqw,10px) 0!important;overflow:hidden;
   background:linear-gradient(180deg,#0000 0,#0000 55%,#000a 100%),var(--sr-bg,linear-gradient(var(--mbg,#1f6b3a),#0006)) center top/cover no-repeat!important;
   font-family:var(--lm-font);color:var(--lm-ink)}
@@ -1231,8 +1231,8 @@ html body .sr .sr-menu{display:grid!important;grid-template-columns:auto minmax(
 html body .sr .sr-menu .sr-btn{height:100%;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;position:relative}
 html body .sr .sr-menu .sr-btn img{height:clamp(34px,10cqw,50px)!important;width:auto!important;max-width:none!important;display:block;filter:drop-shadow(0 2px 4px #0008)}
 html body .sr .sr-menu .sr-btn,html body .sr .sr-menuW{height:auto!important;width:auto!important;display:block}
-html body .sr .sr-title{display:grid;place-items:center;height:clamp(40px,13cqw,66px);min-width:0;overflow:hidden}
-html body .sr .sr-title img{height:clamp(40px,13cqw,66px)!important;width:auto!important;max-height:100%!important;max-width:100%!important;object-fit:contain;display:block;filter:drop-shadow(0 2px 6px #000a)}
+html body .sr .sr-title{display:grid;place-items:center;height:clamp(40px,min(17cqw,9dvh),92px);min-width:0;overflow:hidden}
+html body .sr .sr-title img{height:clamp(40px,min(17cqw,9dvh),92px)!important;width:auto!important;max-height:100%!important;max-width:100%!important;object-fit:contain;display:block;filter:drop-shadow(0 2px 6px #000a)}
 html body .sr .sr-title h2{width:100%;text-align:center;margin:0;font:900 var(--fs-lg)/1 var(--lm-font)!important;color:var(--lm-ink)!important;-webkit-text-stroke:0!important;text-shadow:0 2px 0 #0008,0 0 12px #0008!important;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}
 /* Region 2: seats arch */
 html body .sr .sr-seats{display:block;padding:0 2%}
@@ -1256,7 +1256,7 @@ html body .sr .sr-board{position:relative!important;width:100%!important;height:
 html body .sr .sr-board>*{position:absolute!important}
 html body .sr .sr-fit{display:flex!important;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;line-height:1!important;font-family:var(--lm-font)!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
 /* SP jackpot */
-html body .sr .sr-jp{aspect-ratio:556/79;width:min(94%,470px)!important;background-image:url(assets/sp-jpbar.webp)!important}
+html body .sr .sr-jp{aspect-ratio:556/79;width:min(100%,520px,calc(7dvh*7.04))!important;background-image:url(assets/sp-jpbar.webp)!important}
 html body .sr .sr-jp #onJp{left:39%;right:3%;top:14%;bottom:14%;font-weight:900;font-size:clamp(14px,6cqw,30px);color:#ffe9a6;text-shadow:0 2px 0 #5a3a08,0 0 10px #ffcf5a66}
 /* Candy pot + vault */
 html body .sr .cw-pot{aspect-ratio:860/132;background-image:url(assets/cw-pot.webp)!important}
@@ -1273,7 +1273,7 @@ html body .sr .cw-vault #slots img{width:70%;max-height:90%;object-fit:contain;o
 /* Region 4: reels */
 html body .sr .sr-play{container-type:size;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:var(--gapP);min-height:0}
 html body .sr .sr-reels{display:grid;place-items:center;flex:none}
-html body .sr .sr-frame{--avail:calc(100cqh - var(--winH) - var(--chatH) - var(--gapP)*2);position:relative!important;width:min(100cqw,calc(var(--avail)*5/3))!important;height:min(var(--avail),calc(min(100cqw,var(--avail)*5/3)*.8))!important;margin:0!important;left:auto!important;top:auto!important}
+html body .sr .sr-frame{--avail:calc(100cqh - var(--winH) - var(--chatH) - var(--gapP)*2);position:relative!important;width:min(100cqw,calc(var(--avail)*5/3))!important;height:min(var(--avail),calc(min(100cqw,var(--avail)*5/3)*.92))!important;margin:0!important;left:auto!important;top:auto!important}
 html body .sr .sr-frame .reels{container-type:size;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important;border:clamp(3px,1.2cqw,6px) solid transparent!important;border-radius:clamp(8px,2.6cqw,16px)!important;background:linear-gradient(var(--reelBg1,var(--win,#103d22)),var(--reelBg2,var(--win,#103d22))) padding-box,linear-gradient(180deg,#fff6c4,#f4c542 35%,#a8740f 60%,#ffe27a 85%,#c8901a) border-box!important;box-shadow:0 0 0 2px #6a3f05,0 10px 26px #000a,inset 0 8px 16px #0007!important;overflow:hidden!important}
 html body .sr .sr-frame .reel{aspect-ratio:auto!important;height:100%!important;overflow:hidden;border-left:1px solid #e7c47a55!important;border-top:0!important;border-bottom:0!important;border-right:0!important;box-shadow:none!important;background:none!important}
 html body .sr .sr-frame .reel:first-child{border-left:0!important}
@@ -1296,7 +1296,7 @@ html body .sr .sr-chatbar .sr-send{position:static!important;height:70%;aspect-r
 html body .sr .chatIn{position:absolute;inset:12% 3% 12% 13%}
 /* Region 7: controls */
 html body .sr .sr-ctrl{position:relative!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) clamp(82px,25cqw,124px)!important;grid-template-rows:auto!important;align-items:center;gap:clamp(4px,1.6cqw,10px)!important;
-  margin:0 calc(-1*clamp(4px,1.8cqw,10px))!important;padding:clamp(6px,2cqw,12px) clamp(6px,2.2cqw,12px) max(clamp(6px,2cqw,12px),env(safe-area-inset-bottom))!important;height:auto!important;min-height:var(--ctrlH);
+  margin:0 calc(-1*clamp(4px,1.8cqw,10px))!important;padding:clamp(6px,1.6dvh,16px) clamp(6px,2.2cqw,12px) max(clamp(6px,1.6dvh,16px),env(safe-area-inset-bottom))!important;height:auto!important;min-height:var(--ctrlH);
   border:0!important;border-top:var(--bw) solid var(--lm-gold)!important;border-radius:var(--r-lg) var(--r-lg) 0 0!important;background:linear-gradient(#25221f,#0e0d0c)!important;box-shadow:0 -6px 18px #0009,inset 0 1px 0 #fff2!important;left:auto!important;top:auto!important;width:auto!important}
 html body .sr .sr-ctrl .me{grid-column:1!important;grid-row:1!important;position:relative!important;padding:0!important;display:grid;place-items:center;left:auto!important;top:auto!important}
 html body .sr .sr-ctrl .me .ring{width:clamp(48px,15cqw,68px)!important;aspect-ratio:1;padding:clamp(3px,1cqw,5px)!important}
