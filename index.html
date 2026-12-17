@@ -1218,14 +1218,14 @@ body.ingame .top{display:none}
 /* ===================== SlotRoomLayout ===================== */
 html body .sr{--seat:min(15.5cqw,74px);--ctrlH:clamp(74px,22cqw,104px);
   container-type:inline-size;position:relative;box-sizing:border-box;width:100%;max-width:600px;margin:0 auto;height:var(--appH,100dvh);min-height:0!important;
-  display:grid!important;grid-template-rows:auto auto auto minmax(0,1fr) auto;--winH:clamp(24px,7.4cqw,34px);--chatH:clamp(30px,9cqw,42px);--gapP:clamp(3px,1.4cqw,8px);gap:clamp(3px,1.4cqw,8px)!important;
+  display:grid!important;grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:'menu' 'seats' 'feat' 'play' 'ctrl';grid-template-columns:minmax(0,1fr)!important;--winH:clamp(24px,7.4cqw,34px);--chatH:clamp(30px,9cqw,42px);--gapP:clamp(3px,1.4cqw,8px);gap:clamp(3px,1.4cqw,8px)!important;
   padding:clamp(4px,1.6cqw,10px) clamp(4px,1.8cqw,10px) 0!important;overflow:hidden;
   background:linear-gradient(180deg,#0000 0,#0000 55%,#000a 100%),var(--sr-bg,linear-gradient(var(--mbg,#1f6b3a),#0006)) center top/cover no-repeat!important;
   font-family:var(--lm-font);color:var(--lm-ink)}
-html body .sr.hidden{display:none!important}
 html body .sr *{box-sizing:border-box}
 html body .sr>*{min-width:0;min-height:0;margin:0!important}
 @media (min-width:600px){html body .sr{--appH:min(100dvh,932px)}}
+html body .sr>.sr-menu{grid-area:menu}html body .sr>.sr-seats{grid-area:seats}html body .sr>.sr-feature{grid-area:feat}html body .sr>.sr-play{grid-area:play}html body .sr>.sr-ctrl{grid-area:ctrl}
 /* Region 1: menu */
 html body .sr .sr-menu{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:var(--sp-2);height:auto}
 html body .sr .sr-menu .sr-btn{height:100%;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;position:relative}
@@ -1233,7 +1233,7 @@ html body .sr .sr-menu .sr-btn img{height:clamp(34px,10cqw,50px)!important;width
 html body .sr .sr-menu .sr-btn,html body .sr .sr-menuW{height:auto!important;width:auto!important;display:block}
 html body .sr .sr-title{display:grid;place-items:center;height:clamp(40px,13cqw,66px);min-width:0;overflow:hidden}
 html body .sr .sr-title img{height:clamp(40px,13cqw,66px)!important;width:auto!important;max-height:100%!important;max-width:100%!important;object-fit:contain;display:block;filter:drop-shadow(0 2px 6px #000a)}
-html body .sr .sr-title h2{margin:0;font:900 var(--fs-lg)/1 var(--lm-font)!important;color:var(--lm-ink)!important;-webkit-text-stroke:0!important;text-shadow:0 2px 0 #0008,0 0 12px #0008!important;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}
+html body .sr .sr-title h2{width:100%;text-align:center;margin:0;font:900 var(--fs-lg)/1 var(--lm-font)!important;color:var(--lm-ink)!important;-webkit-text-stroke:0!important;text-shadow:0 2px 0 #0008,0 0 12px #0008!important;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}
 /* Region 2: seats arch */
 html body .sr .sr-seats{display:block;padding:0 2%}
 html body .sr .sr-seats .seats,html body .sr #onSeats,html body .sr #seats{display:grid!important;max-width:none!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:start!important;justify-items:center;gap:0!important;padding:0 0 calc(var(--seat)*.36)!important;margin:0!important;max-width:none!important;width:100%!important;position:static!important;height:auto!important}
@@ -1332,12 +1332,26 @@ html body .sr .sr-menuW .onMenu{position:static!important;margin-top:6px;min-wid
 html body .sr .chatIco{font-size:0!important}
 html body .sr .chatPop{position:absolute!important;left:0;right:0;bottom:calc(100% + 6px);top:auto!important;z-index:40;max-height:min(60vh,420px)}
 html body .sr .sr-frame .msg{display:none!important}
+
+/* TrailMap */
+.tmap{position:relative;width:100%;aspect-ratio:100/72;margin:6px 0 10px;border-radius:var(--r-lg);background:radial-gradient(ellipse at 50% 40%,#ffd6ea,#f59ac4 60%,#c2306b) center/cover no-repeat;border:var(--bw) solid var(--lm-gold);box-shadow:var(--sh-2),inset 0 0 30px #fff5;overflow:hidden;container-type:inline-size}
+.tmPath{position:absolute;inset:0;width:100%;height:100%}.tmPath rect{fill:none;stroke:#fff8;stroke-width:5;stroke-dasharray:1.2 2.2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tmF{position:absolute;width:11.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 30%,#fff,#ffd9ea);border:2px solid #fff;box-shadow:0 3px 6px #7a1a4a66;color:#7a1238;font:900 clamp(7px,2.4cqw,12px)/1 var(--lm-font);text-align:center;overflow:hidden;padding:2px}
+.tmF span{display:block;max-width:100%;white-space:normal;line-height:1.05}
+.tmF.x{background:radial-gradient(circle at 40% 30%,#fff7c8,#f4c542 60%,#c9902a);border-color:#fff3b0;color:#4a2c00;box-shadow:0 0 10px #ffd23d,0 3px 6px #0005}
+.tmF.s{background:radial-gradient(circle at 40% 30%,#ff9cc6,#e4589a);color:#fff;border-color:#fff}
+.tmF.here{outline:3px solid #fff;outline-offset:1px;z-index:2}
+.tmPawn{position:absolute;width:7%;aspect-ratio:30/40;transform:translate(-50%,-92%);transition:left .28s ease,top .28s ease;z-index:3;filter:drop-shadow(0 3px 3px #0008)}
+.tmPawn svg{width:100%;height:100%;fill:#2fd27a;stroke:#fff;stroke-width:2}
+.tmCtl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+.tmCtl p{margin:0!important;font:700 var(--fs-sm)/1.25 var(--lm-font);text-align:left}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
 .sr[data-theme="tf"]{--sr-bg:url(assets/tl-bg.webp);--reelBg1:#16442a;--reelBg2:#0b2b18}
 .sr[data-theme="cv"]{--sr-bg:linear-gradient(#1d3f86,#0b1d44);--reelBg1:#13245e;--reelBg2:#0b1638}
 .sr[data-theme="nf"]{--sr-bg:linear-gradient(#8a1f52,#3d0d26);--reelBg1:#4a1238;--reelBg2:#2a0820}
+html body .sr.hidden,html body .sr .hidden,html body .sr .sr-feature.hidden{display:none!important}
 
 </style>
 <div class="ov hidden" id="ov"><div class="box" id="ovBox"></div></div>
@@ -1487,7 +1501,7 @@ function hud(){
   $('lvlTxt').textContent='Level '+S.level;
   $('xpBar').style.width=xpPct()+'%';document.querySelectorAll('.xpRing').forEach(r=>r.style.setProperty('--p',xpPct()+'%'));
   if(S.betIdx>maxBetIdx())S.betIdx=maxBetIdx();
-  $('balTxt').textContent=fmt(S.chips);requestAnimationFrame(()=>{['balTxt','betTxt','msg','potLbl','potTxt','gName'].forEach(id=>{const e=$(id);if(e&&e.offsetParent)fitOne(e)});document.querySelectorAll('#game .gstage>b.gpos').forEach(fitOne)});
+  $('balTxt').textContent=fmt(S.chips);requestAnimationFrame(()=>{['balTxt','betTxt','msg','potLbl','potTxt'].forEach(id=>{const e=$(id);if(e&&e.offsetParent)fitOne(e)});document.querySelectorAll('#game .gstage>b.gpos').forEach(fitOne)});
   $('lvlStar').textContent=S.level;if($('lStar'))$('lStar').textContent=S.level;
   $('wonTxt').textContent=short(today().won);
   $('betTxt').textContent=fmt(BETS[S.betIdx]);
@@ -1916,12 +1930,22 @@ async function placeKeys(n){
 /* ---------- Candy Trail ---------- */
 function bPos(i){if(i<8)return[0,i];if(i<13)return[i-7,7];if(i<20)return[5,7-(i-12)];return[5-(i-19),0]}
 function fieldLabel(f,avg){return f==='S'?'START':f==='X'?'★ x3<br>'+short(STAR*3*avg):short(f*avg)}
+
+/* ===== TrailMap component: map artwork + fields on normalized coordinates (closed route) ===== */
+const TRAIL_MAP_IMG=null; // set to an asset name (e.g. 'trail-map') when the map artwork is supplied
+function trailPoints(n){const W=100,H=72,r=14,m=7,x0=m,y0=m,x1=W-m,y1=H-m,sw=x1-x0-2*r,sh=y1-y0-2*r,arc=Math.PI*r/2,L=2*sw+2*sh+4*arc,pts=[];
+  for(let i=0;i<n;i++){let d=i/n*L,x,y;const seg=[[sw,(t)=>[x0+r+t,y0]],[arc,(t)=>{const a=-Math.PI/2+t/r;return[x1-r+r*Math.cos(a),y0+r+r*Math.sin(a)]}],[sh,(t)=>[x1,y0+r+t]],[arc,(t)=>{const a=t/r;return[x1-r+r*Math.cos(a),y1-r+r*Math.sin(a)]}],[sw,(t)=>[x1-r-t,y1]],[arc,(t)=>{const a=Math.PI/2+t/r;return[x0+r+r*Math.cos(a),y1-r+r*Math.sin(a)]}],[sh,(t)=>[x0,y1-r-t]],[arc,(t)=>{const a=Math.PI+t/r;return[x0+r+r*Math.cos(a),y0+r+r*Math.sin(a)]}]];
+    for(const [len,fn] of seg){if(d<=len){[x,y]=fn(d);break}d-=len}pts.push({x:x/W*100,y:y/H*100})}return pts}
+function trailMapHTML(avg){const P=trailPoints(BOARD.length);
+  return `<div class="tmap" style="${TRAIL_MAP_IMG?`background-image:url(assets/${TRAIL_MAP_IMG}.webp)`:''}">${TRAIL_MAP_IMG?'':'<svg class="tmPath" viewBox="0 0 100 72" preserveAspectRatio="none"><rect x="7" y="7" width="86" height="58" rx="14" ry="14"/></svg>'}
+  ${BOARD.map((f,i)=>`<div class="tmF ${f==='S'?'s':f==='X'?'x':''}" id="bf${i}" style="left:${P[i].x}%;top:${P[i].y}%"><span>${fieldLabel(f,avg)}</span></div>`).join('')}
+  <div class="tmPawn" id="tmPawn" style="left:${P[C.pos].x}%;top:${P[C.pos].y}%">${pawnSvg}</div></div>`}
+function trailMark(i){const P=trailPoints(BOARD.length),p=$('tmPawn');document.querySelectorAll('.tmF.here').forEach(e=>e.classList.remove('here'));const f=$('bf'+i);if(f)f.classList.add('here');if(p){p.style.left=P[i].x+'%';p.style.top=P[i].y+'%'}}
 function runTrail(){
   return new Promise(res=>{
     const avg=Math.max(BETS[0],Math.round(C.avgs[room]||BETS[S.betIdx]));
-    const cells=BOARD.map((f,i)=>{const [r,c]=bPos(i);return `<div class="bf ${f==='S'?'s':f==='X'?'x':''}" id="bf${i}" style="grid-row:${r+1};grid-column:${c+1}">${fieldLabel(f,avg)}</div>`}).join('');
-    openOv(`<h2>Candy Trail</h2><div class="board">${cells}<div class="bcenter"><div class="dice" id="dice">?</div><p id="tMsg">Lap ${C.laps} · roll the die to move</p><button class="ok" id="rollBtn">Roll</button></div></div>`,true);
-    const mark=()=>{document.querySelectorAll('.bf.here').forEach(e=>e.classList.remove('here'));$('bf'+C.pos).classList.add('here')};
+    openOv(`<h2>Candy Trail</h2>${trailMapHTML(avg)}<div class="tmCtl"><div class="dice" id="dice">?</div><p id="tMsg">Lap ${C.laps} · roll the die to move</p><button class="ok" id="rollBtn">Roll</button></div>`,true);
+    const mark=()=>trailMark(C.pos);
     mark();
     let won=0;
     $('rollBtn').onclick=async()=>{
@@ -2128,7 +2152,7 @@ function openProfile(){
   };
   draw();document.body.appendChild(ov);requestAnimationFrame(()=>ov.querySelectorAll('.pfNm,.pfCh,.pfTi,.pfStat,.pfPill').forEach(fitOne));
 }
-function fitOne(el){if(!el)return;el.style.removeProperty('font-size');const r=document.createRange();for(let i=0;i<6;i++){const f=parseFloat(getComputedStyle(el).fontSize);r.selectNodeContents(el);const rb=r.getBoundingClientRect(),aw=el.clientWidth-6,ah=el.clientHeight;if(!aw||!ah)return;const k=Math.min(aw/rb.width,el.style.height?ah*.95/Math.max(rb.height,f*1.1):9);if(k>=1)return;el.style.setProperty('font-size',Math.max(6,f*k*.97)+'px','important')}}
+function fitOne(el){if(!el||!el.isConnected)return;el.style.removeProperty('font-size');const r=document.createRange();for(let i=0;i<6;i++){const cs=getComputedStyle(el),f=parseFloat(cs.fontSize);r.selectNodeContents(el);const rb=r.getBoundingClientRect(),aw=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=el.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);if(aw<=0||ah<=0)return;const kw=rb.width>aw+.5?aw/rb.width:1,kh=el.style.height&&Math.max(rb.height,f*1.1)>ah*.95+.5?ah*.95/Math.max(rb.height,f*1.1):1,k=Math.min(kw,kh);if(k>=1)return;el.style.setProperty('font-size',Math.max(6,f*k*.97)+'px','important')}}
 
 
 /* ---------- help center (original Lumora text) ---------- */
