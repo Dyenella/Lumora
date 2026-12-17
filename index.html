@@ -1288,7 +1288,7 @@ function openGift(pid,name){
 }
 async function openCheques(){
   try{const inf=await rpc('lumora_info',{p_token:OL.tok});OL.cheques=inf.me.cheques||{};OL.coins=inf.me.coins||0}catch(e){}
-  openOv(`<h2>My cheques</h2><p class="small">Collect 3 gold coins on the reels for a cheque. Higher bets find coins more often and earn bigger cheques.</p><div class="cqGrid">${CHEQ.map(v=>{const n=OL.cheques[String(v)]||0;return `<div class="cqBtn">${chequeArt(v)}<small>${n} owned</small><button class="gbtn" data-v="${v}" ${n<1?'disabled':''}>Cash in 1</button></div>`}).join('')}</div><p class="small">To give cheques, tap a player's photo and choose Send gift.</p><button class="ok alt" id="ovOk">Close</button>`);
+  openOv(`<h2>My cheques</h2><p class="small">Collect 3 gold coins on the reels for a cheque. Every spin has the same chance to find a coin; the cheque's value depends on your room and bet.</p><div class="cqGrid">${CHEQ.map(v=>{const n=OL.cheques[String(v)]||0;return `<div class="cqBtn">${chequeArt(v)}<small>${n} owned</small><button class="gbtn" data-v="${v}" ${n<1?'disabled':''}>Cash in 1</button></div>`}).join('')}</div><p class="small">To give cheques, tap a player's photo and choose Send gift.</p><button class="ok alt" id="ovOk">Close</button>`);
   $('ovOk').onclick=closeOv;
   box.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{try{const r=await rpc('lumora_cash',{p_token:OL.tok,p_value:+b.dataset.v,p_qty:1});OL.chips=+r.chips;OL.cheques=r.cheques;onHud();coins(20);toast('+'+short(+b.dataset.v)+' chips');closeOv();openCheques()}catch(e){toast('Not available')}});
   onHud();
