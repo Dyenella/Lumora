@@ -394,6 +394,10 @@ button:disabled{opacity:.45;cursor:default}
 .lstage .lpos,.lstage .lpos button,.lgear{min-height:0!important;min-width:0!important}
 .lstage #promoBtn{white-space:nowrap!important;line-height:1!important;display:grid!important;place-items:center!important;overflow:hidden}
 .lstage #promoBtn:disabled{opacity:1!important;font-size:3.8cqw!important;letter-spacing:.04em}
+#lobby .lstage .lsTop>.prof{left:2.503%!important;top:5.598%!important;width:13.348%!important;height:auto!important;aspect-ratio:1!important;padding:0!important}
+#lobby .lstage .prof .face{position:absolute!important;inset:8.5%!important;width:auto!important;height:auto!important;border-radius:50%!important}
+#lobby .lstage .prof .face img{width:100%;height:100%;object-fit:cover}
+#lobby .lstage .prof .lvlB{left:88%!important;top:89%!important;width:22%!important;height:22%!important;transform:translate(-50%,-50%)!important;display:grid!important;place-items:center!important;font-size:2.4cqw!important;z-index:3;color:#3a2200!important}
 </style>
 </head>
 <body>
@@ -1107,7 +1111,7 @@ function hud(){
   $('xpBar').style.width=xpPct()+'%';document.querySelectorAll('.xpRing').forEach(r=>r.style.setProperty('--p',xpPct()+'%'));
   if(S.betIdx>maxBetIdx())S.betIdx=maxBetIdx();
   $('balTxt').textContent=short(S.chips);
-  $('lvlStar').textContent=S.level;
+  $('lvlStar').textContent=S.level;if($('lStar'))$('lStar').textContent=S.level;
   $('wonTxt').textContent=short(today().won);
   $('betTxt').textContent=short(BETS[S.betIdx]);
   $('betLbl').textContent=lines().length+' lines';
