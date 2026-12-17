@@ -17,6 +17,36 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button:disabled{opacity:.45;cursor:default}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* room layout (Lumora) */
+.onl{gap:6px!important}
+.onTop{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:4px;align-items:start;position:relative;z-index:5;margin:0!important;pointer-events:auto!important}
+.onl #onSeats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:start;padding:0}
+.onl #onSeats>*{margin-top:0!important}
+.onl .seat .ring{width:100%;max-width:58px;padding:3px;background:linear-gradient(#ffe27a,#c8901c)}
+.onl .seat .face{font-size:22px;background:radial-gradient(circle at 40% 35%,#1f6f78,#0b2f3a);color:#fff}
+.onl .seat.empty .face{background:radial-gradient(circle at 40% 35%,#1f6f78,#0b2f3a);color:#ffe27a;font-size:28px}
+.onl .seat .gb{transform:scale(.8);transform-origin:top right}.onl .seat small{background:#06262dcc;border:1.5px solid #ffd23d;font-size:10px;padding:0 4px;max-width:100%;margin-top:-10px;position:relative}
+.onl .seat .wt{margin-top:0;border:0}
+.onMenuB,.onShop{height:44px;border-radius:14px;border:2px solid #ffd23d;background:linear-gradient(#0f4f5a,#06262d);color:#ffe27a;font-weight:800;box-shadow:0 4px 10px #0007}
+.onMenuB{width:44px;height:52px!important;font-size:24px;position:relative}
+.onShop{display:grid;place-items:center;width:52px;height:52px!important;padding:2px 0;font-size:11px;line-height:1}.onShop img{width:24px}
+.onMenu{left:0;right:auto!important}
+.onl .onGap{flex:2 1 0;min-height:24px}.onl .onGap2{flex:1 1 0;min-height:8px}
+.onl .reelWrap{border:4px solid #ffd23d;border-radius:20px;background:#06262d;box-shadow:0 0 0 3px #8a5a12,0 12px 30px #000a}
+.onl .reels{background:linear-gradient(#0f4f5a,#08343d)}
+.onl .reel{border-right:1px solid #ffd23d40}
+.chatBar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:#06262de6;border:1.5px solid #ffd23d80;border-radius:999px;padding:4px 12px 4px 4px;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.chatBar #chatLast{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chatBar small{color:#9fc7cc;font-size:12px;white-space:nowrap;border-left:1px solid #ffffff40;padding-left:8px}
+.slotTag{background:linear-gradient(#ffe27a,#e0a92a);color:#3a2200;border-radius:999px;padding:3px 12px;font-size:13px}
+.chatPop{position:absolute;left:8px;right:8px;bottom:150px;z-index:20;display:grid;gap:6px;background:linear-gradient(#0f4f5a,#06262d);border:2px solid #ffd23d;border-radius:18px;padding:10px;box-shadow:0 12px 30px #000c;animation:pop .2s}
+.cpHead{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:17px}
+.cpX{background:none;color:#fff;font-size:20px;min-width:36px}
+.chatPop .chatLog{max-height:120px;min-height:40px}
+.cpLbl{color:#ffe27a;font-weight:800;font-size:12px}
+.chatPop .quick button{border-color:#ffd23d;color:#fff;background:#06262d}
+.onl{position:fixed}
 </style>
 </head>
 <body>
@@ -157,7 +187,7 @@ body.ingame .top{display:none}
 #chatLog{font-size:14px;line-height:1.3;max-height:38px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 #chatLog p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ffe3ef}
 #chatLog p b{color:#ff8fc0}
-.bottom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:linear-gradient(#2a4fd6,#13287f 55%,#0b1a5c);border:2.5px solid #ffd23d;border-radius:20px;padding:8px;box-shadow:0 2px 0 #ffffff40 inset,0 8px 20px #0008}
+.bottom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:linear-gradient(#14606c,#0a3a44 55%,#06262d);border:2.5px solid #ffd23d;border-radius:20px;padding:8px;box-shadow:0 2px 0 #ffffff40 inset,0 8px 20px #0008}
 .me{display:grid;justify-items:center;gap:2px;position:relative}
 .me .ring{width:64px;aspect-ratio:1;border-radius:50%;padding:3px;background:linear-gradient(#ffe27a,#d99a1c);box-shadow:0 3px 6px #0004}
 .me .face{width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 35%,#ffe3ef,#ffb0d4);display:grid;place-items:center;color:#c2306b;font-weight:800;font-size:24px}
@@ -170,11 +200,11 @@ body.ingame .top{display:none}
 .bal .cb{min-width:38px;min-height:38px;padding:0;font-size:22px}
 .bal b{font-family:"Lilita One";font-weight:400;font-size:clamp(18px,5vw,24px);color:#fff;text-shadow:0 2px 0 #0007}
 .betRow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;align-items:center}
-.betRow .cb{padding:0;font-size:24px;background:linear-gradient(#4f8bff,#1d4fd0);box-shadow:0 4px 0 #0b2a80,inset 0 2px 0 #ffffff70}
-.betMid{text-align:center;background:#06103a;border:1.5px solid #ffd23d80;border-radius:10px;padding:1px 4px;line-height:1.1}
+.betRow .cb{padding:0;font-size:24px;background:linear-gradient(#1f7f8c,#0a4a55);border:1.5px solid #ffd23d;box-shadow:0 3px 0 #04252b,inset 0 2px 0 #ffffff40}
+.betMid{text-align:center;background:#041a1f;border:1.5px solid #ffd23d80;border-radius:10px;padding:1px 4px;line-height:1.1}
 .betMid small{display:block;font-size:10px;font-weight:800;color:#b9c6ff}
 .betMid b{font-family:"Lilita One";font-weight:400;font-size:20px;color:#ffe27a}
-.spin{width:96px;height:96px;border-radius:22px;border:4px solid #ffe27a;background:linear-gradient(#ff6fa8,#e0306f 60%,#a3124f);box-shadow:0 6px 0 #7d1747,0 10px 18px #0006;font-family:"Lilita One";font-size:30px;color:#fff;display:grid;place-content:center;line-height:1;text-shadow:0 2px 0 #7d1747;touch-action:none;user-select:none;-webkit-user-select:none}
+.spin{width:96px;height:96px;border-radius:22px;border:4px solid #ffe27a;background:linear-gradient(#3fe0a8,#14a77a 60%,#0a6e52);box-shadow:0 6px 0 #04412f,0 10px 18px #0006;font-family:"Lilita One";font-size:30px;color:#fff;display:grid;place-content:center;line-height:1;text-shadow:0 2px 0 #7d1747;touch-action:none;user-select:none;-webkit-user-select:none}
 .spin small{font-family:Nunito,sans-serif;font-size:11px;font-weight:800;opacity:.9;margin-top:4px;text-shadow:none}
 .spin.auto{background:linear-gradient(#ffe27a,#f4c542 60%,#c98a12);color:#6a3300;text-shadow:none;font-size:22px}
 .spin:not(:disabled):active{transform:translateY(4px);box-shadow:0 2px 0 #7d1747}
@@ -514,8 +544,12 @@ body.ingame .top{display:none}
 @keyframes cmDance{to{transform:translateY(-10px) rotate(4deg)}}
 .cmOv h2{font-size:clamp(40px,12vw,64px);color:#ffe27a;-webkit-text-stroke:2px #8a5a08;text-shadow:0 5px 0 #8a5a08,0 0 30px #ffd23d}
 .cmOv .big{color:#ffe27a;font-size:clamp(34px,10vw,56px)}
-.onTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:-6px;position:relative;z-index:5}
-.onMenuW{position:relative}
+.onl #onSeats{align-items:start;padding-top:4px}
+.onl #onSeats>:nth-child(1),.onl #onSeats>:nth-child(5){margin-top:46px}
+.onl #onSeats>:nth-child(2),.onl #onSeats>:nth-child(4){margin-top:18px}
+.onl .onGap{flex:1 1 auto;min-height:36px}
+.onTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:-44px;pointer-events:none;position:relative;z-index:5}
+.onMenuW{position:relative}.onTop>*{pointer-events:auto}
 .onMenuB{position:relative;font-size:22px}
 .onMenuB .dot2{position:absolute;top:-3px;right:-3px}
 .onMenu{position:absolute;right:0;top:calc(100% + 8px);min-width:200px;display:grid;gap:4px;padding:8px;background:linear-gradient(#1c3594,#0b1a5c);border:2px solid #ffd23d;border-radius:16px;box-shadow:0 10px 24px #000a;animation:pop .2s}
@@ -1246,20 +1280,25 @@ async function openOnline(i,rtype){
 }
 function renderOnline(){
   const ov=$('on'),R=OL.room;
-  ov.innerHTML=`<div class="gtop onTop"><button class="cb" id="onBack" aria-label="Leave room">‹</button><div class="onMenuW"><button class="cb gold onMenuB" id="onMenu" aria-label="Menu" aria-expanded="false">☰<i id="frDot" class="dot2 hidden"></i></button>
-   <div class="onMenu hidden" id="onMenuL"><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div></div>
-  <div class="seats" id="onSeats"></div>
+  ov.innerHTML=`<div class="onTop"><div class="onMenuW"><button class="onMenuB" id="onMenu" aria-label="Menu" aria-expanded="false">☰<i id="frDot" class="dot2 hidden"></i></button>
+   <div class="onMenu hidden" id="onMenuL"><button id="onBack"><b class="iIc">‹</b>Leave room</button><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div>
+   <div class="seats" id="onSeats"></div><button class="onShop" id="onShop"><img src="assets/ic-coins.webp" alt="">Shop</button></div>
+  <div class="onGap"></div>
   <div class="modeBox" id="onMode"></div>
   <div class="reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"><span>Scatters pay everyone in the room!</span></div></div>
-  <div class="chat onChat"><div id="onLog" class="chatLog"></div><div class="quick">${QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="chatIn" id="onChatF"><input id="onChatI" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="cb gold">Send</button></form></div>
+  <div class="onGap2"></div><div class="chatBar" id="chatBar"><b class="slotTag">Slot</b><span id="chatLast">Tap here to chat</span><small>Tap here to chat</small></div>
+  <div class="chatPop hidden" id="chatPop"><div class="cpHead"><b>Slot chat</b><button class="cpX" id="cpX" aria-label="Close chat">✕</button></div><div id="onLog" class="chatLog"></div><small class="cpLbl">Quick replies</small><div class="quick">${QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div><form class="chatIn" id="onChatF"><input id="onChatI" maxlength="140" placeholder="Say something…" aria-label="Chat message" autocomplete="off"><button class="cb gold">Send</button></form></div>
   <div class="bottom"><div class="me"><div class="ring"><div class="face">${faceHTML()}</div></div><span class="lvlStar">${S.level}</span><b id="onWon">0</b><small>WON TODAY</small></div><div class="mid"><div class="bal"><button class="cb gold" id="onAdd" aria-label="Shop">+</button><b id="onBal">0</b></div><div class="betRow"><button class="cb" id="onDown">−</button><div class="betMid"><small>TOTAL BET</small><b id="onBet">0</b><small>10 lines</small></div><button class="cb" id="onUp">+</button></div></div><button class="spin" id="onSpin">SPIN<small>hold = auto</small></button></div>`;
-  ov.querySelector('#onBack').onclick=leaveOnline;
-  ov.querySelector('#onAdd').onclick=()=>typeof openShop==='function'?openShop():toast('Shop coming soon');
   const mL=ov.querySelector('#onMenuL'),mB=ov.querySelector('#onMenu'),mClose=()=>{mL.classList.add('hidden');mB.setAttribute('aria-expanded','false')};
   mB.onclick=e=>{e.stopPropagation();const h=mL.classList.toggle('hidden');mB.setAttribute('aria-expanded',String(!h))};
   ov.addEventListener('click',e=>{if(!e.target.closest('.onMenuW'))mClose()});
+  ov.querySelector('#onBack').onclick=()=>{mClose();leaveOnline()};
+  ov.querySelector('#onShop').onclick=()=>typeof openShop==='function'?openShop():toast('Shop coming soon');
+  ov.querySelector('#onAdd').onclick=()=>typeof openShop==='function'?openShop():toast('Shop coming soon');
   ov.querySelector('#onFr').onclick=()=>{mClose();openFriends()};
   ov.querySelector('#onCq').onclick=()=>{mClose();openCheques()};
+  const cp=ov.querySelector('#chatPop');ov.querySelector('#chatBar').onclick=()=>{cp.classList.toggle('hidden');const lg=$('onLog');lg.scrollTop=lg.scrollHeight};ov.querySelector('#cpX').onclick=()=>cp.classList.add('hidden');
+  new MutationObserver(()=>{const lg=$('onLog'),l=lg&&lg.lastElementChild;if(l)$('chatLast').innerHTML=l.innerHTML}).observe(ov.querySelector('#onLog'),{childList:true});
   ov.querySelector('.quick').onclick=e=>{const b=e.target.closest('[data-q]');if(b)sendChat(b.dataset.q)};
   ov.querySelector('#onChatF').onsubmit=e=>{e.preventDefault();const i=$('onChatI');sendChat(i.value);i.value=''};
   ov.querySelector('#onPay').onclick=()=>{mClose();onlinePay()};
