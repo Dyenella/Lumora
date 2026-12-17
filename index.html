@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumora</title>
+<meta name="claude:search" content="Lumora is an original social casino slots game for one player, played with free virtual chips only. Pick a slot machine in the lobby, set your bet and spin five reels with wilds, free spins, a candy board game, a pick-a-vault bonus and a growing pot. It has levels, a daily bonus and a timed chip bonus, in a midnight-blue and gold casino look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c2a1e;--bg2:#123d2b;--ink:#fff8ec;--mut:#bfd6c6;--gold:#f4c542;--red:#e0303b;--win:#103d22;--mbg:#1f6b3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.disp{font-family:"Lilita One",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+:root{--navy:#0b1a5c;--navy2:#13287f;--gold:#f4c542}
+#load{position:fixed;inset:0;z-index:90;background:#0b1a5c url(assets/load-bg.webp) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7vh 20px 5vh;transition:opacity .6s}
+#load.done{opacity:0;pointer-events:none}
+#load .lg{width:min(84vw,460px);filter:drop-shadow(0 6px 18px #000a);animation:lgIn 1s cubic-bezier(.3,1.5,.5,1)}
+@keyframes lgIn{from{transform:scale(.4);opacity:0}}
+.ldBot{width:min(86vw,420px);text-align:center;display:grid;gap:10px}
+.ldBot p{margin:0;font-weight:800;color:#ffe9a6;text-shadow:0 2px 4px #000}
+.ldBar{height:18px;border-radius:99px;background:#0008;border:2px solid #ffe27a;overflow:hidden}
+.ldBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f4c542,#fff3b0,#f4c542);background-size:200% 100%;animation:shine 1.2s linear infinite;transition:width .25s}
+@keyframes shine{to{background-position:-200% 0}}
+.ldBot small{color:#dbe4ff;font-size:12px;text-shadow:0 1px 3px #000}
+.top{display:none}
+#lobby{min-height:100dvh;background:#0b1a5c url(assets/lobby-bg.webp) center top/cover fixed;padding:0 0 96px;display:flex;flex-direction:column}
+.lTop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;background:linear-gradient(#0b1a5cee,#0b1a5c00)}
+.prof{position:relative;width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(#fff3b0,#f4c542 50%,#b9851a);box-shadow:0 4px 10px #0008}
+.prof .face{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#13287f;display:grid;place-items:center}
+.prof .face img{width:100%;height:100%;object-fit:cover}
+.prof{background:none!important;box-shadow:none!important;padding:9px!important;width:72px!important;height:72px!important}
+.prof .ring2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 3px 5px #000a)}
+.lvlB{position:absolute;left:-8px;bottom:-4px;width:32px;height:32px;display:grid;place-items:center;font-family:"Lilita One";font-size:13px;color:#fff;text-shadow:0 1px 2px #000;background:url(assets/ic-star.webp) center/contain no-repeat}
+.lInfo{display:grid;gap:4px}
+.lChips{display:flex;align-items:center;gap:6px;font-family:"Lilita One";font-size:clamp(18px,5.4vw,24px);color:#fff;text-shadow:0 2px 3px #0008}
+.lChips svg{width:26px;height:26px;flex:none}
+.lLvl{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#ffe9a6}
+.lLvl .bar{flex:1;max-width:140px;height:8px;border-radius:9px;background:#ffffff26;overflow:hidden}
+.lLvl .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23d,#ff8a2c)}
+.gbtn{background:linear-gradient(#fff3b0,#f4c542 50%,#c98a12);color:#3a2300;font-weight:800;border-radius:999px;padding:6px 14px;box-shadow:0 4px 0 #8a5a08,inset 0 2px 0 #fff8;font-size:14px}
+.gbtn:disabled{opacity:.75}
+.lLogo{display:block;width:min(56vw,300px);margin:4px auto 0;filter:drop-shadow(0 4px 12px #000a)}
+.lTabs{display:flex;justify-content:center;gap:8px;margin:12px 0 6px}
+.lTabs button{background:#ffffff14;border:1.5px solid #ffffff30;color:#dbe4ff;border-radius:999px;padding:4px 16px;font-weight:800;font-size:14px}
+.lTabs button.on{background:linear-gradient(#ffe27a,#f4c542);color:#3a2300;border-color:#fff}
+.machines{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 14px 14px;scrollbar-width:none}
+.machines::-webkit-scrollbar{display:none}
+.mcard{flex:0 0 min(42vw,210px);aspect-ratio:5/8;scroll-snap-align:center;border-radius:20px;position:relative;overflow:hidden;padding:0;border:3px solid #ffe27a;box-shadow:0 8px 20px #000a,inset 0 0 0 2px #fff5;background:var(--c,#13287f);display:block;text-align:center;transition:transform .2s}
+.mcard:not(:disabled):active{transform:scale(.96)}
+.mcard .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mcard .gen{position:absolute;inset:0;display:grid;place-content:center;gap:6px;padding:10px}
+.mcard .gen img,.mcard .gen svg{width:62%;margin:auto;filter:drop-shadow(0 6px 8px #0008)}
+.mcard .ttl{position:absolute;left:0;right:0;bottom:0;padding:40px 8px 10px;background:linear-gradient(#0000,#0b1a5cee 55%)}
+.mcard .ttl b{display:block;font-family:"Lilita One";font-weight:400;font-size:clamp(18px,5vw,24px);line-height:1;color:#ffe27a;-webkit-text-stroke:1px #6a3f05;text-shadow:0 3px 0 #6a3f05}
+.mcard .ttl small{display:block;margin-top:4px;color:#dbe4ff;font-size:11px;font-weight:800}
+.mcard .fav{position:absolute;right:6px;top:6px;width:38px;height:38px;padding:4px;min-height:0;background:#0006;border-radius:50%}
+.mcard .fav img{width:100%;height:100%;filter:grayscale(1) brightness(1.6);opacity:.7}
+.mcard .fav.on img{filter:none;opacity:1}
+.mcard .lock{position:absolute;inset:0;display:grid;place-items:center;background:#0b1a5cb0;font-family:"Lilita One";font-size:20px;color:#fff}
+.promo{position:relative;margin:4px 14px 0;border-radius:20px;overflow:hidden;border:3px solid #ffe27a;box-shadow:0 8px 20px #000a;aspect-ratio:3/1;background:#13287f url(assets/banner.webp) left center/cover}
+.promo div{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:50%;text-align:center;display:grid;gap:6px;justify-items:center}
+.promo h3{font-family:"Lilita One";font-weight:400;font-size:clamp(18px,5.5vw,30px);line-height:1;color:#fff;text-shadow:0 3px 0 #0b1a5c,0 0 12px #4f7bff}
+.promo h3 em{font-style:normal;color:#ffe27a}
+.lNote{margin:14px 16px 0;color:#b9c6ff;font-size:12px;text-align:center}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(#13287f,#0b1a5c);border-top:3px solid #ffe27a;box-shadow:0 -6px 18px #0009}
+.nav button{display:grid;justify-items:center;gap:0;padding:2px 0;min-height:52px;color:#dbe4ff;font-size:12px;font-weight:800;background:none;position:relative}
+.nav img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 3px #0008)}
+.nav .mid{margin-top:-30px}
+.nav .mid img{width:72px;height:72px;border-radius:50%;padding:6px;background:radial-gradient(#2b4fd1,#0b1a5c);border:3px solid #ffe27a;box-shadow:0 0 18px #ffd23d88}
+.nav .mid span{color:#ffe27a}
+.nav .dot{position:absolute;right:22%;top:0;background:#e0303b;color:#fff;border-radius:999px;font-size:11px;padding:0 6px;border:2px solid #fff}
+</style>
+<div id="load"><img class="lg" src="assets/lumora-logo.webp" alt="Lumora"><div class="ldBot"><p id="ldTxt">Loading…</p><div class="ldBar"><i id="ldBar"></i></div><small>18+ only · Play money for fun · No real-money prizes</small></div></div>
+<main id="lobby">
+  <div class="lTop">
+    <div class="prof"><div class="face" id="lFace"></div><img class="ring2" src="assets/ic-ring.webp" alt=""><span class="lvlB" id="lStar">1</span></div>
+    <div class="lInfo">
+      <div class="lChips"><img src="assets/ic-coins.webp" alt="" style="width:30px;height:30px"><span id="chipTxt">0</span></div>
+      <div class="lLvl"><b id="lvlTxt">Level 1</b><div class="bar"><i id="xpBar"></i></div></div>
+    </div>
+    <div style="display:grid;gap:6px;justify-items:end"><button class="gbtn" id="bonusBtn">Bonus</button><div style="display:flex;gap:6px"><button class="cb" id="helpBtn" aria-label="Help" style="min-height:34px;min-width:34px;padding:0 10px;background:#ffffff1c;box-shadow:none;font-weight:800">?</button><button class="cb" id="muteBtn" aria-label="Sound on/off" style="min-height:34px;min-width:34px;padding:0 6px;background:#ffffff1c;box-shadow:none"></button></div></div>
+  </div>
+  <img class="lLogo" src="assets/lumora-logo.webp" alt="Lumora">
+  <div class="lTabs" id="lTabs"><button class="on" data-t="all">All slots</button><button data-t="fav">Favorites</button></div>
+  <div class="machines" id="machines"></div>
+  <div class="promo"><div><h3>Free chips<br><em>every 2 hours</em></h3><button class="gbtn" id="promoBtn">Collect</button></div></div>
+  <p class="lNote">Play money only: chips have no value and can never be cashed out.</p>
+  <nav class="nav">
+    <button id="nBonus"><img src="assets/ic-gift.webp" alt=""><span>Bonus</span></button>
+    <button id="nFriends"><img src="assets/ic-friends.webp" alt=""><span>Rooms</span></button>
+    <button class="mid" id="nLobby"><img src="assets/ic-slot.webp" alt=""><span>LOBBY</span></button>
+    <button id="nTrophy"><img src="assets/ic-trophy.webp" alt=""><span>Ranking</span></button>
+    <button id="nChest"><img src="assets/ic-chest.webp" alt=""><span>Rewards</span></button>
+  </nav>
+</main>
+
+<style>
+body.ingame .top{display:none}
+#game{--win:#103d22;--mbg:#1f6b3a;--acc:#e0303b;max-width:600px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;gap:8px;padding:8px 8px 10px;background:linear-gradient(var(--mbg),#0006)}
+#game.candy{background:none}
+.gtop{display:flex;align-items:center;gap:8px}
+.gtop h2{flex:1;text-align:center;font-size:24px;color:#fff;-webkit-text-stroke:1px #0005;text-shadow:0 3px 0 #0004}
+.cb{min-width:44px;padding:0 12px;border-radius:14px;background:linear-gradient(#ff8fc0,#e4589a);box-shadow:0 4px 0 #a3245f,inset 0 2px 0 #ffffff70;color:#fff;font-weight:800;font-size:15px}
+.cb.gold{background:linear-gradient(#fff0a0,#f4c542 55%,#d99a1c);box-shadow:0 4px 0 #a8740f,inset 0 2px 0 #ffffff90;color:#6a3300}
+.cb:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 #a3245f}
+.burger{width:46px;display:grid;place-items:center}
+.burger i{display:block;width:20px;height:3px;border-radius:2px;background:#fff;box-shadow:0 6px 0 #fff,0 -6px 0 #fff}
+.seats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end}
+.seat{display:grid;justify-items:center;gap:3px;background:none;padding:0;min-height:0}
+.seat .ring{width:min(17vw,78px);aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(#ff3d7f 0 12.5%,#fff 0 25%,#ff3d7f 0 37.5%,#fff 0 50%,#ff3d7f 0 62.5%,#fff 0 75%,#ff3d7f 0 87.5%,#fff 0);box-shadow:0 4px 10px #0005}
+.seat .face{width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 35%,#ffe3ef,#ffb0d4);display:grid;place-items:center;color:#c2306b;font-size:30px;font-weight:800}
+.seat .face img{width:100%;height:100%;object-fit:cover}
+.seat.empty .face{background:radial-gradient(circle at 40% 35%,#ffffffcc,#ffd0e4aa)}
+.seat small{font-size:12px;font-weight:800;color:#fff;background:#4a1238cc;border-radius:999px;padding:1px 10px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.seat.me small{color:#9dffb0}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.pot{background:linear-gradient(#ff7fb0,#c2306b);border:3px solid #ffe27a;border-radius:18px 40px 40px 18px;padding:4px 14px 6px;box-shadow:0 5px 0 #7d1747,0 8px 16px #0006;display:grid}
+.pot small{font-family:"Lilita One";font-size:16px;color:#ffe27a;letter-spacing:.02em}
+.pot b{font-family:"Lilita One";font-weight:400;font-size:clamp(22px,6.5vw,30px);color:#fff;line-height:1}
+.trailOrb{width:84px;height:84px;border-radius:50%;padding:0;background:none;position:relative;animation:orb 2.4s ease-in-out infinite}
+.trailOrb img{width:100%;height:100%;filter:drop-shadow(0 6px 8px #0007)}
+.trailOrb span{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-family:"Lilita One";font-size:13px;background:#ffd23d;color:#6a3300;border-radius:999px;padding:0 8px;white-space:nowrap}
+@keyframes orb{50%{transform:scale(1.06) rotate(-3deg)}}
+.keyRow{grid-column:1/-1;display:flex;align-items:center;gap:6px;background:linear-gradient(#5a1645,#3a0c2c);border:2px solid #ffe27a;border-radius:14px;padding:4px 8px}
+.keyRow b{font-family:"Lilita One";font-weight:400;font-size:14px;color:#ffe27a;white-space:nowrap}
+.slots{flex:1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
+.slots img{width:100%;aspect-ratio:1;object-fit:contain;opacity:.22;filter:grayscale(1)}
+.slots img.on{opacity:1;filter:drop-shadow(0 1px 2px #000a);animation:pop .4s}
+.reelWrap{position:relative}
+.fsBar{text-align:center;font-family:"Lilita One";font-size:18px;color:var(--gold)}
+.reels{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:16px;overflow:hidden;background:var(--win)}
+.reel{aspect-ratio:1/3;overflow:hidden;border-left:1px solid #ffffff12}
+.reel:first-child{border-left:0}
+.strip{display:flex;flex-direction:column;will-change:transform}
+.cell{aspect-ratio:1;display:grid;place-items:center;padding:9%;border-radius:10px}
+.cell svg{width:100%;height:100%;display:block}
+.cell.win{background:#ffd23d33}
+.cell.dim{opacity:.35}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.msg{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);z-index:3;background:linear-gradient(#5a1645,#3a0c2c);border:2px solid #ffe27a;border-radius:999px;padding:2px 16px;white-space:nowrap;text-align:center;max-width:96%;overflow:hidden;text-overflow:ellipsis}
+.msg b{font-family:"Lilita One";font-weight:400;font-size:20px;color:var(--gold)}
+.msg span{font-size:13px;color:#ffe3ef;margin-left:6px}
+.chat{margin-top:14px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;background:linear-gradient(#3a0c2c,#2a0820);border:2px solid #ffffff22;border-radius:14px;padding:6px;align-items:center}
+.chatIco{width:52px;height:46px;border-radius:12px;background:linear-gradient(#ff8fc0,#e4589a);display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;line-height:1.1;text-align:center}
+.chatIco svg{width:24px;height:20px}
+#chatLog{font-size:14px;line-height:1.3;max-height:38px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#chatLog p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ffe3ef}
+#chatLog p b{color:#ff8fc0}
+.bottom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:linear-gradient(#fff3f8,#ffd0e4);border-radius:18px;padding:8px;box-shadow:0 -2px 0 #ffffff80 inset,0 8px 20px #0006}
+.me{display:grid;justify-items:center;gap:2px;position:relative}
+.me .ring{width:64px;aspect-ratio:1;border-radius:50%;padding:3px;background:linear-gradient(#ffe27a,#d99a1c);box-shadow:0 3px 6px #0004}
+.me .face{width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 35%,#ffe3ef,#ffb0d4);display:grid;place-items:center;color:#c2306b;font-weight:800;font-size:24px}
+.me .face img{width:100%;height:100%;object-fit:cover}
+.lvlStar{position:absolute;left:-6px;top:-6px;width:30px;height:30px;display:grid;place-items:center;font-family:"Lilita One";font-size:12px;color:#6a3300;background:#ffd23d;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.me b{font-family:"Lilita One";font-weight:400;font-size:16px;color:#1f9e46;line-height:1}
+.me small{font-size:10px;font-weight:800;color:#7d1747;line-height:1}
+.mid{display:grid;gap:6px}
+.bal{display:flex;align-items:center;gap:6px}
+.bal .cb{min-width:38px;min-height:38px;padding:0;font-size:22px}
+.bal b{font-family:"Lilita One";font-weight:400;font-size:clamp(18px,5vw,24px);color:#5a1645}
+.betRow{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;align-items:center}
+.betRow .cb{padding:0;font-size:24px}
+.betMid{text-align:center;background:#5a1645;border-radius:10px;padding:1px 4px;line-height:1.1}
+.betMid small{display:block;font-size:10px;font-weight:800;color:#ffd0e4}
+.betMid b{font-family:"Lilita One";font-weight:400;font-size:20px;color:#ffe27a}
+.spin{width:96px;height:96px;border-radius:22px;border:4px solid #ffe27a;background:linear-gradient(#ff6fa8,#e0306f 60%,#a3124f);box-shadow:0 6px 0 #7d1747,0 10px 18px #0006;font-family:"Lilita One";font-size:30px;color:#fff;display:grid;place-content:center;line-height:1;text-shadow:0 2px 0 #7d1747;touch-action:none;user-select:none;-webkit-user-select:none}
+.spin small{font-family:Nunito,sans-serif;font-size:11px;font-weight:800;opacity:.9;margin-top:4px;text-shadow:none}
+.spin.auto{background:linear-gradient(#ffe27a,#f4c542 60%,#c98a12);color:#6a3300;text-shadow:none;font-size:22px}
+.spin:not(:disabled):active{transform:translateY(4px);box-shadow:0 2px 0 #7d1747}
+.hidden2{display:none!important}
+.menuL{display:grid;gap:10px;margin:14px 0}
+.menuL .cb{min-height:48px;font-size:17px}
+</style>
+<div id="gbg"></div>
+<main id="game" class="hidden">
+  <div class="gtop">
+    <button class="cb burger" id="menuBtn" aria-label="Menu"><i></i></button>
+    <h2 id="gName">Candy Works</h2><img class="logo" id="gLogo" src="assets/logo.webp" alt="Candy Works">
+    <button class="cb gold" id="freeBtn">Free chips</button>
+  </div>
+  <div class="seats" id="seats"></div>
+  <div class="feat" id="cFeat">
+    <div class="pot" id="potBar"><small id="potLbl">FACTORY POT</small><b id="potTxt">0</b></div>
+    <button class="trailOrb" id="trailBtn" aria-label="Open Candy Trail board"><img src="assets/trail.webp" alt=""><span id="trailTxt">Board</span></button>
+    <div class="keyRow"><b>VAULT <span id="keyTxt">0/20</span></b><div class="slots" id="slots"></div></div>
+  </div>
+  <div class="fsBar hidden" id="fsBar"></div>
+  <div class="reelWrap">
+    <div class="reels" id="reels"></div>
+    <div class="msg" id="msg"><span>Good luck!</span></div>
+  </div>
+  <div class="chat">
+    <div class="chatIco"><svg viewBox="0 0 24 20"><path d="M3 2h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="7" cy="8.5" r="1.6" fill="#e4589a"/><circle cx="12" cy="8.5" r="1.6" fill="#e4589a"/><circle cx="17" cy="8.5" r="1.6" fill="#e4589a"/></svg>Room</div>
+    <div id="chatLog"></div>
+  </div>
+  <div class="bottom">
+    <div class="me"><div class="ring"><div class="face" id="meFace"></div></div><span class="lvlStar" id="lvlStar">1</span><b id="wonTxt">0</b><small>WON TODAY</small></div>
+    <div class="mid">
+      <div class="bal"><button class="cb gold" id="addBtn" aria-label="Free chips">+</button><b id="balTxt">0</b></div>
+      <div class="betRow"><button class="cb" id="betDown" aria-label="Lower bet">−</button><div class="betMid"><small>TOTAL BET</small><b id="betTxt">0</b><small id="betLbl">9 lines</small></div><button class="cb" id="betUp" aria-label="Higher bet">+</button></div>
+    </div>
+    <button class="spin" id="spinBtn">SPIN<small>hold = auto</small></button>
+  </div>
+  <input type="file" id="photoIn" accept="image/*" class="hidden">
+</main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#000b;padding:16px}
+.box{background:var(--bg2);border:3px solid var(--gold);border-radius:22px;padding:22px;max-width:440px;width:100%;text-align:center;max-height:88vh;overflow:auto}
+.box h2{font-size:34px;color:var(--gold)}
+.box p{margin:10px 0 16px}
+.box .big{font-family:"Lilita One";font-size:clamp(40px,12vw,64px);color:var(--ink);margin:8px 0 14px}
+.ok{background:var(--red);font-family:"Lilita One";font-size:20px;padding:8px 26px;border-radius:999px}
+.pt{display:grid;gap:8px;text-align:left;margin:12px 0 16px}
+.pt div{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;background:#0003;border-radius:12px;padding:6px 10px}
+.pt svg{width:48px;height:48px}
+.pt small{color:var(--mut);display:block;font-size:13px}
+.coin{position:fixed;top:-40px;z-index:60;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#f4c542 45%,#b9851a);pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.box.wide{max-width:540px}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:12px 0}
+.bf{aspect-ratio:1;border-radius:8px;background:#ffd0e4;color:#5a1838;font-weight:800;font-size:11px;display:grid;place-items:center;text-align:center;line-height:1.05;transition:transform .15s}
+.bf.s{background:#2fd27a;color:#fff}.bf.x{background:#ffd23d;color:#6a3300}
+.bf.here{outline:3px solid #fff;background:#ff3d7f;color:#fff;transform:scale(1.12);z-index:1}
+.bcenter{grid-area:2/2/6/8;display:grid;place-items:center;align-content:center;gap:8px;text-align:center}
+.bcenter p{margin:0;font-size:14px}
+.dice{width:60px;height:60px;border-radius:14px;background:#fff;color:#c2306b;font-family:"Lilita One";font-size:36px;display:grid;place-items:center;box-shadow:0 4px 0 #c9a0b4}
+.vgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.vb{aspect-ratio:1;background:#0003;border-radius:12px;padding:6px;display:grid;place-items:center;position:relative;min-height:0}
+.vb svg{width:78%;height:auto}
+.vb i{position:absolute;left:6px;top:4px;font-style:normal;font-size:12px;font-weight:800;color:#dfe7f2}
+.vb.own{outline:3px solid var(--gold);background:#ffd23d33}
+.vb.open{background:#ffffff10}
+.vb.open svg{opacity:.25}
+.vb b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Lilita One";font-weight:400;font-size:17px;color:#fff;text-shadow:0 2px 4px #000}
+.vboard{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:12px}
+.vboard span{font-size:13px;padding:2px 9px;border-radius:999px;background:#ffd23d;color:#4a2600;font-weight:800}
+.vboard span.gone{opacity:.22;text-decoration:line-through}
+.offer{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ok.alt{background:#2c7be5}
+.vmsg{min-height:48px}
+#gbg{position:fixed;inset:0;z-index:-1;background:url(assets/candy-bg.webp) center/cover no-repeat;opacity:0;transition:opacity .4s}
+#gbg.on{opacity:1}
+.cell img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 4px 4px #0006);-webkit-user-drag:none}
+.strip.blur .cell{filter:blur(2.5px)}
+.cell.win img,.cell.win svg{animation:bounce .6s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px #fff6a8) drop-shadow(0 4px 4px #0006)}
+@keyframes bounce{to{transform:scale(1.14) translateY(-3%)}}
+.reels{border:6px solid transparent!important;background:linear-gradient(var(--win),var(--win)) padding-box,linear-gradient(180deg,#fff6c4,#f4c542 35%,#a8740f 60%,#ffe27a 85%,#c8901a) border-box!important;box-shadow:0 0 0 2px #6a3f05,inset 0 10px 18px #0007,inset 0 -10px 18px #0007,0 12px 28px #0009!important}
+.spin{position:relative;overflow:hidden}
+.spin::after{content:"";position:absolute;left:14%;top:8%;width:72%;height:38%;border-radius:50%;background:linear-gradient(#ffffffa0,#ffffff00);pointer-events:none}
+.vb img{width:82%;height:auto;filter:drop-shadow(0 3px 3px #0006)}
+.vb.open img{opacity:.25}
+.key{background:none!important;padding:0!important;width:40%!important;height:40%!important;right:0!important;top:0!important}
+.key img{width:100%;height:100%;filter:drop-shadow(0 2px 3px #000a)}
+.pt img{width:48px;height:48px;object-fit:contain}
+.mart img{width:30%;max-width:96px;height:auto;filter:drop-shadow(0 4px 6px #0005)}
+.hero .art img{width:clamp(64px,15vw,120px);height:auto;filter:drop-shadow(0 6px 10px #0006)}
+/* keys, wins, reel motion */
+.key{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none;background:radial-gradient(circle,#ffe27a88,#ffe27a00 65%)!important;width:auto!important;height:auto!important;animation:keyIn .5s cubic-bezier(.3,1.6,.5,1)}
+.key img{width:62%!important;height:62%!important;filter:drop-shadow(0 0 8px #fff6a8) drop-shadow(0 3px 4px #000a);animation:keyGlow .6s ease-in-out infinite alternate}
+.key em{position:absolute;right:4%;top:2%;font-style:normal;font-family:"Lilita One";font-size:16px;color:#fff;background:#e0306f;border:2px solid #ffe27a;border-radius:999px;padding:0 6px}
+@keyframes keyIn{from{transform:scale(0) rotate(-90deg)}}
+@keyframes keyGlow{to{transform:scale(1.12) rotate(8deg)}}
+.flyKey{position:fixed;width:52px;height:52px;z-index:80;pointer-events:none;filter:drop-shadow(0 0 10px #ffe27a)}
+.slots img.flash{animation:slotFlash .7s}
+@keyframes slotFlash{40%{transform:scale(1.8);filter:drop-shadow(0 0 8px #fff)}}
+.lineAmt{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);z-index:3;font-family:"Lilita One";font-size:clamp(12px,3.4vw,16px);color:#3a0c2c;border:2px solid #fff;border-radius:999px;padding:0 7px;white-space:nowrap;box-shadow:0 2px 6px #0007;animation:pop .35s}
+.winBig{position:absolute;inset:0;z-index:4;display:grid;place-content:center;text-align:center;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.winBig.show{opacity:1;transform:none}
+.winBig small{font-family:"Lilita One";font-size:clamp(18px,5vw,26px);color:#fff;text-shadow:0 2px 0 #c2306b,0 0 12px #c2306b}
+.winBig b{font-family:"Lilita One";font-weight:400;font-size:clamp(40px,12vw,64px);line-height:1;color:#ffe27a;-webkit-text-stroke:2px #8a3b00;text-shadow:0 4px 0 #8a3b00,0 0 24px #ffd23d}
+.winBig.mid b{font-size:clamp(48px,14vw,76px)}
+.winBig.huge b{font-size:clamp(54px,16vw,88px);animation:wobble .5s ease-in-out infinite alternate}
+.winBig.show::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle,#00000088 25%,#0000 60%);z-index:-1}
+@keyframes wobble{to{transform:scale(1.08) rotate(-2deg)}}
+.reel.tease{animation:tease .35s ease-in-out infinite alternate}
+@keyframes tease{from{box-shadow:inset 0 0 0 3px #ffe27a,inset 0 0 26px #ffd23d}to{box-shadow:inset 0 0 0 3px #fff,inset 0 0 44px #fff6a8}}
+.reel.land .strip{animation:land .26s ease-out}
+@keyframes land{40%{transform:translateY(2%)}}
+.cell img{animation:breathe 3.2s ease-in-out infinite}
+.reel:nth-child(2n) .cell img{animation-delay:-1.6s}
+.cell:nth-child(2) img{animation-delay:-.8s}
+@keyframes breathe{50%{transform:scale(1.04) rotate(1deg)}}
+.cell.win img{animation:bounce .5s ease-in-out infinite alternate!important}
+/* vault deal */
+#vg{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;gap:8px;padding:10px 8px;background:linear-gradient(#2a0820e0,#4a1238f2),url(assets/candy-bg.webp) center/cover;overflow:auto}
+#vg>*{width:100%;max-width:600px;margin-inline:auto}
+.vgHead{text-align:center}
+.vgHead h2{font-size:clamp(30px,9vw,42px);color:#ffe27a;-webkit-text-stroke:1.5px #8a3b00;text-shadow:0 4px 0 #7d1747}
+.vgHead p{margin:4px 0 0;min-height:24px;color:#ffe3ef;font-weight:800}
+.vgHead p b{color:#ffe27a}
+.chars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.chr{background:linear-gradient(#ff8fc0,#c2306b);border:3px solid #ffe27a;border-radius:18px;padding:8px;display:grid;justify-items:center;gap:2px;min-height:0;color:#fff;font-weight:800;transition:transform .3s,opacity .3s;box-shadow:0 5px 0 #7d1747}
+.chr img,.chr svg{width:78%;aspect-ratio:1;object-fit:contain}
+.chr b{font-family:"Lilita One";font-weight:400;font-size:17px;color:#ffe27a;min-height:22px}
+.chr.pick{transform:scale(1.08);box-shadow:0 0 0 4px #fff,0 0 34px #ffe27a}
+.chr.dim{opacity:.45}
+.vgMain{display:grid;grid-template-columns:58px minmax(0,1fr) 62px;gap:6px;align-items:start}
+.vcol{display:grid;gap:3px}
+.vcol span{font-size:11px;font-weight:800;text-align:center;border-radius:7px;padding:3px 0;background:linear-gradient(#fff0a0,#f4c542);color:#5a2a00;transition:opacity .4s,transform .4s;box-shadow:0 2px 0 #a8740f}
+.vcol.r span{background:linear-gradient(#ff8fc0,#e4589a);color:#fff;box-shadow:0 2px 0 #a3245f}
+.vcol span.gone{opacity:.16;text-decoration:line-through;transform:scale(.88)}
+.vgrid30{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.v3{aspect-ratio:1;position:relative;background:none;padding:0;min-height:0;border-radius:10px}
+.v3 img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px #0007)}
+.v3 i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;font-weight:800;font-size:12px;color:#fff;text-shadow:0 1px 2px #000,0 0 4px #000}
+.v3.op img{opacity:.22;filter:grayscale(.7)}
+.v3.op i{display:none}
+.v3 b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-family:"Lilita One";font-weight:400;font-size:clamp(11px,3.3vw,15px);color:#ffe27a;text-shadow:0 2px 3px #000;text-align:center}
+.v3.mine{opacity:.12}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:rotate(-9deg) scale(1.12)}75%{transform:rotate(9deg) scale(1.12)}}
+.v3.pop b{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.tray{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;background:linear-gradient(#5a1645,#3a0c2c);border:3px solid #ffe27a;border-radius:18px;padding:8px;margin-top:auto}
+.myV{position:relative;width:90px;height:90px;display:grid;place-items:center}
+.myV img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 12px #ffe27a)}
+.myV i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-family:"Lilita One";font-size:22px;color:#fff;text-shadow:0 2px 3px #000}
+.myV b{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-family:"Lilita One";font-weight:400;font-size:20px;color:#ffe27a;background:#3a0c2c;border-radius:999px;padding:0 8px;animation:pop .4s}
+.myV .pick{font-weight:800;color:#ffe3ef;text-align:center;border:2px dashed #ffe27a;border-radius:14px;width:100%;height:100%;display:grid;place-items:center;font-size:13px}
+.pawns{display:flex;gap:10px;flex-wrap:wrap}
+.pawn{display:grid;justify-items:center;gap:1px;font-size:11px;font-weight:800;color:#ffe3ef}
+.pawn svg{width:30px;height:40px}
+.pawn svg *{fill:#ffffff26;stroke:#ffffff66;stroke-width:1.5}
+.pawn.on svg *{fill:#ffd23d;stroke:#fff}
+.pawn.on{animation:pop .5s;color:#ffe27a}
+.vInfo{display:block;margin-top:6px;color:#ffd0e4;font-size:12px;font-weight:800}
+.bank{position:fixed;inset:0;z-index:3;display:grid;place-items:center;background:#000c;padding:16px;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0}}
+.bankBox{width:100%;max-width:420px;text-align:center;background:linear-gradient(#5a1645,#2a0820);border:4px solid #ffe27a;border-radius:24px;padding:22px 16px;box-shadow:0 0 50px #ffd23d66;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.bankBox small{color:#ffd0e4;font-weight:800}
+.bankBox h3{font-family:"Lilita One";font-weight:400;font-size:clamp(24px,7vw,32px);color:#fff;margin:6px 0}
+.bankBox .big{color:#ffe27a;-webkit-text-stroke:1.5px #8a3b00;text-shadow:0 4px 0 #8a3b00}
+.bankBtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.bankBtns .ok{font-size:22px;padding:10px 24px}
+.ok.alt{background:#2c7be5}
+.boostPop{position:fixed;left:50%;top:42%;z-index:4;width:min(88vw,380px);transform:translate(-50%,-50%);text-align:center;background:linear-gradient(#ffe27a,#f4a91c);color:#5a2a00;border:4px solid #fff;border-radius:22px;padding:14px;box-shadow:0 0 60px #ffd23d;animation:boostIn .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes boostIn{from{transform:translate(-50%,-50%) scale(0) rotate(-12deg)}}
+.boostPop small{font-weight:800}
+.boostPop b{display:block;font-family:"Lilita One";font-weight:400;font-size:46px;color:#c2306b;line-height:1.1}
+.boostPop p{margin:4px 0 0;font-weight:800}
+.seat{position:relative}
+.seat .plus{position:absolute;right:8%;top:calc(min(17vw,78px) - 26px);width:22px;height:22px;border-radius:50%;background:#e0306f;border:2px solid #fff;color:#fff;font-style:normal;font-weight:800;line-height:17px;font-size:17px;text-align:center}
+.seat.empty .face img{opacity:.9}
+.gtop .logo{display:none;flex:1;min-width:0;max-height:62px;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 52% 60%,#000 70%,#0000 100%);mask-image:radial-gradient(ellipse 52% 60%,#000 70%,#0000 100%)}
+#game.candy .gtop .logo{display:block}
+#game.candy .gtop h2{display:none}
+.rooms{display:grid;gap:10px;margin:12px 0 16px}
+.room{display:grid;justify-items:start;text-align:left;padding:12px 16px;border-radius:16px;border:3px solid #ffe27a;color:#fff;box-shadow:0 5px 0 #0006}
+.room b{font-family:"Lilita One";font-weight:400;font-size:24px}
+.room span{font-weight:800;font-size:16px}
+.room small{opacity:.85;font-weight:800}
+.r-n{background:linear-gradient(135deg,#2b4fd1,#13287f)}
+.r-v{background:linear-gradient(135deg,#7b2fd6,#3a0c7a)}
+.r-u{background:linear-gradient(135deg,#e9a81c,#8a5a08)}
+.room.locked{filter:saturate(.4) brightness(.8)}
+.room.locked b::after{content:" \1F512";font-size:18px}
+.plans{display:grid;gap:10px;margin:12px 0}
+.plan{background:#13287f;border:2px solid #ffffff30;border-radius:16px;padding:12px;text-align:left}
+.plan.ultra{background:linear-gradient(135deg,#5a3a05,#13287f)}
+.plan.cur{border-color:#ffe27a}
+.plan b{font-family:"Lilita One";font-weight:400;font-size:22px;color:#ffe27a}
+.plan ul{margin:6px 0 10px;padding-left:18px}
+.box .small{font-size:13px;color:#b9c6ff}
+.fov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:14px;background:radial-gradient(circle at 50% 30%,#13287fe8,#050c30f5);overflow:auto;animation:fadeIn .3s}
+.dl,.wh{width:100%;max-width:440px;text-align:center}
+.dl{background:linear-gradient(#13287f,#0b1a5c);border:4px solid #ffe27a;border-radius:26px;padding:20px 16px;box-shadow:0 0 50px #ffd23d55;animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+.dl h2,.wh h2{font-size:clamp(32px,10vw,46px);color:#ffe27a;-webkit-text-stroke:1.5px #8a5a08;text-shadow:0 4px 0 #8a5a08,0 0 20px #ffd23d88}
+.dl>p,.wh>p{margin:4px 0 12px;font-weight:800;color:#dbe4ff}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.day{aspect-ratio:1/1.1;border-radius:14px;background:#0b1a5c;border:2px solid #ffffff25;display:grid;place-content:center;gap:4px}
+.day small{font-weight:800;color:#b9c6ff}
+.day b{font-family:"Lilita One";font-weight:400;font-size:20px;color:#ffe27a}
+.day i{font-style:normal;font-size:38px;color:#ffd23d;text-shadow:0 2px 0 #8a5a08}
+.day.done{background:#1c3594}
+.day.now,.day7.now{border-color:#ffe27a;box-shadow:0 0 20px #ffd23d;animation:glowP 1s ease-in-out infinite alternate}
+@keyframes glowP{to{box-shadow:0 0 34px #fff3b0}}
+.day7{margin:10px 0 14px;display:flex;align-items:center;gap:14px;border-radius:16px;background:linear-gradient(135deg,#2b4fd1,#13287f);border:2px solid #ffffff30;padding:8px 14px}
+.day7 img{width:86px}
+.day7 b{display:block;font-family:"Lilita One";font-weight:400;font-size:32px;color:#ffe27a}
+.day7 small{font-weight:800;color:#dbe4ff}
+.gbtn.big{font-size:22px;padding:12px 34px;font-family:"Lilita One";font-weight:400}
+.wheelBox{position:relative;width:min(88vw,400px);margin:0 auto 10px;filter:drop-shadow(0 10px 24px #000a)}
+.wheelBox svg{display:block;width:100%;height:auto}
+.bulb{fill:#fff8d0;animation:bulb .8s steps(1) infinite}
+@keyframes bulb{50%{fill:#ffb300}}
+.ptr{position:absolute;left:50%;top:-8px;z-index:2;width:34px;height:44px;transform:translateX(-50%);background:linear-gradient(#fff3b0,#f4c542 50%,#b9851a);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 3px #0008)}
+.wMsg{min-height:28px;font-size:18px;font-weight:800;color:#dbe4ff;margin:6px 0 10px}
+.wMsg b{color:#ffe27a;font-family:"Lilita One";font-weight:400;font-size:26px}
+.pf{place-items:start center;background:linear-gradient(#0b1a5cf2,#050c30f8),#0b1a5c url(assets/lobby-bg.webp) center/cover;z-index:65}
+.pfIn{width:100%;max-width:460px;display:grid;gap:12px;justify-items:center;text-align:center;padding-bottom:20px}
+.pfTop{width:100%;display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
+.pfTop h2{grid-column:2;font-family:Nunito,sans-serif;font-weight:800;font-size:26px;color:#fff}
+.pfX{font-size:28px;color:#fff;background:none}
+.pfAv{position:relative;width:170px;height:170px;padding:20px;cursor:pointer}
+.pfAv .face{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#13287f;display:grid;place-items:center}
+.pfAv .face img,.pfAv .face svg{width:100%;height:100%;object-fit:cover}
+.pfAv .ring2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pfAv .lvlB{left:50%;bottom:-6px;transform:translateX(-50%);width:54px;height:54px;font-size:18px}
+.pfName{display:flex;align-items:center;gap:8px}
+.pfName span{font-size:34px;font-weight:800;color:#fff}
+.pfName button{color:#ffe27a;font-size:22px;background:none}
+.pfInp{font:800 26px Nunito,sans-serif;width:220px;text-align:center;border-radius:12px;border:2px solid #ffe27a;background:#0b1a5c;color:#fff;padding:4px}
+.pfSub{color:#dbe4ff;font-size:17px}
+.pfSub select{font:inherit;color:#dbe4ff;background:#0b1a5c;border:1px solid #ffffff40;border-radius:8px;padding:2px 4px}
+.pfChips{display:flex;align-items:center;gap:10px;font-size:clamp(28px,8vw,38px);font-weight:800;color:#fff}
+.pfChips img{width:48px}
+.pfTier{width:min(90%,360px);display:grid;gap:4px}
+.pfTier small{color:#b9c6ff;font-weight:800}
+.pfTier .bar{height:9px;border-radius:9px;background:#ffffff22;overflow:hidden}
+.pfTier .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23d,#ff8a2c)}
+.pfStatus{min-width:70%;border-radius:999px;background:linear-gradient(#1c3594,#13287f);border:1.5px solid #ffffff40;color:#dbe4ff;font-size:17px;padding:8px 20px}
+.pfRow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center;color:#fff;font-size:16px}
+.pfRow img{width:26px;vertical-align:middle}
+.pfCopy{min-height:30px;padding:0 10px;border:1px solid #ffffff60;border-radius:8px;font-size:13px}
+.pfBtns{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pfBtns button{min-height:56px;font-size:18px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px}
+.pfBtns img{width:30px}
+.bbtn{background:linear-gradient(#2b4fd1,#13287f);color:#fff;font-weight:800;border:2px solid #4f7bff;box-shadow:0 4px 0 #050c30}
+.pfCard{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;text-align:left;background:#13287fcc;border:1.5px solid #ffffff25;border-radius:16px;padding:10px 14px}
+.pfCard img{width:44px}
+.pfCard b{color:#fff;font-size:17px}
+.obtn{border:2px solid #ffe27a;color:#ffe27a;border-radius:999px;padding:4px 16px;font-weight:800}
+.pfInvH{width:100%;display:flex;justify-content:space-between;align-items:center}
+.pfInvH h3{font-family:Nunito,sans-serif;font-weight:800;font-size:22px;color:#fff;margin:0}
+.pfInvH small{font-size:14px;color:#b9c6ff}
+.link{color:#ffe27a;text-decoration:underline;font-weight:800}
+.inv{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ch{display:grid;justify-items:center;gap:2px}
+.ch img,.ch svg{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 4px 6px #0008)}
+.ch.lk img,.ch.lk svg{filter:grayscale(1) brightness(.5);opacity:.6}
+.ch b{color:#fff;font-size:13px}
+.ch small{color:#b9c6ff;font-size:11px}
+.invAll{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hpS{width:100%;font:16px Nunito,sans-serif;padding:10px 14px;border-radius:14px;border:2px solid #ffe27a;background:#0b1a5c;color:#fff}
+.hpL{width:100%;display:grid;gap:12px;text-align:left}
+.hpC h3{font-family:Nunito,sans-serif;font-weight:800;font-size:19px;color:#ffe27a;margin:0 0 6px}
+.hpC h3 small{color:#b9c6ff;font-size:13px}
+.hpC details{background:#13287fcc;border:1px solid #ffffff25;border-radius:12px;margin-bottom:6px}
+.hpC summary{cursor:pointer;padding:10px 14px;font-weight:800;color:#fff;list-style-position:inside}
+.hpC p{margin:0;padding:0 14px 12px;color:#dbe4ff;line-height:1.45}
+.tools{grid-template-columns:1fr!important;gap:10px!important;text-align:left}
+.tools label{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#dbe4ff;font-weight:800}
+.tools select{font:inherit;background:#0b1a5c;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:4px}
+.brk{display:flex;gap:8px;flex-wrap:wrap}
+.onl{position:fixed;inset:0;z-index:50;overflow:auto;background:linear-gradient(#0b1a5cf0,#050c30f5),#0b1a5c url(assets/lobby-bg.webp) center/cover;padding:8px 8px 12px;display:flex;flex-direction:column;gap:8px}
+.onl>*{width:100%;max-width:600px;margin-inline:auto}
+.onLoad{margin:auto;text-align:center;color:#fff;font-weight:800;display:grid;gap:12px;max-width:340px}
+.onLoad h2{color:#ffe27a;font-size:32px}
+.onT{flex:1;text-align:center;display:grid}
+.onT b{font-family:"Lilita One";font-weight:400;font-size:24px;color:#ffe27a}
+.onT small{color:#dbe4ff;font-weight:800;font-size:12px}
+.onl .reels{background:#0b1a5c}
+.seat .ini{font-family:"Lilita One";font-weight:400;font-size:28px;color:#fff}
+.seat.flash .ring{animation:seatF .9s}
+@keyframes seatF{30%{transform:scale(1.15);box-shadow:0 0 24px #ffe27a}}
+.modeBox{background:linear-gradient(#1c3594,#13287f);border:2px solid #ffe27a;border-radius:16px;padding:8px 12px;display:grid;gap:4px;color:#fff;text-align:center}
+.modeBox b{font-family:"Lilita One";font-weight:400;font-size:18px;color:#ffe27a}
+.modeBox small{color:#dbe4ff;font-size:12px}
+.mBar{position:relative;height:20px;border-radius:99px;background:#0b1a5c;border:1.5px solid #ffffff40;overflow:hidden}
+.mBar i{display:block;height:100%;background:linear-gradient(90deg,#2fd27a,#ffe27a);transition:width .5s}
+.mBar.hp i{background:linear-gradient(90deg,#e0303b,#ff8a2c)}
+.mBar span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:800;text-shadow:0 1px 2px #000}
+.bossRow{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;text-align:left}
+.bossRow svg{width:56px;height:56px;animation:breathe 1.6s ease-in-out infinite}
+.chatLog{font-size:13px;line-height:1.35;max-height:56px;overflow:auto;color:#dbe4ff}
+.chatLog p{margin:0}
+.chatLog b{color:#ffe27a}
+.onl .bottom{background:linear-gradient(#1c3594,#0b1a5c);border:2px solid #ffe27a}
+.onl .bal b{color:#fff}
+.mcard .gen svg{width:70%}
+.live{position:absolute;left:8px;top:8px;background:#e0303b;color:#fff;font-weight:800;font-size:12px;border-radius:6px;padding:2px 8px;animation:glowP 1s infinite alternate}
+.gBanner{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99;width:min(94vw,520px);display:flex;align-items:center;gap:10px;background:linear-gradient(#ffe27a,#f4a91c);color:#3a2300;border:3px solid #fff;border-radius:18px;padding:8px 12px;font-weight:800;box-shadow:0 8px 24px #000a;animation:boostIn .5s cubic-bezier(.3,1.6,.5,1)}
+.gBanner img{width:44px;height:52px}
+.cmOv{position:fixed;inset:0;z-index:97;display:grid;place-content:center;justify-items:center;text-align:center;gap:6px;padding:16px;background:radial-gradient(circle,#2b4fd1f0,#050c30fa);color:#fff}
+.cmMan{width:min(60vw,260px);animation:cmIn 1s cubic-bezier(.3,1.5,.5,1),cmDance .6s .9s ease-in-out infinite alternate}
+@keyframes cmIn{from{transform:scale(0) rotate(-30deg)}}
+@keyframes cmDance{to{transform:translateY(-10px) rotate(4deg)}}
+.cmOv h2{font-size:clamp(40px,12vw,64px);color:#ffe27a;-webkit-text-stroke:2px #8a5a08;text-shadow:0 5px 0 #8a5a08,0 0 30px #ffd23d}
+.cmOv .big{color:#ffe27a;font-size:clamp(34px,10vw,56px)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;background:#000d;border:2px solid var(--gold);padding:10px 18px;border-radius:999px;font-weight:800}
+</style>
+<div class="ov hidden" id="ov"><div class="box" id="ovBox"></div></div>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+{
+/* ---------- symbols (original artwork) ---------- */
+const gem=c=>`<path d="M14 24l9-12h18l9 12-18 28z" fill="${c}"/><path d="M14 24h36L32 52z" fill="#000" opacity=".18"/><path d="M23 12l-9 12h36l-9-12z" fill="#fff" opacity=".28"/><path d="M26 24l6-12 6 12" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5"/>`;
+const seven=c=>`<text x="32" y="53" text-anchor="middle" font-size="54" font-family="Lilita One,Arial Black,sans-serif" fill="${c}" stroke="#fff" stroke-width="2.5" paint-order="stroke">7</text>`;
+const star=c=>`<path d="M32 5l7.6 16.4 17.9 2.1-13.2 12.3 3.5 17.7L32 45.6 16.2 53.5l3.5-17.7L6.5 23.5l17.9-2.1z" fill="${c}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`;
+const tulip=c=>`<path d="M31 34v26" stroke="#2f8f3a" stroke-width="4"/><path d="M31 54c-9-2-15-9-15-18 9 2 14 9 15 18z" fill="#3fae4a"/><path d="M17 12l8 8 7-12 7 12 8-8v16c0 10-7 15-15 15s-15-5-15-15z" fill="${c}"/><path d="M32 8l-7 12c2 7 4 12 7 15z" fill="#fff" opacity=".2"/>`;
+const cheese=`<path d="M6 42L50 18l8 24z" fill="#f6c444"/><path d="M6 42h52v10H6z" fill="#dea52a"/><circle cx="40" cy="33" r="4" fill="#cf8d17"/><circle cx="26" cy="38" r="2.6" fill="#cf8d17"/><circle cx="48" cy="47" r="2.4" fill="#b57810"/><circle cx="18" cy="47" r="2" fill="#b57810"/>`;
+const clog=`<path d="M5 42c0-6 6-9 14-9h12c4-8 10-13 18-13 6 0 10 4 10 10v12c0 6-4 9-10 9H15C9 51 5 48 5 42z" fill="#f2a33a"/><ellipse cx="45" cy="30" rx="8" ry="4.5" fill="#7a4512"/><path d="M10 44h44" stroke="#c97a1d" stroke-width="3"/><path d="M35 24c4-3 8-4 12-4" stroke="#fff" stroke-width="3" fill="none" opacity=".45"/>`;
+const windmill=`<path d="M23 60l5-32h8l5 32z" fill="#9c6232"/><rect x="29" y="47" width="6" height="13" rx="3" fill="#4a2c12"/><g transform="rotate(18 32 26)" fill="#eef3f8" stroke="#8aa0b4" stroke-width="1.5"><path d="M32 26l-4-23h8z"/><path d="M32 26l23-4v8z"/><path d="M32 26l4 23h-8z"/><path d="M32 26l-23 4v-8z"/></g><circle cx="32" cy="26" r="3.5" fill="#333"/>`;
+const moon=`<path d="M40 7a25 25 0 1 0 17 41A21 21 0 1 1 40 7z" fill="#f4e7a1"/><circle cx="24" cy="30" r="3.4" fill="#d9c878"/><circle cx="21" cy="45" r="2.2" fill="#d9c878"/><circle cx="32" cy="50" r="1.8" fill="#d9c878"/>`;
+const planet=`<circle cx="32" cy="32" r="17" fill="#ff8a4c"/><path d="M17 26h30M16 37h32" stroke="#d9612a" stroke-width="3"/><ellipse cx="32" cy="34" rx="29" ry="8" fill="none" stroke="#ffd27a" stroke-width="3.5" transform="rotate(-18 32 34)"/>`;
+const rocket=`<path d="M32 5c10 8 12 22 8 37H24C20 27 22 13 32 5z" fill="#eef3f8"/><circle cx="32" cy="23" r="5.5" fill="#3aa0ff" stroke="#4a5670" stroke-width="2"/><path d="M24 33l-9 13 10-2zM40 33l9 13-10-2z" fill="#e0303b"/><path d="M27 42h10l-5 16z" fill="#ffb02e"/>`;
+const lemon=`<ellipse cx="32" cy="34" rx="22" ry="16" fill="#ffe14d"/><path d="M9 34H5M55 34h4" stroke="#e6c21a" stroke-width="5" stroke-linecap="round"/><ellipse cx="25" cy="28" rx="8" ry="4" fill="#fff" opacity=".35"/>`;
+const cherry=`<path d="M21 40C23 24 30 14 42 7M44 42c-2-14-2-24-2-35" stroke="#2f8f3a" stroke-width="3.5" fill="none"/><path d="M42 7c6 0 12 3 14 8-6 1-11-2-14-8z" fill="#3fae4a"/><circle cx="20" cy="45" r="11" fill="#e0213b"/><circle cx="44" cy="47" r="11" fill="#b80f2c"/><circle cx="16" cy="41" r="3" fill="#fff" opacity=".5"/><circle cx="40" cy="43" r="3" fill="#fff" opacity=".5"/>`;
+const bell=`<path d="M32 7c-10 0-16 8-16 18v13l-7 8h46l-7-8V25c0-10-6-18-16-18z" fill="#ffc83d"/><circle cx="32" cy="52" r="5" fill="#c98a12"/><path d="M24 17c-3 3-4 7-4 12" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>`;
+const bar=c=>`<rect x="5" y="19" width="54" height="26" rx="6" fill="${c}" stroke="#fff" stroke-width="2.5"/><text x="32" y="39" text-anchor="middle" font-size="18" font-family="Lilita One,Arial Black,sans-serif" fill="#fff">BAR</text>`;
+const wildOf=icon=>`<rect x="3" y="3" width="58" height="58" rx="12" fill="#f4c542" stroke="#fff" stroke-width="2.5"/><g transform="translate(15 4) scale(.53)">${icon}</g><text x="32" y="57" text-anchor="middle" font-size="15" font-family="Lilita One,Arial Black,sans-serif" fill="#6a3300">WILD</text>`;
+const scatter=(()=>{let r='';for(let i=0;i<12;i++)r+=`<rect x="30" y="1" width="4" height="15" rx="2" fill="#ffb02e" transform="rotate(${i*30} 32 32)"/>`;return r+`<circle cx="32" cy="32" r="18" fill="#ffd23d" stroke="#fff" stroke-width="2.5"/><text x="32" y="37" text-anchor="middle" font-size="12" font-family="Lilita One,Arial Black,sans-serif" fill="#8a3b00">BONUS</text>`})();
+/* Candy Works symbols */
+const hardCandy=`<path d="M6 20l14 12-14 12z" fill="#ff9cc4"/><path d="M58 20L44 32l14 12z" fill="#ff9cc4"/><circle cx="32" cy="32" r="15" fill="#ff3d7f"/><path d="M21 27c6-5 16-5 22 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`;
+const marsh=`<rect x="10" y="16" width="44" height="32" rx="13" fill="#ffe0ee"/><path d="M20 17c5 10 5 21 0 30M32 17c5 10 5 21 0 30M44 17c5 10 5 21 0 30" stroke="#ff7fb0" stroke-width="5" fill="none"/>`;
+const licorice=`<circle cx="32" cy="32" r="21" fill="#26262c" stroke="#fff" stroke-width="2.5"/><path d="M32 17l13 15-13 15-13-15z" fill="#44444f"/><circle cx="25" cy="25" r="3" fill="#fff" opacity=".35"/>`;
+const lolly=`<path d="M32 40v22" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="25" r="19" fill="#4fc1ff"/><circle cx="32" cy="25" r="13" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="25" r="6" fill="none" stroke="#ff3d7f" stroke-width="4"/>`;
+const waffle=`<defs><clipPath id="swc"><circle cx="32" cy="32" r="21"/></clipPath></defs><circle cx="32" cy="32" r="22" fill="#d9944a"/><g clip-path="url(#swc)" stroke="#a9682b" stroke-width="2.5"><path d="M0 8l56 56M0 20l44 44M0 32l32 32M8 0l56 56M20 0l44 44M32 0l32 32M64 8L8 64M64 20L20 64M64 32L32 64M56 0L0 56M44 0L0 44M32 0L0 32"/></g><circle cx="32" cy="32" r="22" fill="none" stroke="#8f521a" stroke-width="3"/>`;
+const chocoC=`<text x="32" y="53" text-anchor="middle" font-size="52" font-family="Lilita One,Arial Black,sans-serif" fill="#6b3a1d" stroke="#ffd23d" stroke-width="3" paint-order="stroke">C</text>`;
+const boss=`<rect x="3" y="3" width="58" height="58" rx="12" fill="#ffe3ef" stroke="#fff" stroke-width="2"/><path d="M18 24h28l-3-15c-3-4-19-4-22 0z" fill="#fff" stroke="#ff7fb0" stroke-width="2"/><path d="M24 10l1 14M32 8v16M40 10l-1 14" stroke="#ff7fb0" stroke-width="3"/><circle cx="32" cy="39" r="15" fill="#ffc9a3"/><circle cx="26" cy="36" r="2.4" fill="#2b1a10"/><circle cx="38" cy="36" r="2.4" fill="#2b1a10"/><path d="M21 44c4-4 8-2 11 0 3-2 7-4 11 0-4 3-8 2-11 0-3 2-7 3-11 0z" fill="#6b3a1d"/><circle cx="22" cy="41" r="3" fill="#ff9cc4" opacity=".7"/><circle cx="42" cy="41" r="3" fill="#ff9cc4" opacity=".7"/>`;
+const jar=`<rect x="3" y="3" width="58" height="58" rx="12" fill="#ffd23d" stroke="#fff" stroke-width="2.5"/><rect x="18" y="8" width="28" height="7" rx="2" fill="#ff3d7f"/><path d="M16 16h32v20a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6z" fill="#fff" opacity=".9"/><circle cx="24" cy="25" r="4" fill="#ff3d7f"/><circle cx="34" cy="23" r="4" fill="#4fc1ff"/><circle cx="40" cy="32" r="4" fill="#2fd27a"/><circle cx="28" cy="34" r="4" fill="#ff8a2c"/><text x="32" y="57" text-anchor="middle" font-size="14" font-family="Lilita One,Arial Black,sans-serif" fill="#6a3300">WILD</text>`;
+const trailSym=`<circle cx="32" cy="32" r="26" fill="#fff"/><circle cx="32" cy="32" r="25" fill="none" stroke="#ff3d7f" stroke-width="7" stroke-dasharray="8 6"/><path d="M32 13l2.5 5 5.5.7-4 3.8 1 5.5-5-2.7-5 2.7 1-5.5-4-3.8 5.5-.7z" fill="#ffd23d"/><text x="32" y="44" text-anchor="middle" font-size="13" font-family="Lilita One,Arial Black,sans-serif" fill="#c2306b">TRAIL</text>`;
+const keySvg=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="none" stroke="#f4c542" stroke-width="3"/><path d="M11.5 11.5L21 21M17 17l2.5-2.5M19.5 19.5l2-2" stroke="#f4c542" stroke-width="3" stroke-linecap="round"/></svg>`;
+const vaultSvg=`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="6" width="56" height="50" rx="8" fill="#7d8ca3" stroke="#dfe7f2" stroke-width="3"/><circle cx="32" cy="31" r="13" fill="#5b6a80" stroke="#dfe7f2" stroke-width="3"/><path d="M32 21v20M22 31h20" stroke="#dfe7f2" stroke-width="3"/><rect x="9" y="56" width="8" height="5" fill="#5b6a80"/><rect x="47" y="56" width="8" height="5" fill="#5b6a80"/></svg>`;
+const svg=s=>s[0]==='@'?`<img src="assets/${s.slice(1)}.webp" alt="" draggable="false">`:`<svg viewBox="0 0 64 64" aria-hidden="true">${s}</svg>`;
+const IMGS=['logo','seat0','seat1','seat2','seat3','char-gummy','char-choco','char-marsh','char-lico','char-lolly','char-waffle','hard','marsh','licorice','lolly','waffle','choco','boss','wild','trail','key','vault','candy-bg'];
+
+const M=[
+ {name:"Coinman's Fortune",lvl:1,bg:'#13287f',win:'#0b1a5c',acc:'#f4c542',special:'online',tag:'LIVE 5-player rooms · The Coinman',syms:[],names:[]},
+ {name:'Candy Works',card:'card-candy',lvl:1,bg:'#e4589a',win:'rgba(70,10,50,.55)',acc:'#ffd23d',special:'candy',tag:'Trail · Vault Deal · Factory Pot',
+  syms:['@hard','@marsh','@licorice','@lolly','@waffle','@choco','@boss','@wild','@trail'],
+  names:['Hard candy','Marshmallow','Licorice','Lollipop','Stroopwafel','Choco letter','Factory Boss','Wild','Trail']},
+ {name:'Tulip Fields',lvl:1,bg:'#1f6b3a',win:'#0f3a21',acc:'#e0303b',tag:'5 reels · 20 lines · free spins',
+  syms:[cheese,clog,windmill,tulip('#e0303b'),gem('#ff5fa2'),seven('#e0303b'),wildOf(tulip('#e0303b')),scatter],
+  names:['Cheese','Clog','Windmill','Tulip','Pink gem','Red 7','Wild','Bonus']},
+ {name:'Cosmic Voyage',lvl:4,bg:'#1d3f86',win:'#0b1d44',acc:'#4fc1ff',tag:'5 reels · 20 lines · free spins',
+  syms:[moon,planet,star('#ffd23d'),rocket,gem('#4fc1ff'),seven('#4fc1ff'),wildOf(rocket),scatter],
+  names:['Moon','Planet','Star','Rocket','Blue gem','Blue 7','Wild','Bonus']},
+ {name:'Neon Fruit',lvl:8,bg:'#8a1f52',win:'#3d0d26',acc:'#ffd23d',tag:'5 reels · 20 lines · free spins',
+  syms:[lemon,cherry,bell,bar('#2c7be5'),gem('#2fd27a'),seven('#ffd23d'),wildOf(cherry),scatter],
+  names:['Lemon','Cherry','Bell','Bar','Green gem','Gold 7','Wild','Bonus']}
+];
+
+/* ---------- classic engine (~94.6% return) ---------- */
+const LINES=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,1,1,0],[2,1,1,1,2],[1,0,1,2,1],[1,2,1,0,1],[0,1,0,1,0],[2,1,2,1,2],[1,1,0,1,1],[1,1,2,1,1],[0,2,0,2,0],[2,0,2,0,2],[0,2,2,2,0]];
+const PAY=[[0,0,0,6,20,60],[0,0,0,8,25,75],[0,0,0,10,30,100],[0,0,0,12,50,150],[0,0,0,20,80,300],[0,0,0,35,150,750],[0,0,0,60,300,1500]];
+const WEIGHTS=[30,27,23,19,13,8,3.4,3.3];
+const WILD=6,SCAT=7,WTOT=WEIGHTS.reduce((a,b)=>a+b,0);
+const SCATPAY={3:2,4:10,5:50},FREE={3:10,4:15,5:20};
+const pick=()=>{let x=Math.random()*WTOT;for(let i=0;i<8;i++){x-=WEIGHTS[i];if(x<0)return i}return 0};
+const spinGrid=()=>[0,1,2,3,4].map(()=>[pick(),pick(),pick()]);
+function evaluate(grid,lineBet){
+  const wins=[];let total=0;
+  LINES.forEach((ln,li)=>{
+    const s=ln.map((row,c)=>grid[c][row]);
+    let base=-1;for(const v of s){if(v===SCAT)break;if(v!==WILD){base=v;break}}
+    let wn=0;while(wn<5&&s[wn]===WILD)wn++;
+    let n=0;if(base>=0){while(n<5&&(s[n]===base||s[n]===WILD))n++}
+    const pb=base>=0&&n>=3?PAY[base][n]:0,pw=wn>=3?PAY[WILD][wn]:0;
+    if(pb||pw){const best=pb>=pw?{sym:base,n}:{sym:WILD,n:wn};const amt=Math.max(pb,pw)*lineBet;total+=amt;wins.push({line:li,sym:best.sym,n:best.n,amt})}
+  });
+  const sc=[];grid.forEach((col,c)=>col.forEach((v,r)=>{if(v===SCAT)sc.push([c,r])}));
+  const k=Math.min(sc.length,5);let free=0;
+  if(k>=3){const amt=SCATPAY[k]*lineBet*LINES.length;total+=amt;free=FREE[k];wins.push({scatter:true,cells:sc,n:k,amt})}
+  return {total,wins,free};
+}
+
+/* ---------- Candy Works engine (~95.5% return incl. bonuses) ---------- */
+const CLINES=LINES.slice(0,9);
+const CPAY=[[0,0,0,6,15,40],[0,0,0,8,20,50],[0,0,0,10,25,60],[0,0,0,12,40,100],[0,0,0,18,60,175],[0,0,0,25,90,275],[0,0,0,50,180,0],[0,0,0,60,250,1200]];
+const CW=[28,26,22,18,13,9,3.6,3,4.4],CWT=CW.reduce((a,b)=>a+b,0);
+const C_BOSS=6,C_WILD=7,C_TRAIL=8;
+const cpick=()=>{let x=Math.random()*CWT;for(let i=0;i<9;i++){x-=CW[i];if(x<0)return i}return 0};
+const cSpinGrid=()=>[0,1,2,3,4].map(()=>[cpick(),cpick(),cpick()]);
+const cKeys=()=>{const x=Math.random();return x<.02?2:x<.08?1:0};
+const BOARD=['S',3,5,'X',4,8,2,'X',10,4,6,'X',3,15,5,'X',6,4,12,'X',5,8,3,25];
+const LAP=30,STAR=8,KEY_NEED=20,POT_SEED=2.56e9;
+const VAULTS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,10,20,30,40,50,75,100,150,200,300,500,750,1000,2000,3000];
+const VAULT_E=.023,VROUNDS=[6,5,4,4,3,3,2,1],VFACT=[.6,.7,.8,.85,.9,.95,1,1];
+function cEvaluate(grid,lineBet){
+  const wins=[];let total=0,jackpot=false;
+  CLINES.forEach((ln,li)=>{
+    const s=ln.map((row,c)=>grid[c][row]);
+    let base=-1;for(const v of s){if(v===C_TRAIL)break;if(v!==C_WILD){base=v;break}}
+    let wn=0;while(wn<5&&s[wn]===C_WILD)wn++;
+    let n=0;if(base>=0){while(n<5&&(s[n]===base||s[n]===C_WILD))n++}
+    if(base===C_BOSS&&n===5){jackpot=true;wins.push({line:li,sym:C_BOSS,n:5,amt:0,jackpot:true});return}
+    const pb=base>=0&&n>=3?CPAY[base][n]:0,pw=wn>=3?CPAY[C_WILD][wn]:0;
+    if(pb||pw){const best=pb>=pw?{sym:base,n}:{sym:C_WILD,n:wn};const amt=Math.max(pb,pw)*lineBet;total+=amt;wins.push({line:li,sym:best.sym,n:best.n,amt})}
+  });
+  const tc=[];grid.forEach((col,c)=>col.forEach((v,r)=>{if(v===C_TRAIL)tc.push([c,r])}));
+  return {total,wins,jackpot,trail:tc.length>=3?tc:null};
+}
+
+/* ---------- state ---------- */
+const F=25600;
+const ROOMS={n:{name:'Normal',bets:[1e3,2e3,5e3,1e4,1.5e4,2e4,2.5e4,5e4,7.5e4,1e5],seed:1e7},
+ v:{name:'VIP',bets:[1.25e5,1.5e5,2e5,2.5e5,4e5,5e5,7.5e5,1e6,1.5e6,2e6],seed:2.5e8},
+ u:{name:'Ultra VIP',bets:[2.5e6,5e6,1e7,2e7,4e7,6e7,1e8,2e8,3e8,5e8],seed:5e9}};
+let room='n',BETS=ROOMS.n.bets;
+const canRoom=k=>k==='n'||(k==='v'&&(S.member==='vip'||S.member==='ultra'))||(k==='u'&&S.member==='ultra');
+const TIERS=[0,5e6,25e6,1e8,5e8,2e9,1e10,5e10,2.5e11,1e12];
+const tier=()=>{let t=1;TIERS.forEach((v,i)=>{if((S.wagered||0)>=v)t=i+1});return t};
+const DAILY=[5e4,7.5e4,1e5,1.5e5,2e5,3e5,5e5];
+const freeAmt=()=>5e4+1e4*S.level;
+const KEY='tulipspins.v1',BONUS_MS=2*3600e3;
+let S={econ:3,chips:1e6,wagered:0,stats:{},xp:0,level:1,lastBonus:0,lastDaily:'',streak:0,muted:false,betIdx:0,c:{}};
+let C;
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const sig=v=>+v.toPrecision(3);
+const short=n=>n>=1e12?sig(n/1e12)+'T':n>=1e9?sig(n/1e9)+'B':n>=1e6?sig(n/1e6)+'M':n>=1e4?sig(n/1e3)+'K':fmt(n);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const xpNeed=l=>300*l;
+const maxBetIdx=()=>room==='n'?Math.min(BETS.length-1,3+S.level):BETS.length-1;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let mi=0,curGrid=null,busy=false,auto=0,fsLeft=0,fsWin=0,cycleT=null;
+const isCandy=()=>M[mi].special==='candy';
+const lines=()=>isCandy()?CLINES:LINES;
+
+/* ---------- sound ---------- */
+let ac;
+function snd(f,d=.08,type='square',v=.05,t0=0){if(S.muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+t0;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+const chime=()=>[523,659,784,1047].forEach((f,i)=>snd(f,.2,'triangle',.08,i*.08));
+const fanfare=()=>[392,523,659,784,1047,784,1047,1319].forEach((f,i)=>snd(f,.25,'triangle',.09,i*.11));
+const muteIcon=()=>$('muteBtn').innerHTML=S.muted?'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8c2 2 2 6 0 8M18.5 5.5c3.5 3.5 3.5 9.5 0 13" stroke="#fff" stroke-width="2" fill="none"/></svg>';
+
+/* ---------- HUD ---------- */
+function hud(){
+  $('chipTxt').textContent=fmt(S.chips);
+  $('lvlTxt').textContent='Level '+S.level;
+  $('xpBar').style.width=Math.min(100,S.xp/xpNeed(S.level)*100)+'%';
+  if(S.betIdx>maxBetIdx())S.betIdx=maxBetIdx();
+  $('balTxt').textContent=fmt(S.chips);
+  $('lvlStar').textContent=S.level;
+  $('wonTxt').textContent=short(today().won);
+  $('betTxt').textContent=short(BETS[S.betIdx]);
+  $('betLbl').textContent=lines().length+' lines';
+  $('betDown').disabled=busy||fsLeft>0||auto>0||S.betIdx===0;
+  $('betUp').disabled=busy||fsLeft>0||auto>0||S.betIdx>=maxBetIdx();
+  const sp=$('spinBtn');
+  sp.disabled=fsLeft>0||(busy&&auto===0);
+  sp.classList.toggle('auto',auto>0);
+  sp.innerHTML=auto>0?'STOP<small>auto '+auto+'</small>':fsLeft>0?'FREE<small>'+fsLeft+' left</small>':'SPIN<small>hold = auto</small>';
+  $('fsBar').classList.toggle('hidden',fsLeft<=0);
+  $('fsBar').textContent='Free spins: '+fsLeft+'  ·  wins x2  ·  '+short(fsWin);
+  const cm=isCandy();
+  $('cFeat').classList.toggle('hidden',!cm);
+  if(cm){$('potTxt').textContent=fmt(C.pots[room]);$('potLbl').textContent='FACTORY POT · '+ROOMS[room].name.toUpperCase();$('trailTxt').textContent='Lap '+C.laps;$('keyTxt').textContent=C.keys+'/'+KEY_NEED;
+    $('slots').innerHTML=Array.from({length:KEY_NEED},(_,i)=>`<img src="assets/key.webp" alt="" class="${i<C.keys?'on':''}">`).join('')}
+  const fb=$('freeBtn'),left=S.lastBonus+BONUS_MS-Date.now();
+  fb.textContent=left<=0?'Free chips!':'Bonus '+Math.ceil(left/60e3)+'m';
+}
+function today(){const d=dstr(new Date());if(!S.today||S.today.d!==d)S.today={d,won:0};return S.today}
+function credit(x){x=Math.round(x);if(x<=0)return;S.chips+=x;today().won+=x}
+function say(html){const l=$('chatLog');const p=document.createElement('p');p.innerHTML=html;l.appendChild(p);while(l.children.length>20)l.firstChild.remove()}
+function faceHTML(){return S.photo?`<img src="${S.photo}" alt="">`:svg('@lolly')}
+function seats(){
+  $('seats').innerHTML=[0,1,2,3,4].map(i=>i===1?`<div class="seat me"><div class="ring"><div class="face">${faceHTML()}</div></div><small>${short(today().won)} today</small></div>`:`<button class="seat empty" data-inv="1"><div class="ring"><div class="face">${isCandy()?`<img src="assets/seat${[0,0,1,2,3][i]}.webp" alt="">`:'+'}</div></div><em class="plus">+</em><small>Invite</small></button>`).join('');
+  $('meFace').innerHTML=faceHTML();
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),2200)}
+async function addXP(x){
+  S.xp+=x;
+  while(S.xp>=xpNeed(S.level)){
+    S.xp-=xpNeed(S.level);S.level++;const r=1e5*S.level;S.chips+=r;
+    const un=M.find(m=>m.lvl===S.level);
+    fanfare();
+    await modal('Level '+S.level+'!',`<div class="big">+${short(r)}</div><p>${un?'New machine unlocked: <b>'+un.name+'</b>':'You can now bet higher.'}</p>`,'Great!');
+  }
+}
+
+/* ---------- overlays ---------- */
+const box=$('ovBox');
+function openOv(html,wide){box.className='box'+(wide?' wide':'');box.innerHTML=html;$('ov').classList.remove('hidden')}
+function closeOv(){$('ov').classList.add('hidden');box.className='box'}
+function modal(title,html,btn='OK'){
+  return new Promise(res=>{
+    openOv(`<h2>${title}</h2>${html}<button class="ok" id="ovOk">${btn}</button>`);
+    $('ovOk').focus();
+    $('ovOk').onclick=()=>{closeOv();res()};
+  });
+}
+function coins(n=36){for(let i=0;i<n;i++){const c=document.createElement('div');c.className='coin';c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.4+Math.random()*1.6)+'s';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4000)}}
+function bigWin(win,bet){
+  const x=win/bet,label=x>=100?'Epic win!':x>=40?'Mega win!':'Big win!';
+  fanfare();coins();
+  return new Promise(res=>{
+    openOv(`<h2>${label}</h2><div class="big" id="cnt">0</div><button class="ok" id="ovOk">Collect</button>`);
+    const t0=performance.now(),D=1800;let raf;
+    const step=t=>{const p=Math.min(1,(t-t0)/D);$('cnt').textContent=fmt(win*(1-(1-p)**3));if(p<1)raf=requestAnimationFrame(step)};
+    raf=requestAnimationFrame(step);
+    $('ovOk').onclick=()=>{cancelAnimationFrame(raf);closeOv();res()};
+  });
+}
+
+/* ---------- lobby ---------- */
+let lTab='all';
+function lobby(){
+  $('lFace').innerHTML=faceHTML();
+  const fav=S.favs||[];
+  const list=M.map((m,i)=>({m,i})).filter(x=>lTab==='all'||fav.includes(x.i));
+  $('machines').innerHTML=list.length?list.map(({m,i})=>{
+    const locked=S.level<m.lvl,art=m.special==='online'?`<div class="gen" style="background:radial-gradient(circle at 50% 35%,#2b4fd1,#0b1a5c)">${coinmanSvg}<span class="live">LIVE</span></div>`:m.card?`<img class="art" src="assets/${m.card}.webp" alt="">`:`<div class="gen" style="background:radial-gradient(circle at 50% 35%,${m.bg},#0b1a5c)">${svg(m.syms[6])}${svg(m.syms[5])}</div>`;
+    return `<button class="mcard" data-i="${i}" ${locked?'disabled':''}>${art}<span class="fav ${fav.includes(i)?'on':''}" data-f="${i}" role="button" aria-label="Favorite"><img src="assets/ic-heart.webp" alt=""></span><div class="ttl"><b>${m.name}</b><small>${m.tag}</small></div>${locked?`<div class="lock">Level ${m.lvl}</div>`:''}</button>`;
+  }).join(''):'<p class="lNote" style="width:100%">Tap the heart on a slot to add it to your favorites.</p>';
+  bonusTick();
+}
+function bonusTick(){
+  const left=S.lastBonus+BONUS_MS-Date.now(),amt=freeAmt(),b=$('bonusBtn'),p=$('promoBtn');
+  if(left<=0){b.disabled=false;b.textContent='Collect';p.disabled=false;p.textContent='Collect '+short(amt)}
+  else{const h=Math.floor(left/3600e3),m=Math.floor(left/60e3)%60,s=Math.floor(left/1e3)%60,t=h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');b.disabled=true;b.textContent=t;p.disabled=true;p.textContent='Next in '+t}
+}
+const lobbyBonus=()=>{if(S.lastBonus+BONUS_MS>Date.now()){toast('Next free chips soon');return}const amt=freeAmt();S.chips+=amt;S.lastBonus=Date.now();chime();coins(30);save();hud();bonusTick();toast('+'+short(amt)+' chips')};
+$('bonusBtn').onclick=lobbyBonus;$('promoBtn').onclick=lobbyBonus;$('nBonus').onclick=()=>{if(S.lastWheel!==dstr(new Date()))runWheel().then(()=>{hud();lobby()});else lobbyBonus()};
+$('machines').onclick=e=>{const f=e.target.closest('[data-f]');if(f){e.stopPropagation();const i=+f.dataset.f;S.favs=S.favs||[];S.favs=S.favs.includes(i)?S.favs.filter(x=>x!==i):[...S.favs,i];save();snd(880);lobby();return}const c=e.target.closest('.mcard');if(c&&!c.disabled)roomPick(+c.dataset.i)};
+$('lTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;lTab=b.dataset.t;[...$('lTabs').children].forEach(x=>x.classList.toggle('on',x===b));lobby()};
+$('nLobby').onclick=()=>{lTab='all';[...$('lTabs').children].forEach((x,i)=>x.classList.toggle('on',i===0));lobby();scrollTo({top:0,behavior:'smooth'})};
+$('nFriends').onclick=()=>toast('Rooms with friends are coming soon');
+$('nTrophy').onclick=()=>toast('Ranking is coming soon');
+$('nChest').onclick=()=>toast('Rewards are coming soon');
+$('lFace').onclick=()=>openProfile();
+$('helpBtn').onclick=()=>openHelp();
+
+/* ---------- machine ---------- */
+const cellHTML=v=>`<div class="cell">${svg(M[mi].syms[v])}</div>`;
+const fillPick=()=>isCandy()?cpick():pick();
+function openMachine(i,r='n'){
+  mi=i;room=r;BETS=ROOMS[r].bets;S.betIdx=0;const m=M[i],g=$('game');
+  g.style.setProperty('--mbg',m.bg);g.style.setProperty('--win',m.win);g.style.setProperty('--acc',m.acc);
+  $('gName').textContent=m.name;
+  g.classList.toggle('candy',!!m.special);$('gbg').classList.toggle('on',!!m.special);
+  curGrid=isCandy()?cSpinGrid():spinGrid();
+  $('reels').innerHTML=curGrid.map(col=>`<div class="reel"><div class="strip">${col.map(cellHTML).join('')}</div></div>`).join('')+'<svg class="lines" id="lines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="winBig"></div>';
+  setMsg('<span>Good luck!</span>');
+  document.body.classList.add('ingame');seats();$('chatLog').innerHTML='';say('Welcome to <b>'+m.name+'</b> · '+ROOMS[r].name+' room! Seats fill up when rooms go online.');
+  $('lobby').classList.add('hidden');g.classList.remove('hidden');
+  scrollTo(0,0);hud();
+}
+function toLobby(){if(busy||fsLeft>0||auto>0)return;clearWins();document.body.classList.remove('ingame');$('gbg').classList.remove('on');$('game').classList.add('hidden');$('lobby').classList.remove('hidden');lobby();hud()}
+const setMsg=h=>$('msg').innerHTML=h;
+const reelEls=()=>[...$('reels').querySelectorAll('.reel')];
+const cellAt=(c,r)=>reelEls()[c].firstElementChild.children[r];
+
+function animateReels(grid,quick){
+  let tease=-1;
+  if(isCandy()&&!quick){let cnt=0;for(let c=0;c<5;c++){if(cnt>=2){tease=c;break}cnt+=grid[c].filter(v=>v===C_TRAIL).length}}
+  return new Promise(res=>{
+    let done=0;
+    reelEls().forEach((el,c)=>{
+      const strip=el.firstElementChild,ext=tease>=0&&c>=tease?(c-tease+1):0,N=14+c*5+ext*12;
+      const syms=[...grid[c],...Array.from({length:N},fillPick),...curGrid[c]],n=syms.length;
+      strip.getAnimations().forEach(a=>a.cancel());
+      strip.innerHTML=syms.map(cellHTML).join('');
+      const p0=-(n-3)/n*100,cell=100/n;
+      const dur=(quick?520:950)+c*(quick?130:270)+ext*950;
+      const an=strip.animate([
+        {transform:`translateY(${p0}%)`,easing:'cubic-bezier(.5,0,.6,1)'},
+        {transform:`translateY(${p0-cell*.28}%)`,offset:.07,easing:'cubic-bezier(.25,.1,.25,1)'},
+        {transform:`translateY(${cell*.16}%)`,offset:.9,easing:'ease-in-out'},
+        {transform:'translateY(0%)'}],{duration:dur,fill:'forwards'});
+      setTimeout(()=>strip.classList.add('blur'),dur*.1);setTimeout(()=>strip.classList.remove('blur'),dur*.78);
+      if(ext)setTimeout(()=>{el.classList.add('tease');snd(440,.3,'triangle',.05)},Math.max(0,(quick?520:950)+(tease-1)*270));
+      an.onfinish=()=>{an.cancel();strip.innerHTML=grid[c].map(cellHTML).join('');el.classList.remove('tease');
+        snd(150+c*40,.08,'square',.05);if(grid[c].includes(C_TRAIL)&&isCandy())snd(988,.15,'triangle',.07);
+        el.classList.add('land');setTimeout(()=>el.classList.remove('land'),260);
+        if(++done===5){curGrid=grid;res()}};
+    });
+  });
+}
+const LCOL=['#ffd23d','#4fc1ff','#ff5fa2','#2fd27a','#ff8a2c'];
+function clearWinsKeep(){const l=$('lines');if(l)l.innerHTML='';document.querySelectorAll('.lineAmt').forEach(x=>x.remove());document.querySelectorAll('.cell.win,.cell.dim').forEach(c=>c.classList.remove('win','dim'))}
+function clearWins(){clearInterval(cycleT);cycleT=null;clearWinsKeep();const wb=$('winBig');if(wb)wb.className='winBig'}
+function showWinBig(x,bet){const wb=$('winBig');if(!wb)return;const lv=x>=bet*15?'huge':x>=bet*3?'mid':'';wb.className='winBig show '+lv;wb.innerHTML='<small>'+(x>=bet*15?'BIG WIN':x>=bet*3?'NICE WIN':'WIN')+'</small><b>0</b>';const b=wb.querySelector('b'),t0=performance.now(),D=x>=bet*3?1400:700;const st=t=>{const p=Math.min(1,(t-t0)/D);b.textContent=short(x*(1-(1-p)**3));if(p<1)requestAnimationFrame(st);else b.textContent=fmt(x)};requestAnimationFrame(st);for(let i=0;i<(lv==='huge'?3:lv?2:1);i++)setTimeout(()=>snd(1568,.1,'triangle',.06),i*150)}
+function drawWin(w,i){
+  if(w.cells){w.cells.forEach(([c,r])=>cellAt(c,r).classList.add('win'));return}
+  const ln=lines()[w.line];
+  for(let c=0;c<w.n;c++)cellAt(c,ln[c]).classList.add('win');
+  if(w.amt>0){const t=document.createElement('span');t.className='lineAmt';t.style.background=LCOL[i%5];t.textContent=short(w.amt*(fsLeft>0?2:1));cellAt(w.n-1,ln[w.n-1]).appendChild(t)}
+  $('lines').innerHTML+=`<polyline points="${ln.map((r,c)=>(c*100+50)+','+(r*100+50)).join(' ')}" fill="none" stroke="${LCOL[i%5]}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".9"/>`;
+}
+function winLabel(w,mult){
+  if(w.scatter)return w.n+'x Bonus = '+fmt(w.amt*(mult?2:1));
+  if(w.jackpot)return 'Line '+(w.line+1)+': 5x Factory Boss = FACTORY POT';
+  return 'Line '+(w.line+1)+': '+w.n+'x '+M[mi].names[w.sym]+' = '+short(w.amt*(mult?2:1));
+}
+function showWins(ws,total,mult){
+  ws.forEach(drawWin);
+  setMsg(total>0?`<b>+${fmt(total)}</b>`:'<span>Feature!</span>');
+  if(ws.length<2&&!mult)return;
+  let k=0;
+  cycleT=setInterval(()=>{
+    clearWinsKeep();
+    const w=ws[k%ws.length];
+    for(let c=0;c<5;c++)for(let r=0;r<3;r++)cellAt(c,r).classList.add('dim');
+    if(w.cells)w.cells.forEach(([c,r])=>cellAt(c,r).classList.remove('dim'));
+    else lines()[w.line].slice(0,w.n).forEach((r,c)=>cellAt(c,r).classList.remove('dim'));
+    drawWin(w,k);
+    setMsg(`<b>${total>0?'+'+fmt(total):''}</b><span>${winLabel(w,mult)}</span>`);
+    k++;
+  },1400);
+}
+function fly(from,to){return new Promise(r=>{const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();const f=document.createElement('img');f.src='assets/key.webp';f.className='flyKey';f.style.left=(a.left+a.width/2-26)+'px';f.style.top=(a.top+a.height/2-26)+'px';document.body.appendChild(f);
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+  const an=f.animate([{transform:'translate(0,0) scale(1.5) rotate(0deg)'},{transform:`translate(${dx*.4}px,${dy*.4-70}px) scale(1.2) rotate(200deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.45) rotate(360deg)`}],{duration:800,easing:'ease-in-out'});an.onfinish=()=>{f.remove();r()}})}
+async function placeKeys(n){
+  const all=[];for(let c=0;c<5;c++)for(let r=0;r<3;r++)all.push([c,r]);const cells=[];
+  for(let i=0;i<n;i++){const [c,r]=all.splice(Math.floor(Math.random()*all.length),1)[0];const s=document.createElement('span');s.className='key';s.innerHTML='<img src="assets/key.webp" alt=""><em>+1</em>';const cl=cellAt(c,r);cl.appendChild(s);cells.push(s)}
+  snd(1320,.12,'triangle',.07);snd(1760,.15,'triangle',.06,.08);
+  await sleep(650);
+  const slots=[...$('slots').children];
+  await Promise.all(cells.map((s,i)=>fly(s,slots[Math.min(C.keys+i,slots.length-1)]||$('slots'))));
+  C.keys+=n;snd(2093,.12,'triangle',.06);hud();
+  const lit=[...$('slots').children].slice(C.keys-n,C.keys);lit.forEach(x=>x.classList.add('flash'));
+  if(C.keys>=KEY_NEED)say('<b>Vault</b> keys complete!');
+}
+
+/* ---------- Candy Trail ---------- */
+function bPos(i){if(i<8)return[0,i];if(i<13)return[i-7,7];if(i<20)return[5,7-(i-12)];return[5-(i-19),0]}
+function fieldLabel(f,avg){return f==='S'?'START':f==='X'?'★ x3<br>'+short(STAR*3*avg):short(f*avg)}
+function runTrail(){
+  return new Promise(res=>{
+    const avg=Math.max(BETS[0],Math.round(C.avgs[room]||BETS[S.betIdx]));
+    const cells=BOARD.map((f,i)=>{const [r,c]=bPos(i);return `<div class="bf ${f==='S'?'s':f==='X'?'x':''}" id="bf${i}" style="grid-row:${r+1};grid-column:${c+1}">${fieldLabel(f,avg)}</div>`}).join('');
+    openOv(`<h2>Candy Trail</h2><div class="board">${cells}<div class="bcenter"><div class="dice" id="dice">?</div><p id="tMsg">Lap ${C.laps} · roll the die to move</p><button class="ok" id="rollBtn">Roll</button></div></div>`,true);
+    const mark=()=>{document.querySelectorAll('.bf.here').forEach(e=>e.classList.remove('here'));$('bf'+C.pos).classList.add('here')};
+    mark();
+    let won=0;
+    $('rollBtn').onclick=async()=>{
+      const b=$('rollBtn');b.disabled=true;
+      for(let i=0;i<10;i++){$('dice').textContent=1+Math.floor(Math.random()*6);snd(500+i*40,.04,'square',.03);await sleep(70)}
+      const d=1+Math.floor(Math.random()*6);$('dice').textContent=d;
+      for(let k=0;k<d;k++){
+        C.pos=(C.pos+1)%24;mark();snd(700+k*60,.06,'triangle',.06);
+        if(C.pos===0){C.laps++;say('<b>Lap '+C.laps+'</b> completed!');const lb=LAP*avg;won+=lb;$('tMsg').textContent='Passed START! Lap bonus +'+fmt(lb);chime()}
+        await sleep(300);
+      }
+      const f=BOARD[C.pos],p=f==='S'?0:f==='X'?STAR*3*avg:f*avg;won+=p;
+      credit(won);say('<b>Candy Trail</b>: +'+short(won)+(C.pos===0?'':''));hud();save();chime();if(won>=avg*15)coins(24);
+      $('tMsg').innerHTML=(f==='X'?'Star field! ':'')+'You won <b>'+fmt(won)+'</b> · lap '+C.laps;
+      b.textContent='Collect';b.disabled=false;
+      b.onclick=()=>{closeOv();res(won)};
+    };
+  });
+}
+
+/* ---------- Vault Deal ---------- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const CHARS=[['Gummy','@char-gummy'],['Choco','@char-choco'],['Marsh','@char-marsh'],['Lico','@char-lico'],['Lolly','@char-lolly'],['Grandpa Waffle','@char-waffle']];
+const BOOST=[['SWAP','Swap! A low prize trades places with a high one that was gone.'],['x2','Double! All prizes are now doubled.'],['x3','Triple! Your final amount will be tripled.'],['BANK','Bank boost! The next offer is 50% higher.']];
+const pawnSvg='<svg viewBox="0 0 30 40" aria-hidden="true"><circle cx="15" cy="9" r="7"/><path d="M8 19h14l3 14H5z"/><rect x="3" y="33" width="24" height="5" rx="2"/></svg>';
+function runVault(){
+  return new Promise(res=>{
+    const vals=shuffle(VAULTS.slice()),opened=new Set(),boostN=shuffle([1,1,2,2,3,4]);
+    const entry=Math.max(1,Math.round((C.avgs[room]||BETS[S.betIdx])*VAULT_E));
+    let own=-1,mult=1,fin=1,bankB=1,round=0,need=0,opens=0,nB=0,lock=false;const boostAt=new Set(),found=[];
+    const vg=document.createElement('div');vg.id='vg';document.body.appendChild(vg);
+    const amt=i=>Math.round(entry*mult*vals[i]);
+    const pop=(html,ms=1700)=>new Promise(r=>{const p=document.createElement('div');p.className='boostPop';p.innerHTML=html;vg.appendChild(p);setTimeout(()=>{p.remove();r()},ms)});
+    const msg=t=>{const m=vg.querySelector('#vgMsg');if(m)m.innerHTML=t};
+    // ---- step 1: helper
+    vg.innerHTML=`<div class="vgHead"><h2>VAULT DEAL</h2><p id="vgMsg">Choose a helper. Each one brings a secret number of boosters.</p></div><div class="chars">${CHARS.map((c,i)=>`<button class="chr" data-c="${i}">${svg(c[1])}<span>${c[0]}</span><b></b></button>`).join('')}</div>`;
+    vg.querySelector('.chars').onclick=e=>{
+      const b=e.target.closest('.chr');if(!b||nB)return;const ci=+b.dataset.c;nB=boostN[ci];
+      while(boostAt.size<nB)boostAt.add(Math.floor(Math.random()*28));
+      vg.querySelectorAll('.chr').forEach((x,i)=>{x.querySelector('b').textContent=boostN[i]+(boostN[i]>1?' boosters':' booster');x.classList.add(i===ci?'pick':'dim')});
+      fanfare();msg(CHARS[ci][0]+' brings <b>'+nB+'</b> hidden booster'+(nB>1?'s':'')+'!');
+      setTimeout(board,1900);
+    };
+    // ---- step 2: board
+    function board(){
+      vg.innerHTML=`<div class="vgHead"><h2>VAULT DEAL</h2><p id="vgMsg">Pick the vault you want to keep.</p></div>
+      <div class="vgMain"><div class="vcol" id="vL"></div><div class="vgrid30" id="vGrid"></div><div class="vcol r" id="vR"></div></div>
+      <div class="tray"><div class="myV" id="myV"></div><div><div class="pawns" id="pawns"></div><small class="vInfo" id="vInfo"></small></div></div>`;
+      vg.querySelector('#vGrid').onclick=click;draw();
+    }
+    function draw(){
+      const ord=[...vals.keys()].sort((a,b)=>vals[a]-vals[b]);
+      const pill=i=>`<span class="${opened.has(i)?'gone':''}">${short(amt(i))}</span>`;
+      vg.querySelector('#vL').innerHTML=ord.slice(0,15).map(pill).join('');
+      vg.querySelector('#vR').innerHTML=ord.slice(15).map(pill).join('');
+      vg.querySelector('#vGrid').innerHTML=vals.map((v,i)=>`<button class="v3 ${opened.has(i)?'op':''} ${i===own?'mine':''}" data-i="${i}" ${opened.has(i)||i===own?'disabled':''}><img src="assets/vault.webp" alt=""><i>${i+1}</i>${opened.has(i)?`<b>${short(amt(i))}</b>`:''}</button>`).join('');
+      vg.querySelector('#myV').innerHTML=own<0?'<span class="pick">Your<br>vault</span>':`<img src="assets/vault.webp" alt=""><i>${own+1}</i>`;
+      vg.querySelector('#pawns').innerHTML=Array.from({length:nB},(_,k)=>`<div class="pawn ${found[k]?'on':''}">${pawnSvg}<span>${found[k]||'?'}</span></div>`).join('');
+      vg.querySelector('#vInfo').textContent='1x = '+short(entry*mult)+(fin>1?' · final x'+fin:'')+(bankB>1?' · bank boost':'');
+    }
+    async function boost(){
+      const t=Math.floor(Math.random()*4);let label=BOOST[t][0],text=BOOST[t][1];
+      if(t===0){const rem=[...vals.keys()].filter(x=>!opened.has(x));const lo=rem.reduce((a,b)=>vals[a]<vals[b]?a:b);const gone=[...opened];const hi=gone.reduce((a,b)=>vals[a]>vals[b]?a:b);
+        if(vals[hi]>vals[lo]){text='Swap! '+short(amt(lo))+' is out, '+short(amt(hi))+' is back in play.';[vals[lo],vals[hi]]=[vals[hi],vals[lo]]}else{label='BANK';text=BOOST[3][1];bankB*=1.5}}
+      else if(t===1)mult*=2;else if(t===2)fin*=3;else bankB*=1.5;
+      found.push(label);fanfare();coins(14);draw();
+      await pop(`<small>BOOSTER ${found.length}/${nB}</small><b>${label}</b><p>${text}</p>`,2200);
+    }
+    async function click(e){
+      const b=e.target.closest('.v3');if(!b||b.disabled||lock)return;const i=+b.dataset.i;
+      if(own<0){own=i;snd(880);draw();need=VROUNDS[0];msg('Vault '+(i+1)+' is yours. Round 1: open <b>'+need+'</b> vaults.');return}
+      lock=true;b.classList.add('shake');snd(300,.08);await sleep(380);
+      opened.add(i);snd(vals[i]>=200?1250:650,.12,'triangle',.07);draw();vg.querySelector(`.v3[data-i="${i}"]`).classList.add('pop');
+      if(boostAt.has(opens)){await sleep(350);await boost()}
+      opens++;need--;lock=false;
+      if(need>0)msg('Round '+(round+1)+': <b>'+need+'</b> more to open.');
+      else{lock=true;await sleep(700);offer()}
+    }
+    function offer(){
+      const rem=[...vals.keys()].filter(x=>!opened.has(x));const mean=rem.reduce((a,x)=>a+vals[x],0)/rem.length;
+      const o=Math.round(entry*mult*mean*VFACT[round]*bankB*fin);bankB=1;
+      const bk=document.createElement('div');bk.className='bank';
+      bk.innerHTML=`<div class="bankBox"><small>ROUND ${round+1} OF ${VROUNDS.length}</small><h3>THE BANK OFFERS YOU</h3><div class="big" id="bkAmt">0</div><div class="bankBtns"><button class="ok" id="bkTake">TAKE IT</button><button class="ok alt" id="bkLeave">LEAVE IT</button></div></div>`;
+      vg.appendChild(bk);snd(196,.5,'triangle',.08);snd(262,.5,'triangle',.07,.15);
+      const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/1200);const e=bk.querySelector('#bkAmt');if(e)e.textContent=fmt(o*(1-(1-p)**3));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st);
+      bk.querySelector('#bkTake').onclick=()=>{bk.remove();finish(o,'You took the bank\u2019s offer.')};
+      bk.querySelector('#bkLeave').onclick=async()=>{
+        bk.remove();round++;lock=false;
+        if(round<VROUNDS.length){need=VROUNDS[round];draw();msg('Round '+(round+1)+': open <b>'+need+'</b> vaults.')}
+        else{lock=true;const last=[...vals.keys()].find(x=>!opened.has(x)&&x!==own);if(last!=null){opened.add(last);draw();await sleep(900)}
+          msg('Opening your vault…');const mv=vg.querySelector('#myV');mv.classList.add('shake');await sleep(900);
+          const w=amt(own)*fin;mv.innerHTML+=`<b>${short(amt(own))}</b>`;await sleep(900);finish(w,'Your vault '+(own+1)+' held '+fmt(amt(own))+(fin>1?' x'+fin:'')+'.')}
+      };
+    }
+    function finish(win,txt){
+      credit(win);S.stats.vault=(S.stats.vault||0)+1;say('<b>Vault Deal</b>: +'+short(win));hud();save();fanfare();coins(win>=entry*500?70:30);
+      const f=document.createElement('div');f.className='bank';
+      f.innerHTML=`<div class="bankBox"><small>${txt}</small><h3>YOU WIN</h3><div class="big" id="fAmt">0</div><button class="ok" id="fOk">COLLECT</button></div>`;vg.appendChild(f);
+      const t0=performance.now();const st=t=>{const p=Math.min(1,(t-t0)/1800);const e=f.querySelector('#fAmt');if(e)e.textContent=fmt(win*(1-(1-p)**3));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st);
+      f.querySelector('#fOk').onclick=()=>{vg.remove();res(win)};
+    }
+  });
+}
+
+/* ---------- rooms & membership ---------- */
+function roomPick(i){
+  const m=M[i];
+  openOv(`<h2>${m.name}</h2><p>Choose your room</p><div class="rooms">${['n','v','u'].map(k=>{const R=ROOMS[k],ok=canRoom(k);return `<button class="room r-${k} ${ok?'':'locked'}" data-k="${k}"><b>${R.name}</b><span>${short(R.bets[0])} – ${short(R.bets[9])}</span><small>${ok?'Pot from '+short(R.seed):'Members only'}</small></button>`}).join('')}</div><button class="ok alt" id="ovOk">Close</button>`);
+  $('ovOk').onclick=closeOv;
+  box.querySelector('.rooms').onclick=e=>{const b=e.target.closest('.room');if(!b)return;const k=b.dataset.k;if(!canRoom(k)){closeOv();memberModal(k);return}closeOv();if(m.special==='online')openOnline(i,k);else openMachine(i,k)};
+}
+function memberModal(want){
+  openOv(`<h2>Membership</h2><p>VIP and Ultra VIP rooms are for members.</p><div class="plans">
+    <div class="plan ${S.member==='vip'?'cur':''}"><b>VIP</b><ul><li>All VIP rooms (125K – 2M bets)</li><li>Bigger Factory Pots</li></ul><button class="gbtn" data-m="vip">${S.member==='vip'?'Active':'Activate (test)'}</button></div>
+    <div class="plan ultra ${S.member==='ultra'?'cur':''}"><b>Ultra VIP</b><ul><li>All VIP and Ultra VIP rooms (up to 500M bets)</li><li>The biggest pots</li></ul><button class="gbtn" data-m="ultra">${S.member==='ultra'?'Active':'Activate (test)'}</button></div>
+  </div><p class="small">Test version: membership is free. Real payment comes with the Play Store version.</p><button class="ok alt" id="ovOk">Close</button>`);
+  $('ovOk').onclick=closeOv;
+  box.querySelector('.plans').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.member=b.dataset.m;save();fanfare();toast((S.member==='ultra'?'Ultra VIP':'VIP')+' activated');closeOv()};
+}
+/* ---------- daily login ---------- */
+function runDaily(){
+  return new Promise(res=>{
+    const day=Math.min(S.streak,7),amt=DAILY[day-1];
+    const ov=document.createElement('div');ov.className='fov';
+    ov.innerHTML=`<div class="dl"><h2>DAILY LOGIN</h2><p>Bigger bonus every day</p><div class="days">${DAILY.slice(0,6).map((v,i)=>`<div class="day ${i<day-1?'done':i===day-1?'now':''}"><small>DAY ${i+1}</small>${i<day-1?'<i>&#10003;</i>':`<b>${short(v)}</b>`}</div>`).join('')}</div>
+      <div class="day7 ${day===7?'now':''}"><img src="assets/ic-chest.webp" alt=""><div><small>DAY 7+</small><b>${short(DAILY[6])}</b></div></div>
+      <button class="gbtn big" id="dlGo">Collect ${short(amt)}</button></div>`;
+    document.body.appendChild(ov);chime();
+    ov.querySelector('#dlGo').onclick=()=>{S.chips+=amt;save();hud();fanfare();coins(36);toast('+'+short(amt)+' chips');ov.remove();res()};
+  });
+}
+/* ---------- lucky wheel ---------- */
+const WM=[1,2,1.5,4,1,3,2,6,1.5,10,2,20],WW=[12,10,11,6,12,8,10,4,11,3,10,1];
+const WC=['#2b4fd1','#e9a81c','#7b2fd6','#1aa5c2','#2b4fd1','#d6286b','#e9a81c','#1aa5c2','#7b2fd6','#d6286b','#2b4fd1','#ffcf3a'];
+function runWheel(){
+  return new Promise(res=>{
+    const t=tier(),base=Math.round(25e3*(1+(t-1)*4/9)/1e3)*1e3,vals=WM.map(m=>Math.round(base*m/1e3)*1e3);
+    const R=140,C0=150;let g='';
+    vals.forEach((v,i)=>{const a0=(i*30-15-90)*Math.PI/180,a1=(i*30+15-90)*Math.PI/180;
+      g+=`<path d="M${C0} ${C0}L${C0+R*Math.cos(a0)} ${C0+R*Math.sin(a0)}A${R} ${R} 0 0 1 ${C0+R*Math.cos(a1)} ${C0+R*Math.sin(a1)}Z" fill="${WC[i]}" stroke="#fff3b0" stroke-width="2"/>`;
+      g+=`<text transform="rotate(${i*30} ${C0} ${C0})" x="${C0}" y="${C0-R+34}" text-anchor="middle" font-family="Lilita One,Arial Black,sans-serif" font-size="${v>=1e6?19:21}" fill="#fff" stroke="#0006" stroke-width="3" paint-order="stroke">${short(v)}</text>`});
+    let bulbs='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180;bulbs+=`<circle class="bulb" style="animation-delay:${(i%2)*.4}s" cx="${C0+R*1.035*Math.cos(a)}" cy="${C0+R*1.035*Math.sin(a)}" r="4"/>`}
+    const ov=document.createElement('div');ov.className='fov';
+    ov.innerHTML=`<div class="wh"><h2>LUCKY WHEEL</h2><p>One free spin every day</p><div class="wheelBox"><div class="ptr"></div><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="149" fill="#8a5a08"/><circle cx="150" cy="150" r="146" fill="url(#wg)"/><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f4c542"/><stop offset="1" stop-color="#b9851a"/></linearGradient></defs>${bulbs}<g id="wRot">${g}</g><circle cx="150" cy="150" r="38" fill="#0b1a5c" stroke="#f4c542" stroke-width="6"/><text x="150" y="142" text-anchor="middle" font-family="Lilita One,Arial Black" font-size="13" fill="#ffe27a">TIER</text><text x="150" y="170" text-anchor="middle" font-family="Lilita One,Arial Black" font-size="30" fill="#fff">${t}</text></svg></div><p class="wMsg" id="wMsg">Higher Tier = bigger prizes</p><button class="gbtn big" id="wGo">SPIN</button></div>`;
+    document.body.appendChild(ov);
+    const go=ov.querySelector('#wGo'),rot=ov.querySelector('#wRot');rot.style.transformOrigin='150px 150px';
+    go.onclick=()=>{
+      if(go.dataset.done){ov.remove();res();return}
+      go.disabled=true;S.lastWheel=dstr(new Date());save();
+      let x=Math.random()*WW.reduce((a,b)=>a+b,0),idx=0;for(;idx<12;idx++){x-=WW[idx];if(x<0)break}idx=Math.min(idx,11);
+      const deg=360*7+(360-idx*30)+(Math.random()*16-8);
+      rot.style.transition='transform 5.2s cubic-bezier(.12,.85,.2,1)';rot.style.transform=`rotate(${deg}deg)`;
+      let k=0;const tk=()=>{snd(900,.03,'square',.03);k++;if(k<38)setTimeout(tk,40+k*k*2.6)};tk();
+      setTimeout(()=>{const v=vals[idx];S.chips+=v;save();hud();fanfare();coins(v>=base*6?60:30);ov.querySelector('#wMsg').innerHTML='You won <b>'+fmt(v)+'</b>!';go.textContent='Collect';go.disabled=false;go.dataset.done=1},5400);
+    };
+  });
+}
+/* ---------- profile ---------- */
+const CHARMS=[['@lolly','Sweet Start','Reach level 2',()=>S.level>=2],['@trail','Trail Walker','Finish a Candy Trail lap',()=>(S.c.laps||0)>=1],['@vault','Vault Cracker','Play a Vault Deal',()=>(S.stats.vault||0)>=1],['@boss','Pot Hunter','Win a Factory Pot',()=>(S.stats.pot||0)>=1],['@ic-chest','Treasure Keeper','Reach level 10',()=>S.level>=10],['@ic-trophy','High Roller','Reach Tier 5',()=>tier()>=5],['@wild','Wild One','Win 100x your bet',()=>(S.stats.big||0)>=1],['@ic-gift','Loyal Player','Log in 7 days in a row',()=>S.streak>=7]];
+const STATUSES=['Chatty','No chat / on auto','Here for the wins','Away','Looking for friends'];
+function openProfile(){
+  if(!S.fcode){S.fcode=String(Math.floor(1e7+Math.random()*9e7));save()}
+  const t=tier(),nxt=TIERS[t]||null,prog=nxt?Math.min(100,((S.wagered||0)-TIERS[t-1])/(nxt-TIERS[t-1])*100):100;
+  const ov=document.createElement('div');ov.className='fov pf';
+  const draw=()=>{
+    const got=CHARMS.filter(c=>c[3]()).length;
+    ov.innerHTML=`<div class="pfIn"><div class="pfTop"><h2>My profile</h2><button class="pfX" id="pfX" aria-label="Close">&#10005;</button></div>
+    <div class="pfAv" id="pfAv"><div class="face">${faceHTML()}</div><img class="ring2" src="assets/ic-ring.webp" alt=""><span class="lvlB">${S.level}</span></div>
+    <div class="pfName"><span id="pfN"></span><button id="pfEdit" aria-label="Edit name">&#9998;</button></div>
+    <div class="pfSub">Tier ${t} · <select id="pfG" aria-label="Gender">${['Prefer not to say','Female','Male','Other'].map(g=>`<option ${S.gender===g?'selected':''}>${g}</option>`).join('')}</select></div>
+    <div class="pfChips"><img src="assets/ic-coins.webp" alt="">${fmt(S.chips)}</div>
+    <div class="pfTier"><small>Tier ${t}${nxt?' → '+(t+1)+': '+short(nxt-(S.wagered||0))+' more to bet':' · max'}</small><div class="bar"><i style="width:${prog}%"></i></div></div>
+    <button class="pfStatus" id="pfS">${S.status||STATUSES[0]}</button>
+    <div class="pfRow"><span><img src="assets/ic-heart.webp" alt=""> ${short(S.hearts||0)}</span><span>Friend code: <b>${S.fcode}</b> <button id="pfCopy" class="pfCopy">Copy</button></span></div>
+    <div class="pfBtns"><button class="gbtn" id="pfGift"><img src="assets/ic-gift.webp" alt=""> Send a gift</button><button class="bbtn" id="pfInbox">Inbox</button></div>
+    <div class="pfCard"><img src="assets/ic-friends.webp" alt=""><b>Find your club</b><button class="obtn" id="pfClub">Explore</button></div>
+    <div class="pfCard"><img src="assets/ic-star.webp" alt=""><b>Membership: ${S.member==='ultra'?'Ultra VIP':S.member==='vip'?'VIP':'None'}</b><button class="obtn" id="pfMem">Plans</button></div>
+    <div class="pfInvH"><h3>Inventory <small>${got}/${CHARMS.length}</small></h3><button class="link" id="pfAll">See all</button></div>
+    <div class="inv" id="pfInv">${CHARMS.slice(0,4).map(c=>`<div class="ch ${c[3]()?'':'lk'}">${svg(c[0])}</div>`).join('')}</div></div>`;
+    ov.querySelector('#pfN').textContent=S.pname||'Player';
+    ov.querySelector('#pfX').onclick=()=>{ov.remove();lobby();hud()};
+    ov.querySelector('#pfAv').onclick=()=>$('photoIn').click();
+    ov.querySelector('#pfEdit').onclick=()=>{const n=ov.querySelector('#pfN');const inp=document.createElement('input');inp.maxLength=16;inp.value=S.pname||'';inp.className='pfInp';n.replaceWith(inp);inp.focus();const done=()=>{S.pname=inp.value.trim().slice(0,16)||'Player';save();draw()};inp.onblur=done;inp.onkeydown=e=>{if(e.key==='Enter')inp.blur()}};
+    ov.querySelector('#pfG').onchange=e=>{S.gender=e.target.value;save()};
+    ov.querySelector('#pfS').onclick=()=>{const i=STATUSES.indexOf(S.status||STATUSES[0]);S.status=STATUSES[(i+1)%STATUSES.length];save();draw()};
+    ov.querySelector('#pfCopy').onclick=()=>{try{navigator.clipboard.writeText(S.fcode).then(()=>toast('Friend code copied'),()=>toast('Code: '+S.fcode))}catch(e){toast('Code: '+S.fcode)}};
+    ['pfGift','pfInbox','pfClub'].forEach(id=>ov.querySelector('#'+id).onclick=()=>toast('Available when rooms go online'));
+    ov.querySelector('#pfMem').onclick=()=>memberModal();
+    ov.querySelector('#pfAll').onclick=()=>{ov.querySelector('#pfInv').outerHTML=`<div class="invAll">${CHARMS.map(c=>`<div class="ch ${c[3]()?'':'lk'}">${svg(c[0])}<b>${c[1]}</b><small>${c[2]}</small></div>`).join('')}</div>`;ov.querySelector('#pfAll').remove()};
+  };
+  draw();document.body.appendChild(ov);
+  const ph=$('photoIn');const prev=ph.onchange;ph.onchange=e=>{prev&&prev(e);setTimeout(()=>{if(document.body.contains(ov))draw()},400)};
+}
+
+/* ---------- help center (original Lumora text) ---------- */
+const HELP=[
+ ['Getting started',[
+  ['What is Lumora?','Lumora is a social casino game with slot machines. You play with free virtual chips only. Chips have no money value, can never be cashed out and cannot be exchanged for prizes.'],
+  ['How do I play a slot?','Pick a slot in the lobby, choose a room, set your total bet with − and + and tap SPIN. Hold SPIN to start 25 automatic spins; tap again to stop.'],
+  ['What are paylines?','Wins are counted from left to right on fixed lines across the reels. Candy Works has 9 lines, the other slots have 20. Open Menu → Paytable to see every symbol and what it pays at your current bet.'],
+  ['What does Wild do?','Wild replaces any symbol on a line, except special symbols such as Trail or Bonus.'],
+  ['How fair are the slots?','Every result is random. Over a very long time each slot returns about 95% of all chips bet, so you win some and lose some. Past spins never predict the next one.']]],
+ ['Rooms & bets',[
+  ['What room types are there?','Each slot has three room types. Normal: bets 1K to 100K, open to everyone. VIP: bets 125K to 2M, for VIP and Ultra VIP members. Ultra VIP: bets 2.5M to 500M, for Ultra VIP members.'],
+  ['Why can\u2019t I pick the highest bet?','In Normal rooms higher bets unlock as you level up. In member rooms all bets are open.'],
+  ['What is the Factory Pot?','In Candy Works a pot grows with every spin. Land 5 Factory Bosses on one line to win the whole pot. Each room type has its own pot.'],
+  ['When do other players join?','Rooms with five seats, chat and invites arrive with the online version. Until then the empty seats show Invite.']]],
+ ['Candy Works features',[
+  ['Candy Trail','Land 3 or more Trail symbols anywhere to roll the die and move along a board of 24 fields. Star fields pay three times the star prize and every time you pass START you get a lap bonus. Prizes follow your average bet in that room.'],
+  ['Vault keys','A key can appear on any symbol. It flies to the Vault bar. Collect 20 keys to open the Vault Deal.'],
+  ['Vault Deal','Pick a helper first: each one brings 1 to 4 hidden boosters. Then keep one of 30 vaults and open the others over 8 rounds. After each round the bank makes an offer: Take it to end the game with that amount, or Leave it to play on. If you never accept, you win what is inside your own vault.'],
+  ['Boosters','SWAP: a low prize still in play trades places with a high prize that was already gone. x2: every prize doubles. x3: your final amount is tripled. BANK: the next offer is 50% higher.']]],
+ ['Free chips & bonuses',[
+  ['Daily Login','Open Lumora every day for a growing bonus: from 50K on day 1 up to 500K from day 7. Miss a day and the row starts again at day 1.'],
+  ['Lucky Wheel','Spin the wheel once a day for free. The prizes grow with your Tier.'],
+  ['Free chips every 2 hours','Tap Collect in the lobby or Free chips in a slot. The amount grows with your level.'],
+  ['Level-up rewards','Every spin gives XP. Each new level pays a chip reward and can unlock new slots and higher bets.'],
+  ['I\u2019m out of chips','If your balance drops below the lowest bet, Lumora gives you a small top-up so you can keep playing.']]],
+ ['Levels, Tiers & membership',[
+  ['What is my level?','Your level goes up with XP from spinning. You see it in the star next to your photo.'],
+  ['What is a Tier?','Your Tier (1 to 10) goes up with the total amount you have bet. A higher Tier means bigger Lucky Wheel prizes. Your profile shows how much is left to the next Tier.'],
+  ['What is membership?','VIP and Ultra VIP membership open the member rooms with higher bets and bigger pots. In this test version membership is free. Paid membership will only arrive with the store version and will always be paid through the app store.']]],
+ ['Profile & account',[
+  ['How do I change my name or photo?','Open your profile by tapping your photo. Tap the pencil to change your name and tap the photo to pick a new one.'],
+  ['What is my Friend Code?','Your profile shows a personal 8-digit code. Friends will use it to find you once rooms go online. Tap Copy to share it.'],
+  ['What is the Inventory?','Charms you earn by playing, for example by reaching a level or winning a Factory Pot. Tap See all to view how to unlock each one.'],
+  ['Where is my progress saved?','In this test version your progress is saved on this device in this browser. Clearing your browser data or using another device starts a new game. Accounts that work on every device arrive with the online version.']]],
+ ['Play responsibly',[
+  ['Lumora is for adults','You must be 18 or older to play.'],
+  ['Play money only','Chips are for fun. Winning in Lumora does not mean you will win at real-money gambling.'],
+  ['Set a time reminder','Use the tools below to get a reminder after a set time of play.'],
+  ['Take a break','Need a pause? Lock Lumora for 24 hours or 7 days with the tools below. You cannot undo a break once it starts.'],
+  ['Need help?','If gaming no longer feels like fun, talk to someone you trust or contact a gambling help line in your country.']]],
+ ['Technical',[
+  ['Sound','Turn sound on or off with the speaker button in the lobby or in the slot menu.'],
+  ['The game is slow or stuck','Close Lumora and open it again. Your chips are saved after every spin.'],
+  ['I lost my progress','Progress lives in your browser on this device. If browser data was cleared, it cannot be brought back in this test version.']]]
+];
+function openHelp(){
+  const ov=document.createElement('div');ov.className='fov pf hp';
+  const rc=S.reality||0,brk=S.breakUntil&&S.breakUntil>Date.now();
+  ov.innerHTML=`<div class="pfIn"><div class="pfTop"><h2>Help center</h2><button class="pfX" id="hpX" aria-label="Close">&#10005;</button></div>
+   <input class="hpS" id="hpS" type="search" placeholder="Search help…" aria-label="Search help">
+   <div id="hpL" class="hpL">${HELP.map((c,ci)=>`<section class="hpC" data-c="${ci}"><h3>${c[0]} <small>${c[1].length}</small></h3>${c[1].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</section>`).join('')}</div>
+   <div class="pfCard tools"><b>Play responsibly tools</b>
+     <label>Time reminder <select id="hpR"><option value="0">Off</option><option value="30" ${rc==30?'selected':''}>Every 30 min</option><option value="60" ${rc==60?'selected':''}>Every 60 min</option><option value="120" ${rc==120?'selected':''}>Every 2 hours</option></select></label>
+     <div class="brk"><button class="obtn" data-b="1">Break 24 hours</button><button class="obtn" data-b="7">Break 7 days</button></div></div>
+   <p class="lNote">Lumora is a play-money game for adults 18+. Chips have no value and can never be cashed out.</p></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#hpX').onclick=()=>ov.remove();
+  ov.querySelector('#hpS').oninput=e=>{const q=e.target.value.toLowerCase();ov.querySelectorAll('.hpC').forEach(sec=>{let any=0;sec.querySelectorAll('details').forEach(d=>{const hit=!q||d.textContent.toLowerCase().includes(q);d.hidden=!hit;if(hit)any=1;if(q&&hit)d.open=true});sec.hidden=!any})};
+  ov.querySelector('#hpR').onchange=e=>{S.reality=+e.target.value;S.playStart=Date.now();save();toast(S.reality?'Reminder every '+S.reality+' min':'Reminder off')};
+  ov.querySelector('.brk').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const d=+b.dataset.b;
+    openOv(`<h2>Take a break?</h2><p>Lumora will be locked for ${d===1?'24 hours':'7 days'}. This cannot be undone.</p><div class="bankBtns"><button class="ok" id="bkYes">Start break</button><button class="ok alt" id="ovOk">Cancel</button></div>`);
+    $('ovOk').onclick=closeOv;$('bkYes').onclick=()=>{S.breakUntil=Date.now()+d*864e5;save();closeOv();ov.remove();breakScreen()}};
+}
+function breakScreen(){
+  const ov=document.createElement('div');ov.className='fov';ov.style.zIndex=95;
+  ov.innerHTML=`<div class="dl"><h2>On a break</h2><p>Lumora is paused until</p><div class="big" style="font-size:28px">${new Date(S.breakUntil).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}</div><p>Enjoy your time away.</p></div>`;
+  document.body.appendChild(ov);
+}
+setInterval(()=>{if(!S.reality)return;S.playStart=S.playStart||Date.now();if(Date.now()-S.playStart>=S.reality*60e3){S.playStart=Date.now();save();if($('ov').classList.contains('hidden'))modal('Time check','<p>You have been playing for '+S.reality+' minutes. Take a moment to decide if you want to keep going.</p>','OK')}},30e3);
+
+/* ---------- Coinman's Fortune: live 5-player rooms ---------- */
+const SB_URL='https://swgtpamnbpcdtsdikzeb.supabase.co',SB_KEY='sb_publishable_xoDSUazc3N5W2Kx_1h40lg_FArR_TC4';
+const letter=(t,c1,c2)=>`<defs><linearGradient id="lg${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><text x="32" y="50" text-anchor="middle" font-size="46" font-family="Lilita One,Arial Black,sans-serif" fill="url(#lg${t})" stroke="#fff" stroke-width="3" paint-order="stroke">${t}</text>`;
+const clover=`<path d="M32 36v22" stroke="#1f8a3a" stroke-width="4"/>${[[32,18],[46,32],[32,46],[18,32]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="#2fd27a" stroke="#1f8a3a" stroke-width="2"/>`).join('')}<circle cx="32" cy="32" r="5" fill="#1f8a3a"/>`;
+const crown=`<path d="M8 46l4-28 12 12 8-18 8 18 12-12 4 28z" fill="#f4c542" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><rect x="8" y="46" width="48" height="8" rx="3" fill="#d99a1c"/><circle cx="32" cy="38" r="5" fill="#e0303b"/><circle cx="19" cy="40" r="3.5" fill="#4fc1ff"/><circle cx="45" cy="40" r="3.5" fill="#4fc1ff"/>`;
+const coinSc=`<circle cx="32" cy="34" r="25" fill="#f4c542" stroke="#fff3b0" stroke-width="3"/><circle cx="32" cy="34" r="19" fill="none" stroke="#b9851a" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="22" y="6" width="20" height="16" rx="2" fill="#1a1a2e"/><rect x="16" y="20" width="32" height="5" rx="2" fill="#1a1a2e"/><rect x="22" y="16" width="20" height="3" fill="#f4c542"/><text x="32" y="41" text-anchor="middle" font-size="10" font-family="Lilita One,Arial Black" fill="#6a3300">SCATTER</text>`;
+const OSYMS=[letter('J','#4fc1ff','#1d5fd0'),letter('Q','#c77dff','#7b2fd6'),letter('K','#5be38a','#1f8a3a'),letter('A','#ff7b7b','#c8102e'),clover,bell,star('#ffd23d'),crown,gem('#4fc1ff'),wildOf(crown),coinSc];
+const ONAMES=['J','Q','K','A','Clover','Bell','Star','Crown','Gem','Wild','Scatter'];
+const OLINES=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[1,0,1,2,1]];
+const coinmanSvg=`<svg viewBox="0 0 200 240" aria-hidden="true"><rect x="62" y="6" width="76" height="56" rx="6" fill="#1a1a2e"/><rect x="62" y="44" width="76" height="10" fill="#f4c542"/><rect x="40" y="58" width="120" height="14" rx="7" fill="#1a1a2e"/><path d="M58 150l-24 40M142 150l24 40" stroke="#b9851a" stroke-width="10" stroke-linecap="round"/><path d="M80 196l-10 34M120 196l10 34" stroke="#b9851a" stroke-width="10" stroke-linecap="round"/><ellipse cx="66" cy="232" rx="16" ry="7" fill="#1a1a2e"/><ellipse cx="134" cy="232" rx="16" ry="7" fill="#1a1a2e"/><circle cx="100" cy="132" r="68" fill="#f4c542" stroke="#fff3b0" stroke-width="6"/><circle cx="100" cy="132" r="54" fill="none" stroke="#b9851a" stroke-width="4" stroke-dasharray="8 6"/><circle cx="80" cy="118" r="9" fill="#2b1a10"/><circle cx="120" cy="118" r="9" fill="#2b1a10"/><circle cx="83" cy="115" r="3" fill="#fff"/><circle cx="123" cy="115" r="3" fill="#fff"/><path d="M74 146c14 18 38 18 52 0" stroke="#2b1a10" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="68" cy="138" r="8" fill="#ff9c6b" opacity=".6"/><circle cx="132" cy="138" r="8" fill="#ff9c6b" opacity=".6"/><circle cx="34" cy="192" r="9" fill="#fff"/><circle cx="166" cy="192" r="9" fill="#fff"/></svg>`;
+const MODES={team:'Team Meter',pool:'Jackpot Pool',boss:'Boss Battle'};
+const bossSvg=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40c0-16 10-28 22-28s22 12 22 28c0 10-8 16-22 16S10 50 10 40z" fill="#7b2fd6" stroke="#fff" stroke-width="2"/><path d="M16 18l-4-10 10 6M48 18l4-10-10 6" fill="#c77dff" stroke="#fff" stroke-width="2"/><circle cx="24" cy="34" r="6" fill="#fff"/><circle cx="40" cy="34" r="6" fill="#fff"/><circle cx="25" cy="35" r="3" fill="#e0303b"/><circle cx="39" cy="35" r="3" fill="#e0303b"/><path d="M22 46h20l-3 4-3-4-4 4-3-4-4 4z" fill="#fff"/></svg>`;
+let SB=null,OL=null;
+M[0].syms=OSYMS;M[0].names=ONAMES;
+function loadSB(){return new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js';s.onload=()=>res();s.onerror=()=>rej(new Error('script'));document.head.appendChild(s)})}
+async function rpc(fn,args){const {data,error}=await SB.rpc(fn,args);if(error)throw new Error(error.message);return data}
+async function ensureAuth(){
+  if(!SB){await loadSB();SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}})}
+  let tok=null;try{tok=localStorage.getItem('lumora.token')}catch(e){}
+  if(!tok){const r=await rpc('lumora_register',{p_name:S.pname||'Player'});tok=r.token;try{localStorage.setItem('lumora.token',tok)}catch(e){}}
+  await rpc('lumora_profile',{p_token:tok,p_name:S.pname||'Player',p_member:S.member||'none'});
+  return tok;
+}
+function globalBanner(t){const b=document.createElement('div');b.className='gBanner';b.innerHTML=t;document.body.appendChild(b);setTimeout(()=>b.remove(),6500)}
+function listenGlobal(){
+  if(listenGlobal.on)return;listenGlobal.on=true;
+  SB.channel('lumora-events').on('postgres_changes',{event:'INSERT',schema:'public',table:'lumora_events'},({new:e})=>{
+    if(e.kind==='coinman'&&!e.room_id){const p=e.payload;globalBanner(`<img src="data:image/svg+xml,${encodeURIComponent(coinmanSvg)}" alt="">The Coinman just visited <b>Room ${p.room_no}</b> of <b>Coinman's Fortune</b>!`);if(OL&&OL.room.id===p.room_id&&p.name!==OL.me)coinmanShow(p.amount,p.name)}
+    else if(OL&&e.room_id===OL.room.id)onRoomEvent(e);
+  }).subscribe();
+}
+async function openOnline(i,rtype){
+  const ov=document.createElement('div');ov.id='on';ov.className='onl';ov.innerHTML='<div class="onLoad">Finding a room…</div>';document.body.appendChild(ov);
+  try{
+    const tok=await ensureAuth();
+    const j=await rpc('lumora_join',{p_token:tok,p_slot:'coinman',p_rtype:rtype});
+    const me=await rpc('lumora_profile',{p_token:tok});
+    OL={tok,room:j.room,seat:j.seat,rtype,bets:ROOMS[rtype].bets,bi:0,chips:+me.chips,me:me.name,meId:me.id,busy:false,grid:Array.from({length:5},()=>[0,1,2].map(()=>Math.floor(Math.random()*10))),free:0,auto:0};
+    listenGlobal();renderOnline();await refreshSeats();
+  }catch(e){
+    ov.innerHTML=`<div class="onLoad"><h2>Live rooms</h2><p>${/script|fetch|Failed|network/i.test(e.message)?'This preview can\u2019t reach the game server. Live rooms work in the online version of Lumora.':e.message==='members_only'?'This room is for members.':'Could not join: '+e.message}</p><button class="ok" id="onX">Back</button></div>`;
+    ov.querySelector('#onX').onclick=()=>ov.remove();
+  }
+}
+function renderOnline(){
+  const ov=$('on'),R=OL.room;
+  ov.innerHTML=`<div class="gtop"><button class="cb" id="onBack" aria-label="Leave room">‹</button><div class="onT"><b>Coinman's Fortune</b><small>Room ${R.room_no} · ${ROOMS[OL.rtype].name} · ${MODES[R.mode]}</small></div><button class="cb gold" id="onPay">i</button></div>
+  <div class="seats" id="onSeats"></div>
+  <div class="modeBox" id="onMode"></div>
+  <div class="reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"><span>Scatters pay everyone in the room!</span></div></div>
+  <div class="chat"><div class="chatIco"><svg viewBox="0 0 24 20"><path d="M3 2h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff"/></svg>Room</div><div id="onLog" class="chatLog"></div></div>
+  <div class="bottom"><div class="mid" style="grid-column:1/3"><div class="bal"><img src="assets/ic-coins.webp" alt="" style="width:34px"><b id="onBal">0</b></div><div class="betRow"><button class="cb" id="onDown">−</button><div class="betMid"><small>TOTAL BET</small><b id="onBet">0</b><small>10 lines</small></div><button class="cb" id="onUp">+</button></div></div><button class="spin" id="onSpin">SPIN<small>hold = auto</small></button></div>`;
+  ov.querySelector('#onBack').onclick=leaveOnline;
+  ov.querySelector('#onPay').onclick=onlinePay;
+  ov.querySelector('#onDown').onclick=()=>{if(OL.bi>0){OL.bi--;onHud()}};
+  ov.querySelector('#onUp').onclick=()=>{if(OL.bi<9){OL.bi++;onHud()}};
+  const sp=ov.querySelector('#onSpin');let ht=null,held=false;
+  sp.addEventListener('pointerdown',()=>{if(OL.auto>0){OL.auto=0;onHud();return}held=false;ht=setTimeout(()=>{held=true;OL.auto=25;onHud();onSpin()},600)});
+  sp.addEventListener('pointerup',()=>{if(ht){clearTimeout(ht);ht=null;if(!held)onSpin()}});
+  sp.addEventListener('contextmenu',e=>e.preventDefault());
+  onLog('You joined <b>Room '+R.room_no+'</b>. Scatters pay everyone at the table.');
+  onHud();onMode();
+}
+function onHud(){
+  if(!$('on'))return;
+  $('onBal').textContent=fmt(OL.chips);$('onBet').textContent=OL.free>0?'FREE':short(OL.bets[OL.bi]);
+  const sp=$('onSpin');sp.classList.toggle('auto',OL.auto>0);sp.disabled=OL.busy&&OL.auto===0;
+  sp.innerHTML=OL.auto>0?'STOP<small>auto '+OL.auto+'</small>':OL.free>0?'FREE<small>'+OL.free+' left</small>':'SPIN<small>hold = auto</small>';
+}
+function onMode(){
+  const s=OL.room.state,m=OL.room.mode,el=$('onMode');if(!el)return;
+  if(m==='team')el.innerHTML=`<b>TEAM METER</b><div class="mBar"><i style="width:${Math.min(100,s.meter/s.target*100)}%"></i><span>${s.meter} / ${s.target} scatters</span></div><small>Fill it together: everyone who played in the last 2 minutes gets 10 free spins.</small>`;
+  else if(m==='pool')el.innerHTML=`<b>JACKPOT POOL · ${fmt(s.pool)}</b><div class="mBar"><i style="width:${Math.min(100,s.meter/s.target*100)}%"></i><span>${s.meter} / ${s.target} scatters</span></div><small>The scatter that fills the meter wins half the pool. The rest is shared by everyone who added scatters.</small>`;
+  else el.innerHTML=`<div class="bossRow">${bossSvg}<div><b>BOSS BATTLE${s.kills?' · '+s.kills+' down':''}</b><div class="mBar hp"><i style="width:${s.hp/s.max*100}%"></i><span>${s.hp} / ${s.max} HP</span></div><small>Every scatter hits the boss. Big prize for the final blow, a share for every hit.</small></div></div>`;
+}
+async function refreshSeats(){
+  const {data}=await SB.from('lumora_seats').select('seat,player_id,won_today,lumora_players(name)').eq('room_id',OL.room.id);
+  const by={};(data||[]).forEach(r=>by[r.seat]=r);
+  const el=$('onSeats');if(!el)return;
+  el.innerHTML=[0,1,2,3,4].map(i=>{const r=by[i];if(!r)return `<button class="seat empty" data-inv="1"><div class="ring"><div class="face">+</div></div><small>Invite</small></button>`;
+    const nm=(r.lumora_players&&r.lumora_players.name)||'Player',mine=r.player_id===OL.meId;
+    return `<div class="seat ${mine?'me':''}" id="seat${i}"><div class="ring"><div class="face">${mine?faceHTML():`<b class="ini"></b>`}</div></div><small class="nm"></small></div>`}).join('');
+  [0,1,2,3,4].forEach(i=>{const r=by[i];if(!r)return;const el2=$('seat'+i);const nm=(r.lumora_players&&r.lumora_players.name)||'Player';el2.querySelector('.nm').textContent=r.player_id===OL.meId?short(r.won_today)+' today':nm;const ini=el2.querySelector('.ini');if(ini)ini.textContent=nm.slice(0,1).toUpperCase()});
+  el.onclick=e=>{if(e.target.closest('[data-inv]'))toast('Share your friend code '+(S.fcode||'')+' to invite friends')};
+}
+function onLog(h){const l=$('onLog');if(!l)return;const p=document.createElement('p');p.innerHTML=h;l.appendChild(p);while(l.children.length>30)l.firstChild.remove();l.scrollTop=l.scrollHeight}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function onRoomEvent(e){
+  const p=e.payload;
+  if(e.kind==='seats'){refreshSeats();return}
+  if(e.kind==='spin'){
+    if(p.state){OL.room.state=p.state;onMode()}
+    if(p.player===OL.meId)return;
+    const seatEl=$('seat'+p.seat);if(seatEl){seatEl.classList.remove('flash');void seatEl.offsetWidth;seatEl.classList.add('flash')}
+    if(p.share>0){OL.chips+=p.share;onHud();chime();coins(16);onLog('<b>'+esc(p.name)+'</b> hit '+p.scatters+' scatters: you get <b>+'+short(p.share)+'</b>!');toast('+'+short(p.share)+' from '+p.name+'\u2019s scatters')}
+    else if(p.win>=OL.bets[0]*20)onLog('<b>'+esc(p.name)+'</b> won '+short(p.win));
+    if(p.mode&&p.mode.event)modeEvent(p.mode,false);
+    if(p.mode&&p.mode.event||p.coinman){const me=await rpc('lumora_profile',{p_token:OL.tok});OL.chips=+me.chips;onHud()}
+  }
+}
+function modeEvent(m,mine){
+  if(m.event==='team_full'){OL.free+=10;onLog('<b>Team Meter full!</b> 10 free spins for the room.');fanfare();coins(30);toast('10 free spins!')}
+  if(m.event==='pool_won'){onLog('<b>'+esc(m.winner)+'</b> won the Jackpot Pool of '+short(m.amount)+'!');fanfare();coins(30)}
+  if(m.event==='boss_down'){onLog('<b>'+esc(m.winner)+'</b> defeated the boss! Rewards for every hit.');fanfare();coins(30)}
+  onHud();
+}
+function onlineAnimate(grid,quick){
+  return new Promise(res=>{let done=0;
+    [...$('onReels').querySelectorAll('.reel')].forEach((el,c)=>{
+      const strip=el.firstElementChild,N=12+c*4,col=[0,1,2].map(r=>grid[c*3+r]);
+      const syms=[...col,...Array.from({length:N},()=>Math.random()<.04?10:Math.floor(Math.random()*10)),...OL.grid[c]],n=syms.length;
+      strip.innerHTML=syms.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('');
+      const p0=-(n-3)/n*100,cell=100/n,dur=(quick?520:900)+c*(quick?120:250);
+      const an=strip.animate([{transform:`translateY(${p0}%)`,easing:'cubic-bezier(.5,0,.6,1)'},{transform:`translateY(${p0-cell*.28}%)`,offset:.07,easing:'cubic-bezier(.25,.1,.25,1)'},{transform:`translateY(${cell*.16}%)`,offset:.9,easing:'ease-in-out'},{transform:'translateY(0%)'}],{duration:dur,fill:'forwards'});
+      setTimeout(()=>strip.classList.add('blur'),dur*.1);setTimeout(()=>strip.classList.remove('blur'),dur*.78);
+      an.onfinish=()=>{an.cancel();strip.innerHTML=col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('');snd(150+c*40,.08,'square',.05);if(col.includes(10))snd(1047,.15,'triangle',.07);OL.grid[c]=col;if(++done===5)res()};
+    });
+  });
+}
+async function onSpin(){
+  if(OL.busy)return;const bet=OL.bets[OL.bi];
+  if(OL.free<=0&&OL.chips<bet){OL.auto=0;onHud();toast('Not enough chips for this bet');return}
+  OL.busy=true;onHud();$('onLines').innerHTML='';$('onWin').className='winBig';document.querySelectorAll('#onReels .cell.win').forEach(c=>c.classList.remove('win'));
+  if(OL.free<=0)OL.chips-=bet;onHud();snd(220,.12,'sawtooth',.03);
+  let r;
+  try{r=await rpc('lumora_spin',{p_token:OL.tok,p_bet:bet})}catch(e){OL.busy=false;OL.auto=0;const me=await rpc('lumora_profile',{p_token:OL.tok}).catch(()=>null);if(me)OL.chips=+me.chips;onHud();toast(e.message==='no_chips'?'Not enough chips':'Connection problem, try again');return}
+  await onlineAnimate(r.grid,OL.auto>0||r.free);
+  OL.chips=+r.chips;OL.free=r.free_spins;OL.room.state=r.state;onMode();
+  const cellAt2=(c,row)=>$('onReels').children[c].firstElementChild.children[row];
+  r.wins.forEach((w,i)=>{const ln=OLINES[w.line];for(let c=0;c<w.n;c++)cellAt2(c,ln[c]).classList.add('win');$('onLines').innerHTML+=`<polyline points="${ln.map((row,c)=>(c*100+50)+','+(row*100+50)).join(' ')}" fill="none" stroke="${LCOL[i%5]}" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`});
+  if(r.scatters>=3)r.grid.forEach((v,i)=>{if(v===10)cellAt2(Math.floor(i/3),i%3).classList.add('win')});
+  if(r.total>0){const wb=$('onWin');wb.className='winBig show '+(r.total>=bet*15?'huge':r.total>=bet*3?'mid':'');wb.innerHTML='<small>'+(r.scatter_prize?r.scatters+' SCATTERS':'WIN')+'</small><b>'+short(r.total)+'</b>';chime()}
+  $('onMsg').innerHTML=r.scatter_prize?`<b>+${short(r.scatter_prize)}</b><span>everyone else gets ${short(r.share)}</span>`:r.total>0?`<b>+${fmt(r.total)}</b>`:'<span>No win – spin again</span>';
+  if(r.scatter_prize){onLog('You hit <b>'+r.scatters+' scatters</b>: +'+short(r.scatter_prize)+' and the room gets '+short(r.share)+' each!');coins(24)}
+  if(r.mode&&r.mode.event){modeEvent(r.mode,true);if(r.mode.event!=='team_full')OL.free=r.free_spins}
+  if(r.coinman){await coinmanShow(r.coinman,OL.me)}
+  if(r.total>=bet*15&&!r.coinman)await bigWin(r.total,bet);
+  OL.busy=false;onHud();
+  if(OL.auto>0||OL.free>0){if(OL.auto>0)OL.auto--;onHud();if(OL.auto>0||OL.free>0)setTimeout(()=>{if($('on'))onSpin()},700)}
+}
+function coinmanShow(amount,who){
+  return new Promise(res=>{
+    const ov=document.createElement('div');ov.className='cmOv';
+    ov.innerHTML=`<div class="cmMan">${coinmanSvg}</div><h2>THE COINMAN!</h2><p>${esc(who)} landed 6 scatters. Everyone in the room gets</p><div class="big" id="cmAmt">0</div><button class="ok" id="cmOk">COLLECT</button>`;
+    document.body.appendChild(ov);fanfare();setTimeout(fanfare,1200);
+    const rain=setInterval(()=>coins(14),400);
+    const t0=performance.now(),D=4000;const st=t=>{const p=Math.min(1,(t-t0)/D);const e=ov.querySelector('#cmAmt');if(e)e.textContent=fmt(amount*(1-(1-p)**3));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st);
+    ov.querySelector('#cmOk').onclick=()=>{clearInterval(rain);ov.remove();onHud();res()};
+  });
+}
+function onlinePay(){
+  const lb=OL.bets[OL.bi]/10;const P=[[8,25,80],[9,30,100],[14,40,140],[17,50,170],[25,70,250],[35,100,350],[50,170,500],[85,250,850],[170,500,1700],[340,1000,3400]];
+  openOv(`<h2>Coinman's Fortune</h2><p>10 lines, left to right. Wild replaces everything except Scatter.</p><div class="pt">
+   <div>${svg(coinSc)}<div><b>Scatter (anywhere)</b><small>3 = 5x bet · 4 = 25x · 5 = 100x. Everyone else in the room gets 20% of it. 6 scatters bring the Coinman: everyone in the room wins ${short(2.5e9)} (Normal), ${short(5e10)} (VIP) or ${short(2.5e12)} (Ultra VIP). The Coinman visits Lumora at most once a day.</small></div></div>
+   ${[9,8,7,6,5,4,3,2,1,0].map(s=>`<div>${svg(OSYMS[s])}<div><b>${ONAMES[s]}</b><small>3x ${short(P[s][0]*lb)} · 4x ${short(P[s][1]*lb)} · 5x ${short(P[s][2]*lb)}</small></div></div>`).join('')}</div>`,'Close');
+}
+async function leaveOnline(){if(OL&&OL.busy)return;try{await rpc('lumora_leave',{p_token:OL.tok})}catch(e){}OL=null;$('on').remove()}
+
+/* ---------- spin ---------- */
+async function doSpin(){
+  if(busy)return;
+  const cm=isCandy(),free=fsLeft>0,bet=BETS[S.betIdx],nl=lines().length;
+  if(!free){
+    if(S.chips<bet){auto=0;hud();if(S.chips<BETS[0])rescue();else toast('Not enough chips for this bet');return}
+    S.chips-=bet;S.wagered=(S.wagered||0)+bet;
+  }else fsLeft--;
+  busy=true;clearWins();
+  if(cm){C.avgs[room]=C.avgs[room]?C.avgs[room]*.9+bet*.1:bet;C.pots[room]+=Math.round(bet*.03)}
+  hud();snd(220,.12,'sawtooth',.03);
+  setMsg(free?'<span>Free spin…</span>':'<span>Good luck!</span>');
+  const grid=cm?cSpinGrid():spinGrid(),res=cm?cEvaluate(grid,bet/nl):evaluate(grid,bet/nl),nk=cm?cKeys():0;
+  await animateReels(grid,auto>0||free);
+  if(nk)await placeKeys(nk);
+  const win=Math.round(res.total*(free?2:1));
+  if(free)fsWin+=win;
+  const shown=res.wins.slice();if(res.trail)shown.push({cells:res.trail,trail:true,n:res.trail.length,amt:0});
+  if(win>0)showWinBig(win,bet);if(win>=bet*100)S.stats.big=(S.stats.big||0)+1;
+  if(win>0||shown.length){credit(win);if(win>=bet*5)say('<b>You</b> won '+short(win)+'!');hud();showWins(shown.map(w=>w.trail?{...w,scatter:false,cells:w.cells}:w),win,free);if(win>=bet*15)await bigWin(win,bet);else if(win>0)chime()}
+  else setMsg('<span>No win – spin again</span>');
+  if(!free)await addXP(5+5*S.betIdx+(room==='u'?20:room==='v'?10:0));
+  if(res.jackpot){const p=C.pots[room];C.pots[room]=ROOMS[room].seed;credit(p);S.stats.pot=(S.stats.pot||0)+1;say('<b>You</b> hit the FACTORY POT: '+short(p)+'!');hud();fanfare();coins(70);await modal('FACTORY POT!',`<p>5 Factory Bosses on a line!</p><div class="big">+${fmt(p)}</div>`,'Collect')}
+  if(cm&&res.trail){await sleep(500);clearWins();await runTrail()}
+  if(cm&&C.keys>=KEY_NEED){C.keys-=KEY_NEED;hud();await modal('Vault Deal!','<p>You collected '+KEY_NEED+' keys. Time to crack some vaults.</p>','Start');await runVault()}
+  if(res.free){fsLeft+=res.free;fanfare();hud();await modal(res.free+' free spins!','<p>All wins during free spins are doubled.</p>','Start')}
+  else if(free&&fsLeft===0){await modal('Free spins over',`<div class="big">+${fmt(fsWin)}</div>`,'Continue');fsWin=0}
+  busy=false;save();hud();
+  if(fsLeft>0)setTimeout(doSpin,800);
+  else if(auto>0){auto--;hud();if(auto>0)setTimeout(doSpin,700)}
+}
+async function rescue(){S.chips+=25e3;save();hud();chime();await modal('Running low','<p>Here are <b>'+short(25e3)+'</b> free chips to keep playing.</p>','Thanks')}
+{
+  const sp=$('spinBtn');let ht=null,held=false;
+  sp.addEventListener('pointerdown',e=>{if(sp.disabled)return;held=false;if(auto>0){auto=0;hud();return}ht=setTimeout(()=>{held=true;auto=25;hud();doSpin()},600)});
+  sp.addEventListener('pointerup',()=>{if(ht){clearTimeout(ht);ht=null;if(!held&&auto===0)doSpin()}});
+  sp.addEventListener('pointerleave',()=>{if(ht&&!held){clearTimeout(ht);ht=null}});
+  sp.addEventListener('contextmenu',e=>e.preventDefault());
+  sp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doSpin()}});
+}
+$('betDown').onclick=()=>{if(S.betIdx>0){S.betIdx--;snd(440);hud();save()}};
+$('betUp').onclick=()=>{if(S.betIdx<maxBetIdx()){S.betIdx++;snd(660);hud();save()}};
+$('muteBtn').onclick=()=>{S.muted=!S.muted;muteIcon();save()};
+const freeChips=()=>{if(S.lastBonus+BONUS_MS>Date.now()){toast('Next free chips in '+Math.ceil((S.lastBonus+BONUS_MS-Date.now())/60e3)+' min');return}const amt=freeAmt();S.chips+=amt;S.lastBonus=Date.now();chime();coins(20);save();hud();toast('+'+short(amt)+' chips');say('<b>You</b> collected '+short(amt)+' free chips')};
+$('freeBtn').onclick=freeChips;$('addBtn').onclick=freeChips;
+$('seats').onclick=e=>{if(e.target.closest('[data-inv]'))toast('Invites work once rooms go online')};
+$('menuBtn').onclick=()=>{
+  openOv(`<h2>Menu</h2><div class="menuL"><button class="cb gold" id="mLobby">Back to lobby</button><button class="cb" id="mPay">Paytable &amp; rules</button><button class="cb" id="mMax">Max bet</button><button class="cb" id="mProf">My profile</button><button class="cb" id="mHelp">Help center</button><button class="cb" id="mSnd">Sound: ${S.muted?'off':'on'}</button></div><button class="ok" id="ovOk">Close</button>`);
+  $('ovOk').onclick=closeOv;
+  $('mLobby').onclick=()=>{closeOv();toLobby()};
+  $('mPay').onclick=()=>{closeOv();showPay()};
+  $('mMax').onclick=()=>{let i=maxBetIdx();while(i>0&&BETS[i]>S.chips)i--;S.betIdx=i;snd(880);hud();save();closeOv()};
+  $('mProf').onclick=()=>{closeOv();openProfile()};
+  $('mHelp').onclick=()=>{closeOv();openHelp()};
+  $('mSnd').onclick=()=>{S.muted=!S.muted;muteIcon();save();$('mSnd').textContent='Sound: '+(S.muted?'off':'on')};
+};
+$('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);S.photo=c.toDataURL('image/jpeg',.8);save();seats();$('lFace').innerHTML=faceHTML();URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);e.target.value=''};
+let idleT=null;const idle=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(!$('game').classList.contains('hidden')&&$('ov').classList.contains('hidden')&&!busy&&auto===0)modal('Still there?','<p>Your seat is waiting. Spin to keep playing.</p>','I\u2019m here')},5*60e3)};
+['pointerdown','keydown'].forEach(t=>addEventListener(t,idle,true));
+$('trailBtn').onclick=()=>{
+  const avg=Math.max(BETS[0],Math.round(C.avgs[room]||BETS[S.betIdx]));
+  const cells=BOARD.map((f,i)=>{const [r,c]=bPos(i);return `<div class="bf ${f==='S'?'s':f==='X'?'x':''} ${i===C.pos?'here':''}" style="grid-row:${r+1};grid-column:${c+1}">${fieldLabel(f,avg)}</div>`}).join('');
+  openOv(`<h2>Candy Trail</h2><div class="board">${cells}<div class="bcenter"><p>Lap ${C.laps}</p><p>3 or more Trail symbols anywhere let you roll and move. Prizes are based on your average bet.</p><button class="ok" id="ovOk">Close</button></div></div>`,true);
+  $('ovOk').onclick=closeOv;
+};
+function showPay(){
+  const m=M[mi],nl=lines().length,lb=BETS[S.betIdx]/nl;
+  if(m.special){
+    const rows=[7,6,5,4,3,2,1,0].map(s=>`<div>${svg(m.syms[s])}<div><b>${m.names[s]}</b><small>3x ${short(CPAY[s][3]*lb)} · 4x ${short(CPAY[s][4]*lb)} · 5x ${s===C_BOSS?'FACTORY POT':short(CPAY[s][5]*lb)}</small></div></div>`).join('');
+    modal('Paytable',`<p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins pay left to right on 9 lines. Wild replaces every symbol except Trail.</p><div class="pt">
+      <div>${svg('@boss')}<div><b>Factory Pot</b><small>5 Factory Bosses on a line win the whole pot. The pot grows with every spin.</small></div></div>
+      <div>${svg('@trail')}<div><b>Candy Trail</b><small>3+ Trail symbols anywhere: roll the die and move. Star fields pay 3x the star prize; passing START pays a lap bonus.</small></div></div>
+      <div>${svg('@key')}<div><b>Vault Deal</b><small>Keys can appear on any symbol. Collect ${KEY_NEED} to play: keep one of 16 vaults, open the others in 4 rounds, and take the keeper's offer or play on.</small></div></div>
+      ${rows}</div>`,'Close');
+    return;
+  }
+  const rows=[6,5,4,3,2,1,0].map(s=>`<div>${svg(m.syms[s])}<div><b>${m.names[s]}</b><small>3x ${short(PAY[s][3]*lb)} · 4x ${short(PAY[s][4]*lb)} · 5x ${short(PAY[s][5]*lb)}</small></div></div>`).join('');
+  modal('Paytable',`<p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins pay left to right on 20 lines. Wild replaces every symbol except Bonus.</p><div class="pt"><div>${svg(scatter)}<div><b>Bonus</b><small>3, 4 or 5 anywhere: 10, 15 or 20 free spins (wins x2) plus 2x, 10x or 50x your bet</small></div></div>${rows}</div>`,'Close');
+}
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('game').classList.contains('hidden')&&$('ov').classList.contains('hidden')){e.preventDefault();if(!$('spinBtn').disabled)doSpin()}});
+
+/* ---------- start ---------- */
+const LOADS=['lumora-logo','load-bg','lobby-bg','card-candy','banner','ic-slot','ic-gift','ic-chest','ic-friends','ic-trophy','ic-heart','ic-coins','ic-star','ic-ring',...IMGS];
+const loaded=new Promise(res=>{let n=0;const t0=Date.now();const step=()=>{n++;const p=n/LOADS.length;$('ldBar').style.width=Math.round(p*100)+'%';if(n===LOADS.length)setTimeout(res,Math.max(300,1400-(Date.now()-t0)))};LOADS.forEach(k=>{const i=new Image();i.onload=i.onerror=step;i.src='assets/'+k+'.webp'})});
+const TIPS=['Shuffling the chips…','Polishing the reels…','Lighting the chandeliers…','Counting the jackpot…'];let ti=0;const tipT=setInterval(()=>{$('ldTxt').textContent=TIPS[ti++%TIPS.length]},700);
+async function start(d){
+  await loaded;clearInterval(tipT);$('load').classList.add('done');setTimeout(()=>$('load').remove(),700);
+  try{const t=JSON.parse(localStorage.getItem(KEY)||'{}');if(t.breakUntil&&t.breakUntil>Date.now()){S.breakUntil=t.breakUntil;breakScreen();return}}catch(e){}
+  let L=null;
+  if(d&&typeof d.chips==='number')L=d;
+  else{try{const t=localStorage.getItem(KEY);if(t)L=JSON.parse(t)}catch(e){}}
+  if(L){Object.assign(S,L);S.econ=L.econ}
+  S.c=Object.assign({keys:0,pos:0,laps:0,avg:0},S.c||{});C=S.c;
+  if(!(S.econ>=2)){S.chips*=F;S.econ=3;save()}
+  C.pots=C.pots||{n:ROOMS.n.seed,v:ROOMS.v.seed,u:Math.max(ROOMS.u.seed,C.pot||0)};C.avgs=C.avgs||{n:0,v:0,u:C.avg||0};S.stats=S.stats||{};S.econ=3;
+  window.claude?.hot?.snapshot?.(()=>S);
+  muteIcon();lobby();hud();
+  if(!S.gift100B){S.gift100B=1;S.chips+=100e9;save();hud();fanfare();coins(60);await modal('Gift','<p>Test chips added</p><div class="big">+100B</div>','Collect')}
+  setInterval(()=>{if(!$('lobby').classList.contains('hidden'))bonusTick();else hud()},15000);setInterval(()=>{if(!$('lobby').classList.contains('hidden'))bonusTick()},1000);
+  const now=new Date(),today=dstr(now),y=new Date(now);y.setDate(y.getDate()-1);
+  if(S.lastDaily!==today){
+    S.streak=S.lastDaily===dstr(y)?S.streak+1:1;
+    S.lastDaily=today;save();await runDaily();
+  }
+  if(S.lastWheel!==today)await runWheel();
+  hud();lobby();
+
+}
+const h=window.claude?.hot;
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
