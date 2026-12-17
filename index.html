@@ -267,6 +267,14 @@ button:disabled{opacity:.45;cursor:default}
 .stage .seat.empty .invT small{display:block!important}
 .stage .invT small{background:none!important;border:0!important;padding:0!important;font-weight:400!important;color:#fff!important;font-family:Georgia,"Times New Roman",serif!important;font-size:3cqw!important;margin:0!important;position:static!important;max-width:none!important}
 .onl>.stage{width:min(100vw,calc(100dvh*898/1752))!important;height:min(100dvh,calc(100vw*1752/898))!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;flex:none!important}
+
+/* ===== phone format on wide screens ===== */
+@media (min-width:600px){
+  html{height:100%;background:#0b0f1e radial-gradient(circle at 50% 30%,#1d2a5a,#06081a 70%) fixed}
+  body{width:430px;height:min(100dvh,932px);margin:calc((100dvh - min(100dvh,932px))/2) auto 0!important;position:relative;overflow:hidden!important;transform:translateZ(0);border-radius:28px;box-shadow:0 0 0 10px #111,0 0 0 12px #3a3a3a,0 30px 80px #000c;overflow-y:auto!important}
+}
+.onl{container-type:size}
+.onl>.stage{width:min(100cqw,calc(100cqh*898/1752))!important;height:min(100cqh,calc(100cqw*1752/898))!important}
 </style>
 </head>
 <body>
