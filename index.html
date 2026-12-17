@@ -94,6 +94,35 @@ button:disabled{opacity:.45;cursor:default}
 .cpSeg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #ffd23d;border-radius:999px;overflow:hidden}
 .cpSeg button{padding:6px 0;background:#041a1f;color:#fff;font-weight:800;font-size:13px}
 .cpSeg button.on{background:linear-gradient(#1f8f9c,#0e5a64)}
+
+/* plaque (image) */
+.jpPlaque2{position:relative;align-self:center;width:min(88%,420px);margin:0 auto -10px;z-index:3;filter:drop-shadow(0 10px 14px #0009)}
+.jpImg{width:100%;display:block}
+.jpPlaque2 b{position:absolute;left:10%;right:8%;top:38%;bottom:22%;display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(24px,8.6vw,38px);letter-spacing:.01em;background:linear-gradient(#fff6cf,#ffd56a 45%,#d49a2a 70%,#fff0b0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #3a2200) drop-shadow(0 0 6px #ffd23d66)}
+.jpPlaque2.bump b{animation:jpBump .5s ease}
+@keyframes jpBump{40%{transform:scale(1.07)}}
+.jpShine{position:absolute;left:10%;right:8%;top:36%;bottom:20%;border-radius:10px;overflow:hidden;pointer-events:none}
+.jpShine::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,#ffffff40,transparent);animation:jpSweep 3.6s ease-in-out infinite}
+@keyframes jpSweep{0%{left:-40%}55%,100%{left:120%}}
+.jpPlaque2 .jpFl{position:absolute;bottom:-4px;width:30%;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 4px #0008);animation:flSway 4s ease-in-out infinite;transform-origin:50% 100%}
+.jpPlaque2 .jpFl.l{left:-12%}.jpPlaque2 .jpFl.r{right:-12%;animation-name:flSwayR}
+@keyframes flSway{50%{transform:rotate(-3deg)}}
+@keyframes flSwayR{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) rotate(-3deg)}}
+/* floating sparkles */
+.spk{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;max-width:none!important;width:auto!important;margin:0!important}
+.spk i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:radial-gradient(#fff,#ffe27a 40%,transparent 70%);opacity:0;animation:spkUp 7s linear infinite}
+@keyframes spkUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}80%{opacity:.6}100%{transform:translateY(-95vh) translateX(20px) scale(1.1);opacity:0}}
+.onl>*:not(.spk){position:relative;z-index:1}
+/* spin button breathing + press */
+.bottom .spin{animation:spinBreath 2.4s ease-in-out infinite}
+.bottom .spin:active{transform:translateY(3px) scale(.97)}
+@keyframes spinBreath{50%{box-shadow:0 5px 0 #04412f,0 0 0 2px #0a6347,0 0 22px #3fe0a8aa,0 10px 18px #0007}}
+/* seats gentle float, gold ring shimmer */
+.onl .seat .ring{animation:seatBob 5s ease-in-out infinite}
+.onl .seat:nth-child(2) .ring{animation-delay:-1s}.onl .seat:nth-child(3) .ring{animation-delay:-2s}.onl .seat:nth-child(4) .ring{animation-delay:-3s}.onl .seat:nth-child(5) .ring{animation-delay:-4s}
+@keyframes seatBob{50%{transform:translateY(-3px)}}
+.plus{animation:plusPulse 2s ease-in-out infinite}
+@keyframes plusPulse{50%{transform:scale(1.1);box-shadow:0 2px 0 #6a4300,0 0 10px #ffd23d}}
 </style>
 </head>
 <body>
@@ -1329,7 +1358,7 @@ function renderOnline(){
   ov.innerHTML=`<div class="onTop"><div class="onMenuW"><button class="onMenuB" id="onMenu" aria-label="Menu" aria-expanded="false">☰<i id="frDot" class="dot2 hidden"></i></button>
    <div class="onMenu hidden" id="onMenuL"><button id="onBack"><b class="iIc">‹</b>Leave room</button><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div>
    <div class="seats" id="onSeats"></div><button class="onShop" id="onShop"><svg viewBox="0 0 24 24" width="22"><path d="M2 3h3l2.6 11.2a2 2 0 0 0 2 1.5h8.2a2 2 0 0 0 1.9-1.4L22 7H6" fill="none" stroke="#ffd23d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="20" r="1.8" fill="#ffd23d"/><circle cx="18" cy="20" r="1.8" fill="#ffd23d"/></svg>Shop</button></div>
-  <div class="onGap"></div><div class="jpPlaque"><img class="jpFl l" src="assets/sp-flower.webp" alt=""><img class="jpFl r" src="assets/sp-flower.webp" alt=""><div class="jpTab">JACKPOT</div><div class="jpIn"><b id="onJp">–</b></div></div>
+  <div class="onGap"></div><div class="jpPlaque2"><img class="jpImg" src="assets/sp-plaque.webp" alt="Jackpot"><b id="onJp">–</b><i class="jpShine"></i><img class="jpFl l" src="assets/sp-flower.webp" alt=""><img class="jpFl r" src="assets/sp-flower.webp" alt=""></div><div class="spk" aria-hidden="true"><i style="left:0%;animation-delay:0.0s;animation-duration:6s"></i><i style="left:37%;animation-delay:0.7s;animation-duration:7s"></i><i style="left:74%;animation-delay:1.4s;animation-duration:8s"></i><i style="left:11%;animation-delay:2.1s;animation-duration:9s"></i><i style="left:48%;animation-delay:2.8s;animation-duration:10s"></i><i style="left:85%;animation-delay:3.5s;animation-duration:6s"></i><i style="left:22%;animation-delay:4.2s;animation-duration:7s"></i><i style="left:59%;animation-delay:4.9s;animation-duration:8s"></i><i style="left:96%;animation-delay:5.6s;animation-duration:9s"></i><i style="left:33%;animation-delay:0.3s;animation-duration:10s"></i><i style="left:70%;animation-delay:1.0s;animation-duration:6s"></i><i style="left:7%;animation-delay:1.7s;animation-duration:7s"></i><i style="left:44%;animation-delay:2.4s;animation-duration:8s"></i><i style="left:81%;animation-delay:3.1s;animation-duration:9s"></i></div>
   <div class="modeBox" id="onMode"></div>
   <div class="reelWrap"><div class="reels" id="onReels">${OL.grid.map(col=>`<div class="reel"><div class="strip">${col.map(v=>`<div class="cell">${svg(OSYMS[v])}</div>`).join('')}</div></div>`).join('')}<svg class="lines" id="onLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="onWin"></div></div><div class="msg" id="onMsg"><span>Scatters pay everyone in the room!</span></div></div>
   <div class="onGap2"></div><div class="chatBar" id="chatBar"><b class="slotTag">Slot</b><span id="chatLast">Tap here to chat</span><small>Tap here to chat</small></div>
@@ -1367,8 +1396,12 @@ function onHud(){
   const sp=$('onSpin');sp.classList.toggle('auto',OL.auto>0);sp.disabled=OL.busy&&OL.auto===0;
   sp.innerHTML=OL.auto>0?'STOP<small>auto · '+(OL.autoN||0)+'</small>':OL.free>0?'FREE<small>'+OL.free+' left</small>':'SPIN<small>hold = auto</small>';
 }
+let jpCur=0,jpRaf=0;
+function jpTo(v){const el=$('onJp');if(!el)return;if(!jpCur){jpCur=v;el.textContent=fmt(v);return}const a=jpCur,t0=performance.now(),D=900;cancelAnimationFrame(jpRaf);
+  if(v>a){el.parentNode.classList.remove('bump');void el.offsetWidth;el.parentNode.classList.add('bump')}
+  const st=t=>{const p=Math.min(1,(t-t0)/D),e=1-(1-p)**3;el.textContent=fmt(a+(v-a)*e);if(p<1)jpRaf=requestAnimationFrame(st);else jpCur=v};jpRaf=requestAnimationFrame(st)}
 function onMode(){
-  const s=OL.room.state||{},m=OL.room.mode,el=$('onMode');if($('onJp'))$('onJp').textContent=fmt(+s.jp||({n:1e7,v:2.5e8,u:5e9})[OL.rtype]);if(!el)return;
+  const s=OL.room.state||{},m=OL.room.mode,el=$('onMode');if($('onJp'))jpTo(+s.jp||({n:1e7,v:2.5e8,u:5e9})[OL.rtype]);if(!el)return;
   if(!MODES[m]){el.style.display='none';return}el.style.display='';
   if(m==='team')el.innerHTML=`<b>TEAM METER</b><div class="mBar"><i style="width:${Math.min(100,s.meter/s.target*100)}%"></i><span>${s.meter} / ${s.target} scatters</span></div><small>Fill it together: everyone who played in the last 2 minutes gets 10 free spins.</small>`;
   else if(m==='pool')el.innerHTML=`<b>JACKPOT POOL · ${fmt(s.pool)}</b><div class="mBar"><i style="width:${Math.min(100,s.meter/s.target*100)}%"></i><span>${s.meter} / ${s.target} scatters</span></div><small>The scatter that fills the meter wins half the pool. The rest is shared by everyone who added scatters.</small>`;
