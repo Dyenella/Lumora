@@ -352,6 +352,21 @@ button:disabled{opacity:.45;cursor:default}
 .box.rp .room.locked b::after{content:""!important;display:inline-block;width:18px;height:20px;margin-left:8px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 20'%3E%3Crect x='2' y='8' width='14' height='11' rx='2.5' fill='%23e3b85a'/%3E%3Cpath d='M5 8V6a4 4 0 0 1 8 0v2' fill='none' stroke='%23e3b85a' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat}
 .box.rp .room:active{transform:scale(.98)}
 .box.rp #ovOk{background:radial-gradient(ellipse at 50% 25%,#fff6cf,#f0cf6a 40%,#c08a2a 80%)!important;color:#2a1600!important;font-family:Georgia,serif!important;font-weight:700!important;border:2px solid #fff0b0!important;box-shadow:0 4px 0 #5a3a08,0 8px 16px #0008!important;padding:8px 34px!important}
+
+/* room picker = user mockup */
+.box.rp2box{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:min(94vw,440px)!important;max-width:none!important;overflow:visible!important;max-height:none!important}
+@media (min-width:600px){.box.rp2box{width:400px!important}}
+.rp2{position:relative;container-type:inline-size;filter:drop-shadow(0 20px 40px #000c)}
+.rpImg{width:100%;display:block}
+.rp2>:not(.rpImg){position:absolute}
+.rpTitle{display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:9cqw;line-height:1;white-space:nowrap;background:linear-gradient(#fff6dc,#ecd08f 45%,#b98a3c 80%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .4cqw 0 #000)}
+.rpX,.rpRow,.rpClose{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;cursor:pointer}
+.rpX,.rpClose{border-radius:999px}.rpRow{border-radius:3cqw}
+.rpRow:active,.rpClose:active,.rpX:active{background:#ffffff14!important}
+.rpL3{display:flex;align-items:center;font-family:Nunito,system-ui,sans-serif;font-weight:600;font-size:4.4cqw;color:#e8e1d2;white-space:nowrap;pointer-events:none}
+.rpRow.locked+.rpL3{color:#cfc8ba}
+.rpIc{display:grid;place-items:center;pointer-events:none}
+.rpIc svg{height:62%;width:auto;filter:drop-shadow(0 .4cqw .6cqw #000a)}
 </style>
 </head>
 <body>
@@ -1366,11 +1381,16 @@ function runVault(){
 
 /* ---------- rooms & membership ---------- */
 function roomPick(i){
-  const m=M[i];
-  openOv(`<h2>${m.name}</h2><p>Choose your room</p><div class="rooms">${['n','v','u'].map(k=>{const R=ROOMS[k],ok=canRoom(k);return `<button class="room r-${k} ${ok?'':'locked'}" data-k="${k}"><b>${R.name}</b><span>${short(R.bets[0])} – ${short(R.bets[9])}</span><small>${ok?'Pot from '+short(R.seed):'Members only'}</small></button>`}).join('')}</div><button class="ok alt" id="ovOk">Close</button>`);
-  box.classList.add('rp');
-  $('ovOk').onclick=closeOv;
-  box.querySelector('.rooms').onclick=e=>{const b=e.target.closest('.room');if(!b)return;const k=b.dataset.k;if(!canRoom(k)){closeOv();memberModal(k);return}closeOv();if(m.special==='online')openOnline(i,k);else openMachine(i,k)};
+  const m=M[i],RP={n:['left:3.945%;top:20.983%;width:91.898%;height:19.567%','left:38.060%;top:33.306%;width:36.567%;height:3.580%','left:85.821%;top:27.477%;width:7.463%;height:6.661%'],v:['left:3.945%;top:42.881%;width:91.898%;height:19.151%','left:38.060%;top:54.954%;width:36.567%;height:3.747%','left:85.821%;top:49.126%;width:7.463%;height:6.661%'],u:['left:3.945%;top:64.530%;width:91.898%;height:18.984%','left:38.060%;top:76.603%;width:36.567%;height:3.747%','left:85.821%;top:70.774%;width:7.463%;height:6.661%']};
+  const lock='<svg viewBox="0 0 24 28"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c0"/><stop offset=".5" stop-color="#e0b45a"/><stop offset="1" stop-color="#9c6a1c"/></linearGradient></defs><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="url(#lg)" stroke-width="3"/><rect x="2" y="12" width="20" height="15" rx="3" fill="url(#lg)"/><circle cx="12" cy="18.5" r="2.2" fill="#3a2a10"/><rect x="11" y="19" width="2" height="4" rx="1" fill="#3a2a10"/></svg>';
+  const arrow='<svg viewBox="0 0 20 32"><path d="M4 3l12 13L4 29" fill="none" stroke="#e7c47a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  openOv(`<div class="rp2"><img class="rpImg" src="assets/rp-panel.webp" alt=""><b class="rpTitle" style="left:13.006%;top:3.747%;width:74.094%;height:8.493%">${m.name}</b>
+    <button class="rpX" id="rpX" aria-label="Close" style="left:90.085%;top:2.082%;width:6.823%;height:5.329%"></button>
+    ${['n','v','u'].map(k=>{const R=ROOMS[k],ok=canRoom(k),p=RP[k];return `<button class="rpRow room ${ok?'':'locked'}" data-k="${k}" aria-label="${R.name}" style="${p[0]}"></button><span class="rpL3" style="${p[1]}">${ok?'Pot from '+short(R.seed):'Members only'}</span><i class="rpIc" style="${p[2]}">${ok?arrow:lock}</i>`}).join('')}
+    <button class="rpClose" id="ovOk" aria-label="Close" style="left:30.917%;top:88.260%;width:38.060%;height:7.494%"></button></div>`);
+  box.classList.add('rp2box');
+  $('ovOk').onclick=closeOv;$('rpX').onclick=closeOv;
+  box.querySelector('.rp2').onclick=e=>{const b=e.target.closest('.rpRow');if(!b)return;const k=b.dataset.k;if(!canRoom(k)){closeOv();memberModal(k);return}closeOv();if(m.special==='online')openOnline(i,k);else openMachine(i,k)};
 }
 function memberModal(want){
   openOv(`<h2>Membership</h2><p>VIP and Ultra VIP rooms are for members.</p><div class="plans">
