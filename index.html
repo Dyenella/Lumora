@@ -487,6 +487,7 @@ button:disabled{opacity:.45;cursor:default}
 .pfBar{border-radius:99px;overflow:hidden}.pfBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(#ffe9a6,#d59a2e 60%,#a8711b);box-shadow:0 0 1.5cqw #ffcf5a99}
 .pfStat{display:grid;place-items:center;cursor:pointer;font:800 6cqw Nunito,sans-serif;color:#3a2408;text-shadow:0 .2cqw 0 #fff5}
 .pfHe,.pfCode{display:flex;align-items:center;font:700 3.7cqw Nunito,sans-serif;color:#f8ecd2}
+.chatIn{position:absolute;inset:8% 2% 8% 12%;width:auto;border:0;border-radius:99px;background:#140a18;color:#fff;font:700 3.4cqw Nunito,sans-serif;padding:0 3cqw;outline:1.5px solid #d9b25c;z-index:3}#game:not(.staged) .chatIn{position:relative;inset:auto;width:100%;font-size:14px;padding:6px 10px}
 .shH{font:700 18px Georgia,serif!important;color:#e7c47a;margin:14px 2px 6px!important}
 .mems{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mem{display:grid;gap:4px;padding:10px;border-radius:16px;border:1.5px solid #d9b25c;text-align:center}.mem.v{background:linear-gradient(135deg,#2a2c7a,#0d0f30)}.mem.u{background:linear-gradient(135deg,#5a4520,#1b140a)}
@@ -529,13 +530,13 @@ body[data-rad="1"] #lobby .lstage .prof,body[data-rad="2"] #lobby .lstage .prof,
 #game.staged #msg,#game.staged #fsBar{display:grid!important;place-items:center;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font:italic 700 4.2cqw Georgia,serif;color:#ffe9a8;white-space:nowrap;overflow:hidden}
 #game.staged #fsBar.hidden{display:none!important}#game.staged #fsBar:not(.hidden)+*{}
 #game.staged #msg span,#game.staged #msg b{font:inherit;color:inherit}
-#game.staged #chatLog{display:flex;align-items:center;font:3.6cqw Georgia,serif;color:#fff;overflow:hidden;white-space:nowrap;max-height:none!important}
+#game.staged #chatLog{display:flex;align-items:center;font:700 3.4cqw Nunito,sans-serif;cursor:text;color:#fff;overflow:hidden;white-space:nowrap;max-height:none!important}
 #game.staged #chatLog p{display:none;margin:0;overflow:hidden;text-overflow:ellipsis}#game.staged #chatLog p:last-child{display:block}
 #game.staged #meFace{border-radius:50%;overflow:hidden;display:grid;place-items:center}
 #game.staged #meFace img,#game.staged #meFace svg{width:100%;height:100%;object-fit:cover}
 #game.staged #lvlStar{background:none!important;display:grid;place-items:center;font:700 2.6cqw Georgia,serif!important;color:#3a2200!important;width:auto!important;height:auto!important;clip-path:none!important;text-shadow:none!important}
-#game.staged #balTxt,#game.staged #betTxt{display:flex;align-items:center;justify-content:center;font:700 5.4cqw Georgia,"Times New Roman",serif;color:#f6dc98;text-shadow:0 .3cqw 0 #000;white-space:nowrap}
-#game.staged #betTxt{font-size:5cqw}
+#game.staged #balTxt,#game.staged #betTxt{display:flex;align-items:center;justify-content:center;font:800 4.4cqw Nunito,sans-serif;overflow:hidden;color:#f6dc98;text-shadow:0 .3cqw 0 #000;white-space:nowrap}
+#game.staged #betTxt{font-size:4.2cqw}
 #game.staged #spinBtn{background:transparent!important;border:0!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;animation:none!important;border-radius:999px!important;width:auto!important}
 #game.staged #spinBtn small{color:transparent!important}
 #game.staged #spinBtn:active{background:radial-gradient(#ffffff40,transparent 70%)!important}
@@ -1329,7 +1330,7 @@ function hud(){
   $('lvlTxt').textContent='Level '+S.level;
   $('xpBar').style.width=xpPct()+'%';document.querySelectorAll('.xpRing').forEach(r=>r.style.setProperty('--p',xpPct()+'%'));
   if(S.betIdx>maxBetIdx())S.betIdx=maxBetIdx();
-  $('balTxt').textContent=$('game').classList.contains('staged')?fmt(S.chips):short(S.chips);
+  $('balTxt').textContent=$('game').classList.contains('staged')?fmt(S.chips):short(S.chips);if($('game').classList.contains('staged'))requestAnimationFrame(()=>{fitOne($('balTxt'));fitOne($('betTxt'))});
   $('lvlStar').textContent=S.level;if($('lStar'))$('lStar').textContent=S.level;
   $('wonTxt').textContent=short(today().won);
   $('betTxt').textContent=short(BETS[S.betIdx]);
@@ -1560,6 +1561,12 @@ radPaint();
 ['chipTxt','bonusBtn','promoBtn'].forEach(id=>{const el=$(id);if(!el)return;const go=()=>requestAnimationFrame(()=>fitEl(el));new MutationObserver(go).observe(el,{childList:true,characterData:true,subtree:true});addEventListener('resize',go);setTimeout(go,60);document.fonts&&document.fonts.ready.then(go)})})();
 
 $('nTrophy').onclick=()=>openCollections();
+
+/* typable chat in local rooms */
+$('chatLog').addEventListener('click',()=>{const l=$('chatLog');if(l.querySelector('input'))return;const inp=document.createElement('input');inp.className='chatIn';inp.maxLength=80;inp.placeholder='Say something…';inp.setAttribute('enterkeyhint','send');l.appendChild(inp);inp.focus();
+  let fin=false;const done=send=>{if(fin)return;fin=true;const v=inp.value.trim();inp.remove();if(send&&v)say('<b>You:</b> '+esc(v))};
+  ['keyup','keypress'].forEach(t=>inp.addEventListener(t,e=>e.stopPropagation()));
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape')done(false)});inp.addEventListener('blur',()=>done(true))});
 /* ===== Lobby offers carousel ===== */
 (function(){const bot=document.querySelector('.lsBot');if(!bot)return;const pb=$('promoBtn');
   const car=document.createElement('div');car.className='lCar';car.innerHTML='<div class="lcTrack"></div><div class="lcDots"></div>';bot.appendChild(car);
@@ -2439,7 +2446,7 @@ function showPay(){
   const rows=E.pay.map((_,i)=>E.pay.length-1-i).map(s=>`<div>${svg(m.syms[s])}<div><b>${m.names[s]}</b><small>3x ${short(E.pay[s][3]*lb)} · 4x ${short(E.pay[s][4]*lb)} · 5x ${short(E.pay[s][5]*lb)}</small></div></div>`).join('');
   modal('Paytable',`<p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins pay left to right on 20 lines. Wild replaces every symbol except Bonus.</p><div class="pt"><div>${svg(scatter)}<div><b>Bonus</b><small>3, 4 or 5 anywhere: 10, 15 or 20 free spins (wins x2) plus 2x, 10x or 50x your bet</small></div></div>${rows}</div>`,'Close');
 }
-document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('game').classList.contains('hidden')&&$('ov').classList.contains('hidden')){e.preventDefault();if(!$('spinBtn').disabled)doSpin()}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!$('game').classList.contains('hidden')&&$('ov').classList.contains('hidden')){e.preventDefault();if(!$('spinBtn').disabled)doSpin()}});
 
 /* ---------- start ---------- */
 const LOADS=['lumora-logo','load-bg','lobby-bg','card-candy','banner','ic-slot','ic-gift','ic-chest','ic-friends','ic-trophy','ic-heart','ic-coins','ic-star','ic-ring',...IMGS];
