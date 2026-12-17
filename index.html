@@ -335,6 +335,23 @@ button:disabled{opacity:.45;cursor:default}
 .lstage .lpos:active{background:#ffffff14!important}
 #lobby.staged.hidden{display:none!important}
 .lstage #chipTxt{overflow:hidden;justify-content:flex-start}
+
+/* room picker – Lumora lobby style */
+.box.rp{background:linear-gradient(#1d1b28,#0b0a11)!important;border:3px solid #d9b25c!important;border-radius:26px!important;box-shadow:0 0 0 2px #5a3a08,0 24px 60px #000d!important;padding:22px 20px!important}
+.box.rp h2{font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;font-size:32px!important;background:linear-gradient(#fff6d6,#f0cf7a 45%,#c08a2a 80%);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 2px 0 #000)}
+.box.rp>p{font-family:Georgia,serif;color:#e8dcc0;margin:4px 0 14px!important;font-size:16px}
+.box.rp .room{border:2px solid #d9b25c!important;border-radius:18px!important;box-shadow:0 0 0 1px #5a3a08,0 8px 18px #000a,inset 0 1px 0 #ffffff22!important;padding:14px 18px!important;position:relative;overflow:hidden}
+.box.rp .room::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff14 50%,transparent 60%);pointer-events:none}
+.box.rp .r-n{background:linear-gradient(135deg,#22357a,#0d1840 70%)!important}
+.box.rp .r-v{background:linear-gradient(135deg,#43235c,#170b24 70%)!important}
+.box.rp .r-u{background:linear-gradient(135deg,#5a4520,#1b140a 70%)!important}
+.box.rp .room b{font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;font-size:26px!important;color:#f6dc98!important;text-shadow:0 2px 0 #000}
+.box.rp .room span{font-family:Georgia,serif;font-weight:700!important;color:#fff;font-size:17px!important}
+.box.rp .room small{font-family:Georgia,serif;color:#e2c98a!important;opacity:1!important;font-weight:400!important}
+.box.rp .room.locked{filter:none!important;opacity:.82}
+.box.rp .room.locked b::after{content:""!important;display:inline-block;width:18px;height:20px;margin-left:8px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 20'%3E%3Crect x='2' y='8' width='14' height='11' rx='2.5' fill='%23e3b85a'/%3E%3Cpath d='M5 8V6a4 4 0 0 1 8 0v2' fill='none' stroke='%23e3b85a' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.box.rp .room:active{transform:scale(.98)}
+.box.rp #ovOk{background:radial-gradient(ellipse at 50% 25%,#fff6cf,#f0cf6a 40%,#c08a2a 80%)!important;color:#2a1600!important;font-family:Georgia,serif!important;font-weight:700!important;border:2px solid #fff0b0!important;box-shadow:0 4px 0 #5a3a08,0 8px 16px #0008!important;padding:8px 34px!important}
 </style>
 </head>
 <body>
@@ -1351,6 +1368,7 @@ function runVault(){
 function roomPick(i){
   const m=M[i];
   openOv(`<h2>${m.name}</h2><p>Choose your room</p><div class="rooms">${['n','v','u'].map(k=>{const R=ROOMS[k],ok=canRoom(k);return `<button class="room r-${k} ${ok?'':'locked'}" data-k="${k}"><b>${R.name}</b><span>${short(R.bets[0])} – ${short(R.bets[9])}</span><small>${ok?'Pot from '+short(R.seed):'Members only'}</small></button>`}).join('')}</div><button class="ok alt" id="ovOk">Close</button>`);
+  box.classList.add('rp');
   $('ovOk').onclick=closeOv;
   box.querySelector('.rooms').onclick=e=>{const b=e.target.closest('.room');if(!b)return;const k=b.dataset.k;if(!canRoom(k)){closeOv();memberModal(k);return}closeOv();if(m.special==='online')openOnline(i,k);else openMachine(i,k)};
 }
