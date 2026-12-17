@@ -392,6 +392,8 @@ button:disabled{opacity:.45;cursor:default}
 .lstage #bonusBtn:disabled{background:radial-gradient(ellipse at 50% 30%,#f7e3ad,#d6aa55 55%,#9c6a1c)!important;border:.3cqw solid #fff0c0!important;box-shadow:inset 0 .4cqw .8cqw #0006!important;color:#2a1600!important;font:700 3.4cqw Georgia,serif!important;border-radius:2.2cqw!important;display:grid;place-items:center;letter-spacing:.02em}
 .lgearW{transform:scale(.72);transform-origin:center}
 .lstage .lpos,.lstage .lpos button,.lgear{min-height:0!important;min-width:0!important}
+.lstage #promoBtn{white-space:nowrap!important;line-height:1!important;display:grid!important;place-items:center!important;overflow:hidden}
+.lstage #promoBtn:disabled{opacity:1!important;font-size:3.8cqw!important;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -1182,7 +1184,7 @@ function lobby(){
 function bonusTick(){
   const left=S.lastBonus+BONUS_MS-Date.now(),amt=freeAmt(),b=$('bonusBtn'),p=$('promoBtn');
   if(left<=0){b.disabled=false;b.textContent='Collect';p.disabled=false;p.textContent='Collect '+short(amt)}
-  else{const h=Math.floor(left/3600e3),m=Math.floor(left/60e3)%60,s=Math.floor(left/1e3)%60,t=h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');b.disabled=true;b.textContent=t;p.disabled=true;p.textContent='Next in '+t}
+  else{const h=Math.floor(left/3600e3),m=Math.floor(left/60e3)%60,s=Math.floor(left/1e3)%60,t=h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');b.disabled=true;b.textContent=t;p.disabled=true;p.textContent=t}
 }
 const lobbyBonus=()=>{if(S.lastBonus+BONUS_MS>Date.now()){toast('Next free chips soon');return}const amt=freeAmt();S.chips+=amt;S.lastBonus=Date.now();chime();coins(30);save();hud();bonusTick();toast('+'+short(amt)+' chips')};
 $('bonusBtn').onclick=lobbyBonus;$('promoBtn').onclick=lobbyBonus;$('nBonus').onclick=()=>{if(S.lastWheel!==dstr(new Date()))runWheel().then(()=>{hud();lobby()});else lobbyBonus()};
