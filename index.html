@@ -1364,6 +1364,7 @@ html body .sr .sr-title{visibility:hidden}
 html body .sr .sr-menu .sr-btn img{height:clamp(32px,9cqw,42px)!important}
 html body .sr .sr-jp{width:min(90%,460px)!important}
 html body .sr .sr-play{justify-content:flex-start!important}
+html body #game.sr .sr-play{justify-content:center!important}
 html body .sr .sr-frame.reelWrap{box-sizing:border-box;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
 html body .onl .sr .sr-frame.reelWrap{padding:clamp(3px,1cqw,5px)!important;border-radius:clamp(10px,3cqw,18px)!important;background:url(assets/sp-wood.webp) center/180px auto!important;box-shadow:inset 0 0 0 2px #3a1f0a,0 10px 22px #000a!important}
 .sr[data-theme="cw"]{--reelBg1:#4a1030;--reelBg2:#2b0819}
@@ -1422,6 +1423,25 @@ html.lm-paused .amb *,html.lm-paused .amb{animation-play-state:paused!important}
 html.lm-calm .amb{display:none}
 html.lm-calm *,html.lm-calm *::before,html.lm-calm *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
 @media (prefers-reduced-motion:reduce){.amb{display:none}}
+
+/* new room themes (batch 1) */
+.ptTest{background:#3a2a05;border:1px solid #d8b25a;border-radius:10px;padding:6px 10px;color:#ffe7a8}
+.sr[data-theme="pl"]{--sr-bg:url(assets/pl-bg.webp);--reelBg1:#0b3f4a;--reelBg2:#06262e}
+.sr[data-theme="lf"]{--sr-bg:url(assets/lf-bg.webp);--reelBg1:#4a0f1c;--reelBg2:#2a0710}
+.sr[data-theme="aa"]{--sr-bg:url(assets/aa-bg.webp);--reelBg1:#14284f;--reelBg2:#0a1630}
+.flyIco{position:fixed;z-index:9999;pointer-events:none;object-fit:contain;filter:drop-shadow(0 0 10px #fff8d0) drop-shadow(0 3px 4px #0008)}
+@keyframes moGot{0%{scale:1}40%{scale:1.12;filter:drop-shadow(0 0 14px #ffe9a0)}100%{scale:1}}
+.gotShare{animation:moGot .6s var(--ease-out)}
+/* ambient: bubbles (pl), petals + lantern glow (lf), snow + aurora shimmer (aa) */
+@keyframes moRiseB{0%{translate:0 0;opacity:0}10%{opacity:.8}100%{translate:var(--dx,6px) -60cqh;opacity:0}}
+@keyframes moFallP{0%{translate:0 0;rotate:0deg;opacity:0}10%{opacity:.9}100%{translate:var(--dx,40px) 70cqh;rotate:300deg;opacity:0}}
+@keyframes moAur{0%,100%{opacity:.35;translate:0 0}50%{opacity:.75;translate:2% 0}}
+.amb .bub{width:1.4%;aspect-ratio:1;border-radius:50%;border:1px solid #e9fffbcc;background:radial-gradient(circle at 35% 30%,#ffffffaa,#ffffff10 60%);animation:moRiseB 11s linear infinite;opacity:0}
+.amb .pet{width:1.6%;aspect-ratio:1.4;border-radius:70% 10% 70% 10%;background:linear-gradient(135deg,#ffc6d9,#ff7fa6);animation:moFallP 13s linear infinite;opacity:0}
+.amb .snow{width:.8%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;animation:moFallP 15s linear infinite;opacity:0}
+.amb .lglow{width:22%;aspect-ratio:1;margin:-11% 0 0 -11%;border-radius:50%;background:radial-gradient(circle,#ffd27a88,#ff8a3d33 40%,#0000 70%);mix-blend-mode:screen;animation:moBreath 5s ease-in-out infinite}
+.amb .aur{left:0;right:0;top:0;height:15%;background:linear-gradient(100deg,#0000 10%,#5dffc455 35%,#b07cff44 55%,#0000 80%);mix-blend-mode:screen;filter:blur(6px);animation:moAur 9s ease-in-out infinite}
+.amb .rayU{left:30%;top:-2%;width:40%;height:30%;background:repeating-linear-gradient(100deg,#fff0 0 18px,#fffbe02a 24px,#fff0 34px);-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000);mix-blend-mode:screen;animation:moTwinkle 4s ease-in-out infinite}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
@@ -1484,6 +1504,31 @@ const M=[
   syms:[lemon,cherry,bell,bar('#2c7be5'),gem('#2fd27a'),seven('#ffd23d'),wildOf(cherry),scatter],
   names:['Lemon','Cherry','Bell','Bar','Green gem','Gold 7','Wild','Bonus']}
 ];
+
+/* ===== New rooms (batch 1) — TEST MODE: placeholder engine = Tulip Fields table, not approved ===== */
+const testEng=()=>{const t=M[2].eng;return{pay:[...t.pay.slice(0,9),t.pay[10]],w:[...t.w.slice(0,9),t.w[10],t.w[11]],wild:9,scat:10,test:true}};
+const NEWROOM=(name,key,tag,names)=>({name,key,card:key+'-cover',bgimg:key+'-bg',lvl:1,bg:'#0b1a3a',win:'#06101f',acc:'#ffd23d',tag,shared:true,test:true,
+  syms:Array.from({length:11},(_,i)=>'@'+key+'-s'+i),feat:'@'+key+'-s11',names,eng:testEng()});
+M.push(
+ NEWROOM('Pearl Lagoon','pl','Shared Scatter · test mode',['Conch','Coral','Seahorse','Sea Turtle','Angelfish','Starfish','Diving Helmet','Pearl Oyster','Compass','Trident Wild','Ocean Pearl Scatter']),
+ NEWROOM('Lantern Festival','lf','Shared Scatter · test mode',['Silk Fan','Red Lantern','Jade Koi','Plum Blossom','Tea Set','Parasol','Jade Phoenix','Gold Ingot','Silk Pouch','Phoenix Wild','Festival Lantern Scatter']),
+ NEWROOM('Arctic Aurora','aa','Shared Scatter · test mode',['Arctic Fox','Snowy Owl','Ice Crystal','Snowy Pine','Polar Bear','Frost Compass','Mitten','Aurora Globe','Ice Seal','Snowflake Wild','Aurora Crystal Scatter'])
+);
+/* shared-scatter visual: a transparent icon travels from the player to each recipient seat (visual only, reward logic unchanged) */
+function flyShare(src,fromEl,toEls){
+  if(!fromEl||!toEls||!toEls.length)return Promise.resolve();
+  const calm=document.documentElement.classList.contains('lm-calm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const a=fromEl.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;
+  return Promise.all([...toEls].map((t,i)=>new Promise(res=>{
+    const b=t.getBoundingClientRect(),bx=b.left+b.width/2,by=b.top+b.height/2,im=document.createElement('img');
+    im.src=src;im.alt='';im.className='flyIco';document.body.appendChild(im);
+    const sz=Math.max(28,Math.min(56,a.width*.7));im.style.cssText=`width:${sz}px;height:${sz}px;left:${ax-sz/2}px;top:${ay-sz/2}px`;
+    if(calm){im.remove();t.classList.add('gotShare');setTimeout(()=>t.classList.remove('gotShare'),600);return res()}
+    const dx=bx-ax,dy=by-ay,mx=dx*.5,my=dy*.5-Math.min(120,Math.abs(dx)*.4+40);
+    const an=im.animate([{translate:'0 0',scale:.6,opacity:0},{translate:`${mx}px ${my}px`,scale:1.1,opacity:1,offset:.5},{translate:`${dx}px ${dy}px`,scale:.7,opacity:.95}],{duration:900,delay:i*120,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});
+    an.onfinish=()=>{im.remove();t.classList.add('gotShare');setTimeout(()=>t.classList.remove('gotShare'),700);res()};
+  })));
+}
 
 /* ---------- classic engine (~94.6% return) ---------- */
 const LINES=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,1,1,0],[2,1,1,1,2],[1,0,1,2,1],[1,2,1,0,1],[0,1,0,1,0],[2,1,2,1,2],[1,1,0,1,1],[1,1,2,1,1],[0,2,0,2,0],[2,0,2,0,2],[0,2,2,2,0]];
@@ -1654,6 +1699,7 @@ function lobby(){
     return `<button class="mcard" data-i="${i}" ${locked?'disabled':''}>${art}<span class="fav ${fav.includes(i)?'on':''}" data-f="${i}" role="button" aria-label="Favorite"><img src="assets/ic-heart.webp" alt=""></span><div class="ttl"><b>${m.name}</b><small>${m.tag}</small></div>${locked?`<div class="lock">Level ${m.lvl}</div>`:''}</button>`;
   }).join(''):'<p class="lNote" style="width:100%">Tap the heart on a slot to add it to your favorites.</p>';
   bonusTick();
+  requestAnimationFrame(()=>document.querySelectorAll('#machines .mcard:not(.lc) .ttl b').forEach(fitOne));
 }
 function bonusTick(){
   const left=S.lastBonus+BONUS_MS-Date.now(),amt=freeAmt(),b=$('bonusBtn'),p=$('promoBtn');
@@ -1911,11 +1957,14 @@ const GSTAGE={"Candy Works":{"img": "cw-room", "ar": 0.5128498001142204, "ca": "
 let gMoved=[];
 function fitText(el){fitOne(el)}
 function unstageGame(){}
-const SRTHEME={'Summer Paradise':{t:'sp',logo:'sp-logo'},'Candy Works':{t:'cw',logo:'logo'},'Tulip Fields':{t:'tf'},'Cosmic Voyage':{t:'cv'},'Neon Fruit':{t:'nf'}};
+const SRTHEME={'Summer Paradise':{t:'sp',logo:'sp-logo'},'Candy Works':{t:'cw',logo:'logo'},'Tulip Fields':{t:'tf'},'Cosmic Voyage':{t:'cv'},'Neon Fruit':{t:'nf'},'Pearl Lagoon':{t:'pl'},'Lantern Festival':{t:'lf'},'Arctic Aurora':{t:'aa'}};
 function srFitWatch(root){root.querySelectorAll('.sr-fit,.sr-win>*').forEach(el=>{if(el._fit)return;el._fit=1;new MutationObserver(()=>requestAnimationFrame(()=>fitOne(el))).observe(el,{childList:true,characterData:true,subtree:true})});requestAnimationFrame(()=>root.querySelectorAll('.sr-fit,.sr-win>*').forEach(fitOne))}
 
 /* ===== Motion system: ambient layers, pause, calm setting ===== */
-const AMB={sp:()=>'<div class="ambImg"><i class="rays"></i><i class="sunG"></i><i class="glit"></i><i class="shore"></i><i class="glit2"></i><i class="haze"></i>'+[[12,30,0],[30,26,-3],[58,34,-6],[82,22,-9],[20,40,-11],[70,38,-4.5]].map(([x,y,d],i)=>`<i class="mote" style="left:${x}%;top:${y}%;animation-delay:${d}s;--dx:${i%2?14:-12}px"></i>`).join('')+'</div>'};
+const AMB={pl:()=>'<div class="ambImg"><i class="rayU"></i>'+[[6,40,0],[9,55,-4],[93,45,-2],[90,70,-7],[4,75,-9],[95,30,-5.5],[50,80,-3]].map(([x,y,d],i)=>`<i class="bub" style="left:${x}%;top:${y}%;animation-delay:${d}s;--dx:${i%2?8:-6}px"></i>`).join('')+'</div>',
+lf:()=>'<div class="ambImg">'+[[9.5,10.5],[19,15.5],[96.5,12.5]].map(([x,y],i)=>`<i class="lglow" style="left:${x}%;top:${y}%;animation-delay:${-i*1.6}s"></i>`).join('')+[[20,2,0],[45,0,-5],[70,4,-9],[35,8,-3],[88,6,-11]].map(([x,y,d],i)=>`<i class="pet" style="left:${x}%;top:${y}%;animation-delay:${d}s;--dx:${i%2?50:30}px"></i>`).join('')+'</div>',
+aa:()=>'<div class="ambImg"><i class="aur"></i>'+[[10,0,0],[30,2,-4],[52,0,-8],[74,3,-2],[90,1,-11],[63,5,-6],[20,4,-13]].map(([x,y,d],i)=>`<i class="snow" style="left:${x}%;top:${y}%;animation-delay:${d}s;--dx:${i%2?20:-15}px"></i>`).join('')+'</div>',
+sp:()=>'<div class="ambImg"><i class="rays"></i><i class="sunG"></i><i class="glit"></i><i class="shore"></i><i class="glit2"></i><i class="haze"></i>'+[[12,30,0],[30,26,-3],[58,34,-6],[82,22,-9],[20,40,-11],[70,38,-4.5]].map(([x,y,d],i)=>`<i class="mote" style="left:${x}%;top:${y}%;animation-delay:${d}s;--dx:${i%2?14:-12}px"></i>`).join('')+'</div>'};
 function srAmb(root){if(!root)return;let a=root.querySelector(':scope>.amb');const t=root.dataset.theme,f=AMB[t];if(!f){if(a)a.remove();return}if(a&&a.dataset.t===t)return;if(!a){a=document.createElement('div');a.className='amb';a.setAttribute('aria-hidden','true');root.prepend(a)}a.dataset.t=t;a.innerHTML=f()}
 const motionCalm=()=>{try{return localStorage.getItem('lm-calm')==='1'}catch(e){return false}};
 function setCalm(v){document.documentElement.classList.toggle('lm-calm',v);try{localStorage.setItem('lm-calm',v?'1':'0')}catch(e){}}
@@ -1930,7 +1979,7 @@ function openMachine(i,r='n'){
   curGrid=isCandy()?cSpinGrid():spinGrid();
   $('reels').innerHTML=curGrid.map(col=>`<div class="reel"><div class="strip">${col.map(cellHTML).join('')}</div></div>`).join('')+'<svg class="lines" id="lines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="winBig"></div>';
   setMsg('<span>Good luck!</span>');
-  document.body.classList.add('ingame');seats();$('chatLog').innerHTML='';say('Welcome to <b>'+m.name+'</b> · '+ROOMS[r].name+' room! Seats fill up when rooms go online.');
+  document.body.classList.add('ingame');seats();$('chatLog').innerHTML='';say('Welcome to <b>'+m.name+'</b> · '+ROOMS[r].name+' room! Seats fill up when rooms go online.');if(m.test)say('<b>Test mode:</b> payouts in this room are placeholders and not final.');
   $('lobby').classList.add('hidden');g.classList.remove('hidden');stageGame(m);seats();
   scrollTo(0,0);hud();loadDeals().then(hud);
 }
@@ -2660,6 +2709,7 @@ async function doSpin(){
   if(res.jackpot){const p=C.pots[room];C.pots[room]=ROOMS[room].seed;credit(p);S.stats.pot=(S.stats.pot||0)+1;say('<b>You</b> hit the FACTORY POT: '+short(p)+'!');hud();fanfare();coins(70);await modal('FACTORY POT!',`<p>5 Factory Bosses on a line!</p><div class="big">+${fmt(p)}</div>`,'Collect')}
   if(cm&&res.trail){await sleep(500);clearWins();await runTrail()}
   if(cm&&C.keys>=KEY_NEED){C.keys-=KEY_NEED;hud();await modal('Vault Deal!','<p>You collected '+KEY_NEED+' keys. Time to crack some vaults.</p>','Start');await runVault()}
+  if(res.free&&M[mi].shared){const occ=[...document.querySelectorAll('#seats .seat:not(.empty)')];if(occ.length)await flyShare('assets/'+M[mi].syms[10].slice(1)+'.webp',$('meFace'),occ)}
   if(res.free){fsLeft+=res.free;fanfare();hud();await modal(res.free+' free spins!','<p>All wins during free spins are doubled.</p>','Start')}
   else if(free&&fsLeft===0){await modal('Free spins over',`<div class="big">+${fmt(fsWin)}</div>`,'Continue');fsWin=0}
   busy=false;save();hud();
@@ -2713,7 +2763,7 @@ function showPay(){
     return;
   }
   const rows=E.pay.map((_,i)=>E.pay.length-1-i).map(s=>`<div>${svg(m.syms[s])}<div><b>${m.names[s]}</b><small>3x ${short(E.pay[s][3]*lb)} · 4x ${short(E.pay[s][4]*lb)} · 5x ${short(E.pay[s][5]*lb)}</small></div></div>`).join('');
-  modal('Paytable',`<p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins pay left to right on the paylines. Wild replaces every symbol except Bonus.</p><div class="pt"><div>${svg(scatter)}<div><b>Bonus</b><small>3, 4 or 5 anywhere: 10, 15 or 20 free spins (wins x2) plus 2x, 10x or 50x your bet</small></div></div>${rows}</div>`,'Close');
+  modal('Paytable',`${E.test?'<p class="ptTest"><b>Test mode</b> · these payouts are placeholders until the paytable is approved.</p>':''}<p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins pay left to right on the paylines. Wild replaces every symbol except Bonus.</p><div class="pt"><div>${svg(m.eng?m.syms[E.scat]:scatter)}<div><b>${m.eng?esc(m.names[E.scat]):'Bonus'}</b><small>3, 4 or 5 anywhere: 10, 15 or 20 free spins (wins x2) plus 2x, 10x or 50x your bet</small></div></div>${rows}</div>`,'Close');
 }
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!$('game').classList.contains('hidden')&&$('ov').classList.contains('hidden')){e.preventDefault();if(!$('spinBtn').disabled)doSpin()}});
 
