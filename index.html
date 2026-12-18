@@ -1442,6 +1442,18 @@ html.lm-calm *,html.lm-calm *::before,html.lm-calm *::after{animation-duration:1
 .amb .lglow{width:22%;aspect-ratio:1;margin:-11% 0 0 -11%;border-radius:50%;background:radial-gradient(circle,#ffd27a88,#ff8a3d33 40%,#0000 70%);mix-blend-mode:screen;animation:moBreath 5s ease-in-out infinite}
 .amb .aur{left:0;right:0;top:0;height:15%;background:linear-gradient(100deg,#0000 10%,#5dffc455 35%,#b07cff44 55%,#0000 80%);mix-blend-mode:screen;filter:blur(6px);animation:moAur 9s ease-in-out infinite}
 .amb .rayU{left:30%;top:-2%;width:40%;height:30%;background:repeating-linear-gradient(100deg,#fff0 0 18px,#fffbe02a 24px,#fff0 34px);-webkit-mask:linear-gradient(#000,#0000);mask:linear-gradient(#000,#0000);mix-blend-mode:screen;animation:moTwinkle 4s ease-in-out infinite}
+
+.sr[data-theme="sb"]{--sr-bg:url(assets/sb-bg.webp);--reelBg1:#2b2216;--reelBg2:#17120b}
+.sr[data-theme="se"]{--sr-bg:url(assets/se-bg.webp);--reelBg1:#33281a;--reelBg2:#1c150c}
+.sr[data-theme="eb"]{--sr-bg:url(assets/eb-bg.webp);--reelBg1:#3a2418;--reelBg2:#21130b}
+.sr[data-theme="mm"]{--sr-bg:url(assets/mm-bg.webp);--reelBg1:#3a1030;--reelBg2:#200818}
+.sr[data-theme="es"]{--sr-bg:url(assets/es-bg.webp);--reelBg1:#0f3324;--reelBg2:#071d14}
+.sr[data-theme="df"]{--sr-bg:url(assets/df-bg.webp);--reelBg1:#3a120c;--reelBg2:#1f0805}
+.sr[data-theme="cc"]{--sr-bg:url(assets/cc-bg.webp);--reelBg1:#182452;--reelBg2:#0c1430}
+@keyframes moRiseE{0%{translate:0 0;opacity:0}12%{opacity:.95}100%{translate:var(--dx,10px) -45cqh;opacity:0}}
+.amb .ember{width:.9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff3c0,#ff8a2a 55%,#0000 72%);animation:moRiseE 7s linear infinite;opacity:0}
+.amb .steam{width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#ffffff55,#fff0);filter:blur(4px);animation:moRiseE 12s ease-out infinite;opacity:0}
+.amb .dot{width:.9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--c,#fffbe8),#0000 70%);animation:moMote 13s linear infinite;opacity:0}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
@@ -1512,8 +1524,18 @@ const NEWROOM=(name,key,tag,names)=>({name,key,card:key+'-cover',bgimg:key+'-bg'
 M.push(
  NEWROOM('Pearl Lagoon','pl','Shared Scatter · test mode',['Conch','Coral','Seahorse','Sea Turtle','Angelfish','Starfish','Diving Helmet','Pearl Oyster','Compass','Trident Wild','Ocean Pearl Scatter']),
  NEWROOM('Lantern Festival','lf','Shared Scatter · test mode',['Silk Fan','Red Lantern','Jade Koi','Plum Blossom','Tea Set','Parasol','Jade Phoenix','Gold Ingot','Silk Pouch','Phoenix Wild','Festival Lantern Scatter']),
- NEWROOM('Arctic Aurora','aa','Shared Scatter · test mode',['Arctic Fox','Snowy Owl','Ice Crystal','Snowy Pine','Polar Bear','Frost Compass','Mitten','Aurora Globe','Ice Seal','Snowflake Wild','Aurora Crystal Scatter'])
+ NEWROOM('Arctic Aurora','aa','Shared Scatter · test mode',['Arctic Fox','Snowy Owl','Ice Crystal','Snowy Pine','Polar Bear','Frost Compass','Mitten','Aurora Globe','Ice Seal','Snowflake Wild','Aurora Crystal Scatter']),
+ /* batch 2: bonus inside the base game (feature rules pending approval) */
+ NEWROOM('Steam & Brass','sb','Invention bonus · test mode',['Cog','Pressure Gauge','Steam Valve','Pocket Watch','Goggles','Locomotive','Clockwork Hummingbird','Wrench','Vacuum Tube','Cog Crown Wild','Tesla Coil Scatter']),
+ NEWROOM('Safari Expedition','se','Photo album bonus · test mode',['Zebra','Giraffe','Elephant','Rhino','Leopard','Binoculars','Pith Helmet','Field Camera','Baobab','Lion Wild','Safari Journal Scatter']),
+ NEWROOM('Enchanted Bakery','eb','Recipe book bonus · test mode',['Croissant','Baguette','Blueberry Tart','Jam Jar','Brioche','Flour Sack','Eclair','Cinnamon Roll','Apple Pie','Golden Wheat Wild','Recipe Book Scatter']),
+ NEWROOM('Moonlit Masquerade','mm','Mask wardrobe bonus · test mode',['Silver Mask','Velvet Mask','Feather Mask','Pearl Necklace','Emerald Brooch','Perfume Bottle','Lace Fan','Golden Violin','Chandelier','Jester Wild','Moon Mask Scatter']),
+ /* batch 3: discovery + multipliers (feature rules pending approval) */
+ NEWROOM('Emerald Sanctuary','es','Discovery map · test mode',['Rune Stone','Emerald Falls','Orchid','Jewel Beetle','Stone Falcon','Old Compass','Ancient Key','Emerald Cluster','Stone Arch','Leaf Crest Wild','Sanctuary Gate Scatter']),
+ NEWROOM('Dragon Forge','df','Forge multiplier · test mode',['Dragon Hatchling','Obsidian','Ruby Cluster','Dagger','Dragon Shield','Tongs','Anvil','Ember Rock','Dragon Scale','Dragon Wild','Dragon Egg Scatter']),
+ NEWROOM('Clockwork Cairo','cc','Sun disc multiplier · test mode',['Scarab','Sphinx','Ankh','Lapis Vase','Ibis','Obelisk','Astrolabe','Collar Necklace','Papyrus','Falcon Wild','Sun Disc Scatter'])
 );
+M.forEach(m=>{if(m.test&&!['pl','lf','aa'].includes(m.key))m.shared=false});
 /* shared-scatter visual: a transparent icon travels from the player to each recipient seat (visual only, reward logic unchanged) */
 function flyShare(src,fromEl,toEls){
   if(!fromEl||!toEls||!toEls.length)return Promise.resolve();
@@ -1699,7 +1721,7 @@ function lobby(){
     return `<button class="mcard" data-i="${i}" ${locked?'disabled':''}>${art}<span class="fav ${fav.includes(i)?'on':''}" data-f="${i}" role="button" aria-label="Favorite"><img src="assets/ic-heart.webp" alt=""></span><div class="ttl"><b>${m.name}</b><small>${m.tag}</small></div>${locked?`<div class="lock">Level ${m.lvl}</div>`:''}</button>`;
   }).join(''):'<p class="lNote" style="width:100%">Tap the heart on a slot to add it to your favorites.</p>';
   bonusTick();
-  requestAnimationFrame(()=>document.querySelectorAll('#machines .mcard:not(.lc) .ttl b').forEach(fitOne));
+  requestAnimationFrame(()=>document.querySelectorAll('#machines .mcard:not(.lc) .ttl b,#machines .mcard:not(.lc) .ttl small').forEach(fitOne));
 }
 function bonusTick(){
   const left=S.lastBonus+BONUS_MS-Date.now(),amt=freeAmt(),b=$('bonusBtn'),p=$('promoBtn');
@@ -1957,11 +1979,19 @@ const GSTAGE={"Candy Works":{"img": "cw-room", "ar": 0.5128498001142204, "ca": "
 let gMoved=[];
 function fitText(el){fitOne(el)}
 function unstageGame(){}
-const SRTHEME={'Summer Paradise':{t:'sp',logo:'sp-logo'},'Candy Works':{t:'cw',logo:'logo'},'Tulip Fields':{t:'tf'},'Cosmic Voyage':{t:'cv'},'Neon Fruit':{t:'nf'},'Pearl Lagoon':{t:'pl'},'Lantern Festival':{t:'lf'},'Arctic Aurora':{t:'aa'}};
+const SRTHEME={'Summer Paradise':{t:'sp',logo:'sp-logo'},'Candy Works':{t:'cw',logo:'logo'},'Tulip Fields':{t:'tf'},'Cosmic Voyage':{t:'cv'},'Neon Fruit':{t:'nf'},'Pearl Lagoon':{t:'pl'},'Lantern Festival':{t:'lf'},'Arctic Aurora':{t:'aa'},'Steam & Brass':{t:'sb'},'Safari Expedition':{t:'se'},'Enchanted Bakery':{t:'eb'},'Moonlit Masquerade':{t:'mm'},'Emerald Sanctuary':{t:'es'},'Dragon Forge':{t:'df'},'Clockwork Cairo':{t:'cc'}};
 function srFitWatch(root){root.querySelectorAll('.sr-fit,.sr-win>*').forEach(el=>{if(el._fit)return;el._fit=1;new MutationObserver(()=>requestAnimationFrame(()=>fitOne(el))).observe(el,{childList:true,characterData:true,subtree:true})});requestAnimationFrame(()=>root.querySelectorAll('.sr-fit,.sr-win>*').forEach(fitOne))}
 
 /* ===== Motion system: ambient layers, pause, calm setting ===== */
-const AMB={pl:()=>'<div class="ambImg"><i class="rayU"></i>'+[[6,40,0],[9,55,-4],[93,45,-2],[90,70,-7],[4,75,-9],[95,30,-5.5],[50,80,-3]].map(([x,y,d],i)=>`<i class="bub" style="left:${x}%;top:${y}%;animation-delay:${d}s;--dx:${i%2?8:-6}px"></i>`).join('')+'</div>',
+const ambPts=(cls,pts,c)=>pts.map(([x,y,d],i)=>`<i class="${cls}" style="left:${x}%;top:${y}%;animation-delay:${d}s;--dx:${i%2?14:-12}px${c?';--c:'+c:''}"></i>`).join('');
+const AMB={sb:()=>'<div class="ambImg">'+ambPts('steam',[[12,14,0],[16,16,-5],[88,20,-8]])+ambPts('lglow',[[19.5,5.5,0],[85.5,5.5,-2],[2,52,-1],[97,40,-3]])+'</div>',
+se:()=>'<div class="ambImg">'+ambPts('lglow',[[64.8,13,0],[9.8,19.5,-2]])+ambPts('dot',[[20,30,0],[40,24,-3],[70,28,-6],[85,36,-9],[55,40,-11]],'#ffe7a0')+'</div>',
+eb:()=>'<div class="ambImg">'+ambPts('lglow',[[21.5,6,0],[83,6,-2],[4,52,-1]])+ambPts('dot',[[15,85,0],[35,88,-3],[60,86,-6],[80,90,-9]],'#ffffff')+'</div>',
+mm:()=>'<div class="ambImg">'+ambPts('lglow',[[4.5,13,0],[95,13,-2],[50,2,-1],[12,80,-3],[88,80,-4]])+ambPts('dot',[[25,10,0],[45,6,-4],[65,9,-7],[80,12,-10]],'#fff3d6')+'</div>',
+es:()=>'<div class="ambImg"><i class="rayU" style="left:55%"></i>'+ambPts('dot',[[10,60,0],[90,55,-3],[20,80,-6],[80,78,-9],[50,85,-11]],'#c8ffb0')+'</div>',
+df:()=>'<div class="ambImg">'+ambPts('ember',[[5,70,0],[8,75,-2],[93,70,-1],[90,74,-3.5],[12,88,-5],[88,88,-4],[50,92,-6]])+ambPts('lglow',[[4,57,0],[96,57,-2]])+'</div>',
+cc:()=>'<div class="ambImg">'+ambPts('lglow',[[62.5,17.5,0],[20.5,6,-2],[80,6,-3]])+ambPts('dot',[[30,40,0],[50,35,-4],[70,42,-8],[40,60,-11]],'#ffe9b0')+'</div>',
+pl:()=>'<div class="ambImg"><i class="rayU"></i>'+[[6,40,0],[9,55,-4],[93,45,-2],[90,70,-7],[4,75,-9],[95,30,-5.5],[50,80,-3]].map(([x,y,d],i)=>`<i class="bub" style="left:${x}%;top:${y}%;animation-delay:${d}s;--dx:${i%2?8:-6}px"></i>`).join('')+'</div>',
 lf:()=>'<div class="ambImg">'+[[9.5,10.5],[19,15.5],[96.5,12.5]].map(([x,y],i)=>`<i class="lglow" style="left:${x}%;top:${y}%;animation-delay:${-i*1.6}s"></i>`).join('')+[[20,2,0],[45,0,-5],[70,4,-9],[35,8,-3],[88,6,-11]].map(([x,y,d],i)=>`<i class="pet" style="left:${x}%;top:${y}%;animation-delay:${d}s;--dx:${i%2?50:30}px"></i>`).join('')+'</div>',
 aa:()=>'<div class="ambImg"><i class="aur"></i>'+[[10,0,0],[30,2,-4],[52,0,-8],[74,3,-2],[90,1,-11],[63,5,-6],[20,4,-13]].map(([x,y,d],i)=>`<i class="snow" style="left:${x}%;top:${y}%;animation-delay:${d}s;--dx:${i%2?20:-15}px"></i>`).join('')+'</div>',
 sp:()=>'<div class="ambImg"><i class="rays"></i><i class="sunG"></i><i class="glit"></i><i class="shore"></i><i class="glit2"></i><i class="haze"></i>'+[[12,30,0],[30,26,-3],[58,34,-6],[82,22,-9],[20,40,-11],[70,38,-4.5]].map(([x,y,d],i)=>`<i class="mote" style="left:${x}%;top:${y}%;animation-delay:${d}s;--dx:${i%2?14:-12}px"></i>`).join('')+'</div>'};
