@@ -1381,6 +1381,47 @@ html body .sr .sr-frame .cell{padding:10%!important}
 html body .sr .sr-frame .cell>*{max-width:86%!important;max-height:86%!important}
 html,body,.onl,.sr{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,.onl::-webkit-scrollbar,.sr::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* ===== Motion system (shared) ===== */
+:root{--mo-fast:150ms;--mo-med:220ms;--mo-slow:420ms;--mo-amb:7s;--ease-out:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.65,0,.35,1)}
+@keyframes moFade{from{opacity:0}to{opacity:1}}
+@keyframes moRise{from{opacity:0;translate:0 10px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+@keyframes moPop{0%{scale:1}45%{scale:1.14}100%{scale:1}}
+@keyframes moGlow{from{filter:drop-shadow(0 0 4px #fff6a8aa) drop-shadow(0 3px 3px #0006)}to{filter:drop-shadow(0 0 12px #fff6a8) drop-shadow(0 3px 3px #0006)}}
+@keyframes moBreath{0%,100%{opacity:.55;scale:.94}50%{opacity:.95;scale:1.06}}
+@keyframes moTurn{to{rotate:360deg}}
+@keyframes moDrift{from{background-position:0 0,0 0}to{background-position:-240px 0,180px 0}}
+@keyframes moTwinkle{0%,100%{opacity:.35}50%{opacity:.8}}
+@keyframes moSweep{0%{background-position:120% 0}100%{background-position:-60% 0}}
+@keyframes moMote{0%{translate:0 0;opacity:0}15%{opacity:.9}85%{opacity:.7}100%{translate:var(--dx,10px) -38cqh;opacity:0}}
+/* button press feedback */
+:where(button,.sr-btn,.cb,.ok,.lm-goldbtn):active:not(:disabled){scale:.95}
+:where(button):not(:disabled){transition-property:scale,filter,opacity;transition-duration:var(--mo-fast);transition-timing-function:var(--ease-out)}
+/* panels */
+#ov:not(.hidden){animation:moFade var(--mo-med) var(--ease-out)}
+#ov:not(.hidden)>.box{animation:moRise var(--mo-med) var(--ease-out)}
+:where(.rwOv,.clOv,.shopOv,.fov,.pfOv){animation:moFade var(--mo-med) var(--ease-out)}
+:where(.onMenu:not(.hidden),.chatPop:not(.hidden)){animation:moRise var(--mo-fast) var(--ease-out);transform-origin:top left}
+/* win: short pop, then a calm glow (only on real wins) */
+html body .cell.win img,html body .cell.win svg{animation:moPop .5s var(--ease-out) 2,moGlow 1.6s ease-in-out 1s infinite alternate!important}
+/* ambient layer behind room content */
+html body .sr{isolation:isolate}
+.sr>.amb{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;container-type:size}
+.amb .ambImg{position:absolute;left:50%;top:0;translate:-50% 0;width:max(100cqw,calc(100cqh*1024/1536));aspect-ratio:1024/1536}
+.amb .ambImg>*{position:absolute;will-change:opacity,transform}
+.amb .sunG{left:75.4%;top:12.4%;width:34%;aspect-ratio:1;margin:-17% 0 0 -17%;border-radius:50%;background:radial-gradient(circle,#fff6d6 0,#ffd98acc 14%,#ffb36a55 38%,#ff9a5a00 70%);mix-blend-mode:screen;animation:moBreath var(--mo-amb) ease-in-out infinite}
+.amb .rays{left:75.4%;top:12.4%;width:80%;aspect-ratio:1;margin:-40% 0 0 -40%;background:repeating-conic-gradient(#fff3c800 0 7deg,#fff3c82e 9deg,#fff3c800 12deg 22deg);-webkit-mask:radial-gradient(circle,#000 0,#0008 30%,#0000 62%);mask:radial-gradient(circle,#000 0,#0008 30%,#0000 62%);mix-blend-mode:screen;opacity:.6;animation:moTurn 90s linear infinite}
+.amb .glit{left:22%;width:78%;top:12.6%;height:4.2%;mix-blend-mode:screen;background:radial-gradient(circle,#fff 0 .6px,#fff0 1.3px) 0 0/22px 9px,radial-gradient(circle,#ffe9b0 0 .5px,#fff0 1.2px) 7px 4px/31px 11px;-webkit-mask:linear-gradient(90deg,#0000,#000 25%,#000 75%,#0000),linear-gradient(#0000,#000 40%,#000);mask:linear-gradient(90deg,#0000,#000 30%,#000 80%,#0000);animation:moDrift 26s linear infinite,moTwinkle 2.6s ease-in-out infinite}
+.amb .shore{left:40%;right:0;top:76%;bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%,22% 92%,52% 70%,80% 40%);background:linear-gradient(110deg,#fff0 32%,#ffffff8c 44%,#e9fffb66 48%,#fff0 60%) 0 0/250% 100%;mix-blend-mode:screen;animation:moSweep 5.5s var(--ease-io) infinite}
+.amb .glit2{left:46%;right:0;top:80%;bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%,22% 92%,52% 70%,80% 40%);mix-blend-mode:screen;background:radial-gradient(circle,#fff 0 .8px,#fff0 1.6px) 0 0/26px 13px,radial-gradient(circle,#d9fff8 0 .7px,#fff0 1.5px) 9px 6px/37px 17px;animation:moDrift 30s linear infinite reverse,moTwinkle 2.2s ease-in-out infinite}
+.amb .haze{left:-30%;width:70%;top:1%;height:9%;border-radius:50%;background:radial-gradient(closest-side,#ffd6e888,#ffd6e800);mix-blend-mode:screen;animation:moHaze 60s linear infinite}
+@keyframes moHaze{from{translate:0 0}to{translate:230% 0}}
+.amb .mote{width:1.1%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fffbe8,#ffd27a88 50%,#0000 70%);animation:moMote 14s linear infinite;opacity:0}
+/* pause / calm */
+html.lm-paused .amb *,html.lm-paused .amb{animation-play-state:paused!important}
+html.lm-calm .amb{display:none}
+html.lm-calm *,html.lm-calm *::before,html.lm-calm *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+@media (prefers-reduced-motion:reduce){.amb{display:none}}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
@@ -1872,7 +1913,15 @@ function fitText(el){fitOne(el)}
 function unstageGame(){}
 const SRTHEME={'Summer Paradise':{t:'sp',logo:'sp-logo'},'Candy Works':{t:'cw',logo:'logo'},'Tulip Fields':{t:'tf'},'Cosmic Voyage':{t:'cv'},'Neon Fruit':{t:'nf'}};
 function srFitWatch(root){root.querySelectorAll('.sr-fit,.sr-win>*').forEach(el=>{if(el._fit)return;el._fit=1;new MutationObserver(()=>requestAnimationFrame(()=>fitOne(el))).observe(el,{childList:true,characterData:true,subtree:true})});requestAnimationFrame(()=>root.querySelectorAll('.sr-fit,.sr-win>*').forEach(fitOne))}
-function stageGame(m){const g=$('game'),th=SRTHEME[m.name]||{t:'cv'};g.dataset.theme=th.t;const lg=$('gLogo');if(th.logo){lg.src='assets/'+th.logo+'.webp';lg.alt=m.name;lg.style.display='';$('gName').style.display='none'}else{lg.style.display='none';$('gName').style.display=''}srFitWatch(g)}
+
+/* ===== Motion system: ambient layers, pause, calm setting ===== */
+const AMB={sp:()=>'<div class="ambImg"><i class="rays"></i><i class="sunG"></i><i class="glit"></i><i class="shore"></i><i class="glit2"></i><i class="haze"></i>'+[[12,30,0],[30,26,-3],[58,34,-6],[82,22,-9],[20,40,-11],[70,38,-4.5]].map(([x,y,d],i)=>`<i class="mote" style="left:${x}%;top:${y}%;animation-delay:${d}s;--dx:${i%2?14:-12}px"></i>`).join('')+'</div>'};
+function srAmb(root){if(!root)return;let a=root.querySelector(':scope>.amb');const t=root.dataset.theme,f=AMB[t];if(!f){if(a)a.remove();return}if(a&&a.dataset.t===t)return;if(!a){a=document.createElement('div');a.className='amb';a.setAttribute('aria-hidden','true');root.prepend(a)}a.dataset.t=t;a.innerHTML=f()}
+const motionCalm=()=>{try{return localStorage.getItem('lm-calm')==='1'}catch(e){return false}};
+function setCalm(v){document.documentElement.classList.toggle('lm-calm',v);try{localStorage.setItem('lm-calm',v?'1':'0')}catch(e){}}
+setCalm(motionCalm());
+document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('lm-paused',document.hidden));
+function stageGame(m){const g=$('game'),th=SRTHEME[m.name]||{t:'cv'};g.dataset.theme=th.t;srAmb(g);const lg=$('gLogo');if(th.logo){lg.src='assets/'+th.logo+'.webp';lg.alt=m.name;lg.style.display='';$('gName').style.display='none'}else{lg.style.display='none';$('gName').style.display=''}srFitWatch(g)}
 function openMachine(i,r='n'){
   mi=i;room=r;BETS=ROOMS[r].bets;S.betIdx=0;const m=M[i],g=$('game');setEng(m);
   g.style.setProperty('--mbg',m.bg);g.style.setProperty('--win',m.win);g.style.setProperty('--acc',m.acc);
@@ -2325,7 +2374,7 @@ function renderOnline(){
   const ov=$('on'),R=OL.room;
   ov.innerHTML=`<div class="sr" data-theme="sp" id="stage">
   <header class="sr-menu">
-    <div class="sr-menuW"><button class="sr-btn" id="onMenu" aria-label="Menu" aria-expanded="false"><img src="assets/sp-menu.webp" alt=""><i id="frDot" class="dot2 hidden"></i></button><div class="onMenuW"><div class="onMenu hidden" id="onMenuL"><button id="onBack"><b class="iIc">‹</b>Leave room</button><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button></div></div></div>
+    <div class="sr-menuW"><button class="sr-btn" id="onMenu" aria-label="Menu" aria-expanded="false"><img src="assets/sp-menu.webp" alt=""><i id="frDot" class="dot2 hidden"></i></button><div class="onMenuW"><div class="onMenu hidden" id="onMenuL"><button id="onBack"><b class="iIc">‹</b>Leave room</button><button id="onFr"><img src="assets/ic-friends.webp" alt="">Friends</button><button id="onCq"><div class="cheque mini"><small>CHEQUE</small></div><span>Cheques<small id="coinSlots"></small></span></button><button id="onPay"><b class="iIc">i</b>Info</button><button id="onMot"><b class="iIc">~</b><span id="onMotT">Animations: full</span></button></div></div></div>
     <div class="sr-title"><img src="assets/sp-logo.webp" alt="Summer Paradise"></div>
     <button class="sr-btn" id="onShop" aria-label="Shop"><img src="assets/sp-shop.webp" alt="Shop"></button>
   </header>
@@ -2346,7 +2395,7 @@ function renderOnline(){
     <button class="spin sr-spin" id="onSpin">SPIN<small>hold = auto</small></button>
   </footer>
   </div>`;
-  srFitWatch(ov);
+  srFitWatch(ov);srAmb(ov.querySelector('#stage'));
   const mL=ov.querySelector('#onMenuL'),mB=ov.querySelector('#onMenu'),mClose=()=>{mL.classList.add('hidden');mB.setAttribute('aria-expanded','false')};
   mB.onclick=e=>{e.stopPropagation();const h=mL.classList.toggle('hidden');mB.setAttribute('aria-expanded',String(!h))};
   ov.addEventListener('click',e=>{if(!e.target.closest('.onMenuW'))mClose()});
@@ -2354,6 +2403,7 @@ function renderOnline(){
   ov.querySelector('#onShop').onclick=()=>typeof openShop==='function'?openShop():toast('Shop coming soon');
   ov.querySelector('#onAdd').onclick=()=>typeof openShop==='function'?openShop():toast('Shop coming soon');
   ov.querySelector('#onFr').onclick=()=>{mClose();openFriends()};
+  {const mt=ov.querySelector('#onMotT'),upd=()=>mt.textContent='Animations: '+(motionCalm()?'reduced':'full');upd();ov.querySelector('#onMot').onclick=e=>{e.stopPropagation();setCalm(!motionCalm());upd()}}
   ov.querySelector('#onCq').onclick=()=>{mClose();openCheques()};
   const cp=ov.querySelector('#chatPop');ov.querySelector('#chatBar').onclick=()=>{cp.classList.toggle('hidden');const lg=$('onLog');lg.scrollTop=lg.scrollHeight};ov.querySelector('#cpX').onclick=()=>cp.classList.add('hidden');ov.querySelector('#cpClub').onclick=()=>toast('Club chat comes with Clubs');
   new MutationObserver(()=>{const lg=$('onLog'),l=lg&&lg.lastElementChild;if(l)$('chatLast').innerHTML=l.innerHTML}).observe(ov.querySelector('#onLog'),{childList:true});
@@ -2632,7 +2682,7 @@ const freeChips=()=>{if(S.lastBonus+BONUS_MS>Date.now()){toast('Next free chips 
 $('cShop').onclick=()=>openShop();$('addBtn').onclick=freeChips;
 $('seats').onclick=e=>{if(e.target.closest('[data-inv]'))toast('Invites work once rooms go online')};
 $('menuBtn').onclick=()=>{
-  openOv(`<h2>Menu</h2><div class="menuL"><button class="cb gold" id="mLobby">Back to lobby</button><button class="cb" id="mPay">Paytable &amp; rules</button><button class="cb" id="mMax">Max bet</button><button class="cb" id="mProf">My profile</button><button class="cb" id="mHelp">Help center</button><button class="cb" id="mSnd">Sound: ${S.muted?'off':'on'}</button></div><button class="ok" id="ovOk">Close</button>`);
+  openOv(`<h2>Menu</h2><div class="menuL"><button class="cb gold" id="mLobby">Back to lobby</button><button class="cb" id="mPay">Paytable &amp; rules</button><button class="cb" id="mMax">Max bet</button><button class="cb" id="mProf">My profile</button><button class="cb" id="mHelp">Help center</button><button class="cb" id="mSnd">Sound: ${S.muted?'off':'on'}</button><button class="cb" id="mMot">Animations: ${motionCalm()?'reduced':'full'}</button></div><button class="ok" id="ovOk">Close</button>`);
   $('ovOk').onclick=closeOv;
   $('mLobby').onclick=()=>{closeOv();toLobby()};
   $('mPay').onclick=()=>{closeOv();showPay()};
@@ -2640,6 +2690,7 @@ $('menuBtn').onclick=()=>{
   $('mProf').onclick=()=>{closeOv();openProfile()};
   $('mHelp').onclick=()=>{closeOv();openHelp()};
   $('mSnd').onclick=()=>{S.muted=!S.muted;muteIcon();save();$('mSnd').textContent='Sound: '+(S.muted?'off':'on')};
+  $('mMot').onclick=()=>{setCalm(!motionCalm());$('mMot').textContent='Animations: '+(motionCalm()?'reduced':'full')};
 };
 $('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);S.photo=c.toDataURL('image/jpeg',.8);save();seats();$('lFace').innerHTML=faceHTML();const pa=document.querySelector('.pfOv #pfAv');if(pa)pa.innerHTML=faceHTML();URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);e.target.value=''};
 let idleT=null;const idle=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{if(!$('game').classList.contains('hidden')&&$('ov').classList.contains('hidden')&&!busy&&auto===0)modal('Still there?','<p>Your seat is waiting. Spin to keep playing.</p>','I\u2019m here')},5*60e3)};
