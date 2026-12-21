@@ -1,0 +1,15 @@
+spin 1 start 100001169667 bet 1000 end 100001168667 win 0 | No win – spin again | lineBadges=0
+spin 2 start 100001168667 bet 1000 end 100001169067 win 1400 | +1,400 | lineBadges=0
+spin 3 start 100001169067 bet 1000 end 100001168667 win 600 | +600 | lineBadges=0
+spin 4 start 100001168667 bet 1000 end 100001167667 win 0 | No win – spin again | lineBadges=0
+spin 5 start 100001167667 bet 1000 end 100001168917 win 2250 | +2,250 | lineBadges=0
+spin 6 start 100001168917 bet 1000 end 100001167917 win 0 | No win – spin again | lineBadges=0
+spin 7 start 100001167917 bet 1000 end 100001168517 win 1600 | +1,600 | lineBadges=0
+spin 8 start 100001168517 bet 1000 end 100001167517 win 0 | No win – spin again | lineBadges=0
+spin 9 start 100001167517 bet 1000 end 100001166517 win 0 | No win – spin again | lineBadges=0
+spin 10 start 100001166517 bet 1000 end 100001166117 win 600 | +600 | lineBadges=0
+spin 11 start 100001166117 bet 1000 end 100001165117 win 0 | No win – spin again | lineBadges=0
+spin 12 start 100001165117 bet 1000 end 100001164117 win 0 | No win – spin again | lineBadges=0
+overlay after menu open: winBig mid
+calm win anim: none
+full win anim: moPop, moGlow x2, 4
