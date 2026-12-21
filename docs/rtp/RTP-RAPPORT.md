@@ -10,7 +10,7 @@ Methode: Monte-Carlo-simulatie (3–4 miljoen spins per spel) met de **echte tab
 |---|---|---|---|---|
 | Cosmic Voyage / Neon Fruit | live | 94,9% | 94,9% | in doel, niets aangepast |
 | Tulip Fields | live | 94,8% | 94,8% | in doel, niets aangepast |
-| Candy Works | live | **92,1%*** | 92,1% | **voorstel**, zie onder |
+| Candy Works | test (live na akkoord) | **92,1%*** | **95,1%** | basisuitbetaling ×1,04 (akkoord Alejandro 21-12); 2× 10M spins: 95,2% / 94,9% |
 | Summer Paradise (server) | live | **79,2% solo / ±94,6% bij volle tafel** | ongewijzigd | **voorstel**, zie onder |
 | Testrooms 1–20 (gedeelde engine) | test | 101,3% | **94,8%** | uitbetalingstabel ×0,938 (`TEST_PAY_SCALE`) |
 | Valley of Legends ×1–2 | test | 92,4% | **95,3%** | tabel ×1,028 |
@@ -20,7 +20,7 @@ Methode: Monte-Carlo-simulatie (3–4 miljoen spins per spel) met de **echte tab
 
 ## Voorstellen voor live rooms (NIET doorgevoerd, akkoord nodig)
 
-1. **Candy Works (92,1% → 95%):** de basisuitbetaling ×1,05 (`CPAY`). Dat geeft ongeveer +2,8 procentpunt. Trail, Vault en pot blijven gelijk.
+1. **Candy Works:** goedgekeurd en op de testversies doorgevoerd (`CPAY` ×1,04). Trail, Vault en pot zijn gelijk gebleven. Naar productie pas bij de release-akkoord.
 2. **Summer Paradise:**
    - Solo krijgt de draaier 79% terug. De rest komt van de andere spelers (20% van hun scattergeld, ±3,6% per medespeler), de jackpot (1%) en de roommodi.
    - Aan een volle tafel van 5 is dat ±94,6%, solo veel lager. Het spel is bewust gemaakt voor samen spelen.
