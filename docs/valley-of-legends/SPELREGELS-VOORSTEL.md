@@ -116,3 +116,10 @@ Er wordt niets gekoppeld aan echte uitbetalingen voordat Jennifer/Alejandro hebb
   - Max Bet, de multiplierdemo en de featuredemo zijn geblokkeerd tijdens spin/autoplay/free spins. Getest: er komt een melding en er gebeurt niets.
 - **P1:** de bonusvensters (Crew-uitkomst, Big win, Free spins over) zijn in Valley zwart-goud/donkergroen, met gouden knoppen in plaats van rood/groen.
 - **Nog open:** gelijktijdige spelers, refresh tijdens de bonus en reconnect. Die zijn pas te testen met de server-implementatie na goedkeuring.
+
+
+## Update 21 december (2) — gelijke RTP voor alle spellen
+Besluit van Alejandro: alle spellen rond 95%. Daarom:
+- is de basistabel ×1,028 aangepast, zodat ×1–2 = 95,3%;
+- kost elk bereik nu meer per spin: ×1–2 = 1×, ×2–4 = 1,74×, ×3–6 = 2,5×, ×4–10 = 3,58× de inzet. Het paneel en TOTAL BET tonen het echte bedrag. Getest: afgeschreven = getoond (1.000 / 1.740 / 2.500 / 3.580).
+- Resultaat per bereik: 95,3% / 95,0% / 94,9% / 95,0%. Zie `docs/rtp/RTP-RAPPORT.md`.

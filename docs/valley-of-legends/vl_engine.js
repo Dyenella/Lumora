@@ -1,10 +1,10 @@
 /* ===== Valley of Legends — functional TEST prototype. Every number below is a TEST VALUE awaiting approval. ===== */
 const VLT={
-  pay:[[0,0,0,38,114,380],[0,0,0,38,114,380],[0,0,0,48,142,476],[0,0,0,12,28,96],[0,0,0,12,28,96],[0,0,0,8,20,56],[0,0,0,8,20,56],[0,0,0,6,16,48],[0,0,0,6,16,48],[0,0,0,56,190,760]],
+  pay:[[0.0,0.0,0.0,39.06,117.19,390.64],[0.0,0.0,0.0,39.06,117.19,390.64],[0.0,0.0,0.0,49.34,145.98,489.33],[0.0,0.0,0.0,12.34,28.78,98.69],[0.0,0.0,0.0,12.34,28.78,98.69],[0.0,0.0,0.0,8.22,20.56,57.57],[0.0,0.0,0.0,8.22,20.56,57.57],[0.0,0.0,0.0,6.17,16.45,49.34],[0.0,0.0,0.0,6.17,16.45,49.34],[0.0,0.0,0.0,57.57,195.32,781.28]],
   w:[3,3,2.5,7,7,9,9,10,10],scatW:1.7,
   wildReels:[1,2,3],wildChance:.14,stackChance:.45,
   mult:[[1,30],[2,25],[3,15],[4,10],[5,8],[6,5],[7,3],[8,2],[9,1],[10,1]],
-  ranges:[{lab:'×1–2',v:[[1,60],[2,40]]},{lab:'×2–4',v:[[2,50],[3,30],[4,20]]},{lab:'×3–6',v:[[3,40],[4,28],[5,20],[6,12]]},{lab:'×4–10',v:[[4,30],[5,22],[6,16],[7,12],[8,9],[9,6],[10,5]]}],
+  ranges:[{lab:'×1–2',cost:1,v:[[1,60],[2,40]]},{lab:'×2–4',cost:1.74,v:[[2,50],[3,30],[4,20]]},{lab:'×3–6',cost:2.5,v:[[3,40],[4,28],[5,20],[6,12]]},{lab:'×4–10',cost:3.58,v:[[4,30],[5,22],[6,16],[7,12],[8,9],[9,6],[10,5]]}],
   scatPay:{3:2,4:10,5:50},retrigger:5,
   crew:{photographer:{n:0,name:'The Photographer',fs:10,minMult:2,txt:'10 free spins · every Wild is at least ×2'},
         archaeologist:{n:1,name:'The Archaeologist',fs:8,wildBoost:2,txt:'8 free spins · Wilds land twice as often'},
@@ -37,8 +37,8 @@ function vlEval(grid,lineBet){
 const vlLocked=()=>busy||fsLeft>0||auto>0;
 function vlPanel(on){const rs=document.querySelector('#game .sr-reels');if(!rs)return;let p=rs.querySelector('.vlPanel');if(!on){p&&p.remove();return}
   if(!p){p=document.createElement('div');p.className='vlPanel';p.setAttribute('role','radiogroup');p.setAttribute('aria-label','Wild multiplier range');rs.prepend(p)}
-  p.innerHTML='<small>WILD<br>RANGE</small>'+VLT.ranges.map((r,i)=>`<button type="button" role="radio" aria-checked="${i===VL.range}" class="${i===VL.range?'on':''}" data-r="${i}">${r.lab}</button>`).join('')+'<em>test</em>';
-  p.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;if(vlLocked()){toast('Range is locked during a spin or bonus');return}VL.range=+b.dataset.r;snd(660);vlPanel(true)};
+  p.innerHTML='<small>WILD<br>RANGE</small>'+VLT.ranges.map((r,i)=>`<button type="button" role="radio" aria-checked="${i===VL.range}" class="${i===VL.range?'on':''}" data-r="${i}">${r.lab}<i>${r.cost===1?'1× bet':r.cost+'× bet'}</i></button>`).join('')+'<em>test</em>';
+  p.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;if(vlLocked()){toast('Range is locked during a spin or bonus');return}VL.range=+b.dataset.r;snd(660);vlPanel(true);hud()};
   p.classList.toggle('locked',vlLocked())}
 function vlBadges(grid){grid.forEach((col,c)=>{if(!VL.mult[c])return;col.forEach((v,r)=>{if(v!==9)return;const el=cellAt(c,r);if(!el.querySelector('.wm')){const b=document.createElement('b');b.className='wm'+(VL.mult[c]>=5?' hi':'');b.textContent='×'+VL.mult[c];el.appendChild(b)}})})}
 function vlCrew(){

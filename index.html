@@ -1537,6 +1537,7 @@ html body #game.sr.vlOn .sr-reels{display:flex!important;flex-direction:row;alig
 html body #game.sr.vlOn .sr-frame{width:min(calc(100cqw - var(--vlPW) - 8px),calc(var(--avail)*5/3))!important;height:min(var(--avail),calc(min(calc(100cqw - var(--vlPW) - 8px),calc(var(--avail)*5/3))*.96))!important}
 .vlPanel{flex:none;width:var(--vlPW);display:flex;flex-direction:column;gap:5px;padding:6px 5px;border-radius:12px;background:linear-gradient(#123a33,#08201c);border:1px solid #c9a55a;box-shadow:0 6px 16px #000a;align-self:center}
 .vlPanel small{font:800 clamp(8px,2.2cqw,10px)/1.1 var(--lm-font);letter-spacing:.06em;color:#e7c47a;text-align:center}
+.vlPanel button i{display:block;font:700 clamp(7px,2cqw,9px)/1 var(--lm-font);font-style:normal;color:#c9a55a;margin-top:3px}.vlPanel button.on i{color:#f3d98f}
 .vlPanel button{min-height:44px;border-radius:9px;background:#0b1512;color:#f3e7c9;border:1px solid #c9a55a55;font:800 clamp(11px,3.3cqw,15px)/1 var(--lm-font);padding:0 2px;white-space:nowrap}
 .vlPanel button.on{border:2px solid #f3d98f;background:linear-gradient(#3a2f12,#1a150a);color:#ffe7a8;box-shadow:0 0 10px #f3d98f55}
 .vlPanel em{font:700 8px/1 var(--lm-font);color:#c9a55a;text-align:center;font-style:normal;letter-spacing:.08em;text-transform:uppercase}
@@ -1609,7 +1610,8 @@ const M=[
 ];
 
 /* ===== New rooms (batch 1) — TEST MODE: placeholder engine = Tulip Fields table, not approved ===== */
-const testEng=()=>{const t=M[2].eng;return{pay:[...t.pay.slice(0,9),t.pay[10]],w:[...t.w.slice(0,9),t.w[10],t.w[11]],wild:9,scat:10,test:true}};
+const TEST_PAY_SCALE=0.938; /* calibrates the shared test engine to ~95% RTP (see docs/rtp) */
+const testEng=()=>{const t=M[2].eng;return{pay:[...t.pay.slice(0,9),t.pay[10]].map(r=>r.map(x=>x*TEST_PAY_SCALE)),w:[...t.w.slice(0,9),t.w[10],t.w[11]],wild:9,scat:10,test:true}};
 const NEWROOM=(name,key,tag,names)=>({name,key,card:key+'-cover',bgimg:key+'-bg',lvl:1,bg:'#0b1a3a',win:'#06101f',acc:'#ffd23d',tag,shared:true,test:true,
   syms:Array.from({length:11},(_,i)=>'@'+key+'-s'+i),feat:'@'+key+'-s11',names,eng:testEng()});
 M.push(
@@ -1644,11 +1646,11 @@ M.push(
 );
 /* ===== Valley of Legends — functional TEST prototype. Every number below is a TEST VALUE awaiting approval. ===== */
 const VLT={
-  pay:[[0,0,0,38,114,380],[0,0,0,38,114,380],[0,0,0,48,142,476],[0,0,0,12,28,96],[0,0,0,12,28,96],[0,0,0,8,20,56],[0,0,0,8,20,56],[0,0,0,6,16,48],[0,0,0,6,16,48],[0,0,0,56,190,760]],
+  pay:[[0.0,0.0,0.0,39.06,117.19,390.64],[0.0,0.0,0.0,39.06,117.19,390.64],[0.0,0.0,0.0,49.34,145.98,489.33],[0.0,0.0,0.0,12.34,28.78,98.69],[0.0,0.0,0.0,12.34,28.78,98.69],[0.0,0.0,0.0,8.22,20.56,57.57],[0.0,0.0,0.0,8.22,20.56,57.57],[0.0,0.0,0.0,6.17,16.45,49.34],[0.0,0.0,0.0,6.17,16.45,49.34],[0.0,0.0,0.0,57.57,195.32,781.28]],
   w:[3,3,2.5,7,7,9,9,10,10],scatW:1.7,
   wildReels:[1,2,3],wildChance:.14,stackChance:.45,
   mult:[[1,30],[2,25],[3,15],[4,10],[5,8],[6,5],[7,3],[8,2],[9,1],[10,1]],
-  ranges:[{lab:'×1–2',v:[[1,60],[2,40]]},{lab:'×2–4',v:[[2,50],[3,30],[4,20]]},{lab:'×3–6',v:[[3,40],[4,28],[5,20],[6,12]]},{lab:'×4–10',v:[[4,30],[5,22],[6,16],[7,12],[8,9],[9,6],[10,5]]}],
+  ranges:[{lab:'×1–2',cost:1,v:[[1,60],[2,40]]},{lab:'×2–4',cost:1.74,v:[[2,50],[3,30],[4,20]]},{lab:'×3–6',cost:2.5,v:[[3,40],[4,28],[5,20],[6,12]]},{lab:'×4–10',cost:3.58,v:[[4,30],[5,22],[6,16],[7,12],[8,9],[9,6],[10,5]]}],
   scatPay:{3:2,4:10,5:50},retrigger:5,
   crew:{photographer:{n:0,name:'The Photographer',fs:10,minMult:2,txt:'10 free spins · every Wild is at least ×2'},
         archaeologist:{n:1,name:'The Archaeologist',fs:8,wildBoost:2,txt:'8 free spins · Wilds land twice as often'},
@@ -1681,8 +1683,8 @@ function vlEval(grid,lineBet){
 const vlLocked=()=>busy||fsLeft>0||auto>0;
 function vlPanel(on){const rs=document.querySelector('#game .sr-reels');if(!rs)return;let p=rs.querySelector('.vlPanel');if(!on){p&&p.remove();return}
   if(!p){p=document.createElement('div');p.className='vlPanel';p.setAttribute('role','radiogroup');p.setAttribute('aria-label','Wild multiplier range');rs.prepend(p)}
-  p.innerHTML='<small>WILD<br>RANGE</small>'+VLT.ranges.map((r,i)=>`<button type="button" role="radio" aria-checked="${i===VL.range}" class="${i===VL.range?'on':''}" data-r="${i}">${r.lab}</button>`).join('')+'<em>test</em>';
-  p.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;if(vlLocked()){toast('Range is locked during a spin or bonus');return}VL.range=+b.dataset.r;snd(660);vlPanel(true)};
+  p.innerHTML='<small>WILD<br>RANGE</small>'+VLT.ranges.map((r,i)=>`<button type="button" role="radio" aria-checked="${i===VL.range}" class="${i===VL.range?'on':''}" data-r="${i}">${r.lab}<i>${r.cost===1?'1× bet':r.cost+'× bet'}</i></button>`).join('')+'<em>test</em>';
+  p.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;if(vlLocked()){toast('Range is locked during a spin or bonus');return}VL.range=+b.dataset.r;snd(660);vlPanel(true);hud()};
   p.classList.toggle('locked',vlLocked())}
 function vlBadges(grid){grid.forEach((col,c)=>{if(!VL.mult[c])return;col.forEach((v,r)=>{if(v!==9)return;const el=cellAt(c,r);if(!el.querySelector('.wm')){const b=document.createElement('b');b.className='wm'+(VL.mult[c]>=5?' hi':'');b.textContent='×'+VL.mult[c];el.appendChild(b)}})})}
 function vlCrew(){
@@ -1850,7 +1852,7 @@ function hud(){
   $('balTxt').textContent=fmt(S.chips);requestAnimationFrame(()=>{['balTxt','betTxt','msg','potLbl','potTxt'].forEach(id=>{const e=$(id);if(e&&e.offsetParent)fitOne(e)});document.querySelectorAll('#game .gstage>b.gpos').forEach(fitOne)});
   $('lvlStar').textContent=S.level;if($('lStar'))$('lStar').textContent=S.level;
   $('wonTxt').textContent=short(today().won);
-  $('betTxt').textContent=fmt(BETS[S.betIdx]);
+  $('betTxt').textContent=fmt(M[mi]&&M[mi].vl?Math.round(BETS[S.betIdx]*VLT.ranges[VL.range].cost):BETS[S.betIdx]);
   $('betLbl').textContent='';
   $('betDown').disabled=busy||fsLeft>0||auto>0||S.betIdx===0;
   $('betUp').disabled=busy||fsLeft>0||auto>0||S.betIdx>=maxBetIdx();
@@ -2918,11 +2920,11 @@ async function leaveOnline(){if(OL&&OL.busy)return;try{await rpc('lumora_leave',
 /* ---------- spin ---------- */
 async function doSpin(){
   if(busy)return;
-  const T=!!TW,sk=slotKey(),dl=DS[sk],cm=isCandy(),free=fsLeft>0,deal=!T&&!free&&!!dl&&dl.spins>0,bet=deal?dl.bet:BETS[S.betIdx],nl=lines().length;
+  const T=!!TW,vlc=M[mi].vl?VLT.ranges[VL.range].cost:1,sk=slotKey(),dl=DS[sk],cm=isCandy(),free=fsLeft>0,deal=!T&&!free&&!!dl&&dl.spins>0,bet=deal?dl.bet:BETS[S.betIdx],nl=lines().length;
   if(deal){dl.spins--;useDeal(sk)}
   else if(!free){
-    if(S.chips<bet){auto=0;hud();if(S.chips<BETS[0])rescue();else toast('Not enough chips for this bet');return}
-    S.chips-=bet;if(!T){S.wagered=(S.wagered||0)+bet;addLumens(bet);trackBet(sk,bet)}
+    if(S.chips<Math.round(bet*vlc)){auto=0;hud();if(S.chips<BETS[0])rescue();else toast('Not enough chips for this bet');return}
+    S.chips-=Math.round(bet*vlc);if(!T){S.wagered=(S.wagered||0)+bet;addLumens(bet);trackBet(sk,bet)}
   }else fsLeft--;
   busy=true;clearWins();
   if(cm){C.avgs[room]=C.avgs[room]?C.avgs[room]*.9+bet*.1:bet;C.pots[room]+=Math.round(bet*.03)}
@@ -2990,7 +2992,7 @@ function showPay(){
     const rows=[9,2,1,0,4,3,5,6,7,8].map(i=>`<div>${svg(mm.syms[i])}<div><b>${mm.names[i]}</b><small>3x ${short(P[i][3]*lb)} · 4x ${short(P[i][4]*lb)} · 5x ${short(P[i][5]*lb)}</small></div></div>`).join('');
     modal('Valley of Legends',`<p class="ptTest"><b>TEST VALUES — not approved</b><br>Every number here is a prototype value played with test chips.</p>
     <p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins count from the left reel to the right.</p>
-    <div class="pt"><div>${svg(mm.syms[9])}<div><b>Eagle Wild</b><small>Lands on reels 2–4, single or stacked. Each Wild reel gets a multiplier from your chosen range (${VLT.ranges.map(r=>r.lab).join(', ')}). The highest Wild multiplier on a winning combination applies. The range does not change your bet.</small></div></div>
+    <div class="pt"><div>${svg(mm.syms[9])}<div><b>Eagle Wild</b><small>Lands on reels 2–4, single or stacked. Each Wild reel gets a multiplier from your chosen range (${VLT.ranges.map(r=>r.lab).join(', ')}). The highest Wild multiplier on a winning combination applies. Higher ranges cost more per spin (${VLT.ranges.map(r=>r.lab+' = '+r.cost+'× bet').join(', ')}) so every range returns about the same on average.</small></div></div>
     <div>${svg(mm.syms[10])}<div><b>Valley Gate Scatter</b><small>3, 4 or 5 anywhere pays ${VLT.scatPay[3]}×, ${VLT.scatPay[4]}× or ${VLT.scatPay[5]}× your total bet and starts the Expedition Crew.</small></div></div>
     <div><img src="assets/vl-s11.webp" alt=""><div><b>Expedition Crew</b><small>Pick a traveller: ${Object.values(VLT.crew).map(c=>c.name.replace('The ','')+' — '+c.txt).join('; ')}. 3+ Scatters during free spins add ${VLT.retrigger} spins. Free-spin wins are not doubled.</small></div></div>${rows}</div>`,'Close');return}
   const m=M[mi],nl=lines().length,lb=BETS[S.betIdx]/nl;
