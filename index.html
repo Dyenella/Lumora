@@ -815,7 +815,7 @@ body.ingame .top{display:none}
   </section>
   <div class="sr-play">
   <section class="sr-reels"><div class="sr-frame reelWrap"><div class="reels" id="reels"></div></div></section>
-  <section class="sr-win"><div class="msg" id="msg"><span>Good luck!</span></div><div class="fsBar hidden" id="fsBar"></div><b class="testBadge hidden" id="testBadge">TEST MODE · placeholder payouts</b></section>
+  <section class="sr-win"><div class="msg" id="msg"><span>Good luck!</span></div><div class="fsBar hidden" id="fsBar"></div><b class="testBadge hidden" id="testBadge">TEST MODE · placeholder payouts</b></section><div class="puzDemo hidden" id="puzDemo"></div>
   <section class="sr-chat"><div class="sr-chatbar chat"><div class="chatIco"><svg viewBox="0 0 24 20"><path d="M3 2h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="7" cy="8.5" r="1.6" fill="#e4589a"/><circle cx="12" cy="8.5" r="1.6" fill="#e4589a"/><circle cx="17" cy="8.5" r="1.6" fill="#e4589a"/></svg>Room</div><div id="chatLog"></div></div></section>
   </div>
   <footer class="sr-ctrl bottom">
@@ -1485,6 +1485,36 @@ html body .sr .sr-frame .cell{padding:6% 6%!important}
 html body .sr .sr-frame .cell>*{max-width:96%!important;max-height:94%!important}
 html body #game.sr .sr-frame{height:min(var(--avail),calc(min(100cqw,var(--avail)*5/3)*.96))!important}
 html body #game.sr .sr-play{justify-content:space-evenly!important}
+
+/* second expansion themes + feature demo visuals */
+.sr[data-theme="hs"]{--sr-bg:url(assets/hs-bg.webp);--reelBg1:#3a0b12;--reelBg2:#1f0509}
+.sr[data-theme="ww"]{--sr-bg:url(assets/ww-bg.webp);--reelBg1:#3a2414;--reelBg2:#1f130a}
+.sr[data-theme="dd"]{--sr-bg:url(assets/dd-bg.webp);--reelBg1:#16301a;--reelBg2:#0b1a0d}
+.sr[data-theme="hm"]{--sr-bg:url(assets/hm-bg.webp);--reelBg1:#2a1238;--reelBg2:#16091e}
+.sr[data-theme="gp"]{--sr-bg:url(assets/gp-bg.webp);--reelBg1:#1b2230;--reelBg2:#0d1119}
+.sr[data-theme="mp"]{--sr-bg:url(assets/mp-bg.webp);--reelBg1:#3a2230;--reelBg2:#1f1219}
+.sr[data-theme="sk"]{--sr-bg:url(assets/sk-bg.webp);--reelBg1:#1a3a64;--reelBg2:#0e2140}
+.sr[data-theme="ro"]{--sr-bg:url(assets/ro-bg.webp);--reelBg1:#3a0c14;--reelBg2:#1f060b}
+.sr[data-theme="or"]{--sr-bg:url(assets/or-bg.webp);--reelBg1:#1a2c5a;--reelBg2:#0d1734}
+.sr[data-theme="cf"]{--sr-bg:url(assets/cf-bg.webp);--reelBg1:#3a1446;--reelBg2:#1f0a26}
+html body .sr .testBadge.demoOn{color:#2a1c05;background:linear-gradient(#f3d98f,#c99a3c)}
+html body .sr .featDemoB{position:absolute;left:50%;top:calc(var(--seat)*1.2 + 30px);translate:-50% 0;z-index:6;font:800 clamp(9px,2.6cqw,12px)/1 var(--lm-font);letter-spacing:.05em;color:#2a1c05;background:linear-gradient(#f3d98f,#c99a3c);border-radius:999px;padding:.5em 1em;box-shadow:0 4px 12px #000a;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+html body .sr .puzDemo{position:absolute;left:50%;top:38%;translate:-50% 0;z-index:7;display:grid;gap:8px;justify-items:center;padding:12px 16px;border-radius:16px;background:linear-gradient(#24211e,#121110);border:1px solid #c9a55a;color:#f3e7c9;font:700 12px/1 var(--lm-font);box-shadow:0 10px 26px #000c}
+.puzDemo .pzp{display:grid;grid-template-columns:repeat(2,44px);gap:4px}.puzDemo .pzp i{width:44px;height:44px;border-radius:8px;background:#ffffff12;border:1px dashed #c9a55a88;transition:background .3s,transform .3s}
+.puzDemo .pzp i.on:nth-child(1){background:#d33}.puzDemo .pzp i.on:nth-child(2){background:#2a6fe0}.puzDemo .pzp i.on:nth-child(3){background:#2fae4a}.puzDemo .pzp i.on:nth-child(4){background:#f0c330}.puzDemo .pzp i.on{transform:scale(1.04);border-style:solid}
+#reels .cell.demoHi{box-shadow:inset 0 0 0 2px #f3d98f,inset 0 0 18px #f3d98f66;border-radius:8px}
+#reels .cell.locked{box-shadow:inset 0 0 0 3px #e7c47a,inset 0 0 20px #e7c47a88;border-radius:8px;position:relative}
+#reels .cell.locked::after{content:"LOCK";position:absolute;right:4%;top:4%;font:800 9px/1 var(--lm-font);color:#2a1c05;background:#e7c47a;border-radius:6px;padding:2px 4px}
+#reels .cell .dbl{display:grid;grid-template-rows:1fr 1fr;height:100%;width:100%;place-items:center}#reels .cell .dbl img{max-height:100%!important;max-width:70%!important}
+#reels.xRows .cell{height:calc(100cqh/4)!important;transition:height .4s var(--ease-out)}
+#reels .cell.newRow{animation:moRise .4s var(--ease-out)}
+@keyframes dFlip{0%{scale:1 1}50%{scale:0 1}100%{scale:1 1}}#reels .cell.flip img{animation:dFlip .32s ease-in-out}
+#reels .reel.spinBlur img{filter:blur(2px)}
+@keyframes dMorph{0%{scale:.6;opacity:.3}100%{scale:1;opacity:1}}#reels .cell.morph img{animation:dMorph .35s var(--ease-out)}
+@keyframes dPop{to{scale:.2;opacity:0}}#reels .cell.pop img{animation:dPop .4s ease-in forwards}
+@keyframes dDrop{from{translate:0 -120%;opacity:0}to{translate:0 0;opacity:1}}#reels .cell.drop img{animation:dDrop .45s var(--ease-out)}
+#reels .cell.clus{background:#f3d98f1f;box-shadow:inset 0 0 0 1px #f3d98f99}
+#reels .reel.xw{box-shadow:inset 0 0 0 2px #f3d98f,inset 0 0 30px #f3d98f55;border-radius:10px}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
@@ -1567,6 +1597,48 @@ M.push(
  NEWROOM('Clockwork Cairo','cc','Sun disc multiplier · test mode',['Scarab','Sphinx','Ankh','Lapis Vase','Ibis','Obelisk','Astrolabe','Collar Necklace','Papyrus','Falcon Wild','Sun Disc Scatter'])
 );
 M.forEach(m=>{if(m.test&&!['pl','lf','aa'].includes(m.key))m.shared=false});
+
+/* ===== Second expansion (rooms 11-20) — TEST MODE, features are visual demos only (no payout, no economy change) ===== */
+const NEWROOM2=(name,key,tag,demo,names)=>({...NEWROOM(name,key,tag,names),shared:false,exp2:true,demo});
+M.push(
+ NEWROOM2('Hollywood Stars','hs','Double symbols · test mode','double',['Film Camera','Clapperboard','Cinema Seat','Popcorn','Film Reel','Megaphone','Red Heel','Star Trophy','Spotlight','Star Wild','Golden Ticket Scatter']),
+ NEWROOM2('Wild West Express','ww','Lock & respin · test mode','lock',['Cowboy Hat','Cowboy Boot','Horseshoe','Pocket Watch','Lantern','Saddle','Bandana','Cactus','Locomotive','Golden Express Wild','Golden Spike Scatter']),
+ NEWROOM2('Dinosaur Dynasty','dd','Expanding reels · test mode','expand',['Amber','Fern','Dino Egg','Ammonite','Triceratops','Stegosaurus','Brachiosaurus','Raptor','T-Rex','Fossil Wild','Amber Egg Scatter']),
+ NEWROOM2('Haunted Manor','hm','Mystery symbols · test mode','mystery',['Ghost','Lantern','Black Cat','Spell Book','Pumpkin','Candelabra','Mantel Clock','Vampire','Skeleton Key','Ghost Wild','Crystal Ball Scatter']),
+ NEWROOM2('Grand Prix','gp','Second chance · test mode','second',['Helmet','Racing Tyre','Stopwatch','Checkered Flag','Gloves','Steering Wheel','Trophy','Classic Racer','Race Car','Winged Shield Wild','Crossed Flags Scatter']),
+ NEWROOM2('Masterpiece','mp','Symbol transformation · test mode','transform',['Brushes','Paint Tube','Paint Pot','Palette Dish','Marble Bust','Framed Painting','Paint Box','Easel','Pigments','Gold Palette Wild','Rainbow Frame Scatter']),
+ NEWROOM2('Sky Kingdom','sk','Cascading reels · test mode','cascade',['Sun Cloud','Balloon','Bluebird','Floating Isle','Golden Feather','Sky Tower','Sky Crystal','Airship','Pegasus','Winged Crown Wild','Sky Castle Scatter']),
+ NEWROOM2('Royal Orchestra','ro','Symbol clusters · test mode','cluster',['Violin','French Horn','Clarinet','Trumpet','Flute','Harp','Cello','Grand Piano','Baton','Treble Clef Wild','Podium Scatter']),
+ NEWROOM2('Olympus Rising','or','Expanding wild · test mode','xwild',['Laurel','Amphora','Owl Shield','Olive Branch','Column','Winged Sandal','Goddess','Temple','Sky Father','Lightning Wild','Winged Bolt Scatter']),
+ NEWROOM2('Carnival of Wonders','cf','Community puzzle · test mode','puzzle',['Carousel Horse','Jester Hat','Magic Hat','Balloon','Ticket','Ferris Wheel','Juggling Pins','Trumpet','Ringmaster','Star Wand Wild','Carousel Scatter'])
+);
+/* ---- feature demo engine: visual only, restores the grid afterwards, never touches chips or results ---- */
+const _sl=ms=>new Promise(r=>setTimeout(r,document.documentElement.classList.contains('lm-calm')?Math.min(ms,250):ms));
+const _img=(k,n)=>`<img src="assets/${k}-s${n}.webp" alt="" draggable="false">`;
+const _rnd=n=>Math.floor(Math.random()*n);
+async function featureDemo(){
+  const m=M[mi];if(!m.demo||busy)return;busy=true;const R=$('reels'),save=R.innerHTML,k=m.key;
+  
+  const tb=$('testBadge'),tbTxt=tb.textContent;tb.classList.add('demoOn');tb.textContent='DEMO · '+m.tag.split(' · ')[0]+' · no payout';const C=(c,r)=>cellAt(c,r),set=(c,r,n)=>{C(c,r).innerHTML=_img(k,n)};
+  try{
+  if(m.demo==='double'){for(const [c,r] of [[0,1],[2,0],[3,2]]){const n=_rnd(9);C(c,r).innerHTML=`<div class="dbl">${_img(k,n)+_img(k,n)}</div>`;C(c,r).classList.add('demoHi');await _sl(350)}await _sl(1800)}
+  else if(m.demo==='lock'){const L=[[0,0],[2,1],[4,2]];L.forEach(([c,r])=>{set(c,r,8);C(c,r).classList.add('locked')});await _sl(900);
+    for(let t=0;t<6;t++){for(let c=0;c<5;c++)for(let r=0;r<3;r++)if(!L.some(([a,b])=>a===c&&b===r))set(c,r,_rnd(9));await _sl(110)}await _sl(1500)}
+  else if(m.demo==='expand'){R.classList.add('xRows');[...R.querySelectorAll('.reel')].forEach(re=>{const d=document.createElement('div');d.className='cell newRow';d.innerHTML=_img(k,_rnd(9));re.firstElementChild.appendChild(d)});await _sl(2600)}
+  else if(m.demo==='mystery'){const P=[[1,0],[1,2],[3,1],[4,0]];P.forEach(([c,r])=>{set(c,r,11);C(c,r).classList.add('demoHi')});await _sl(1000);const n=_rnd(9);
+    for(const [c,r] of P){C(c,r).classList.add('flip');await _sl(160);set(c,r,n)}await _sl(1600)}
+  else if(m.demo==='second'){const re=R.children[3];re.classList.add('demoHi','spinBlur');for(let t=0;t<8;t++){for(let r=0;r<3;r++)set(3,r,_rnd(9));await _sl(100)}re.classList.remove('spinBlur');await _sl(1600)}
+  else if(m.demo==='transform'){const P=[[0,2],[1,1],[2,2],[4,1]];P.forEach(([c,r])=>C(c,r).classList.add('demoHi'));await _sl(800);const n=_rnd(9);
+    for(const [c,r] of P){C(c,r).classList.add('morph');set(c,r,n);await _sl(220)}await _sl(1500)}
+  else if(m.demo==='cascade'){const P=[[0,1],[1,1],[2,1]];P.forEach(([c,r])=>C(c,r).classList.add('demoHi'));await _sl(700);P.forEach(([c,r])=>C(c,r).classList.add('pop'));await _sl(450);
+    P.forEach(([c,r])=>{set(c,r,_rnd(9));C(c,r).classList.remove('pop','demoHi');C(c,r).classList.add('drop')});await _sl(1800)}
+  else if(m.demo==='cluster'){const n=_rnd(9),G=[[1,0],[2,0],[1,1],[2,1],[2,2]];G.forEach(([c,r])=>{set(c,r,n);C(c,r).classList.add('clus')});await _sl(2400)}
+  else if(m.demo==='xwild'){for(let r=0;r<3;r++)C(2,r).classList.add('demoHi');set(2,1,9);await _sl(700);R.children[2].classList.add('xw');for(let r=0;r<3;r++)set(2,r,9);await _sl(1900)}
+  else if(m.demo==='puzzle'){const pz=$('puzDemo');pz.classList.remove('hidden');pz.innerHTML='<b>COMMUNITY PUZZLE · demo</b><div class="pzp">'+[0,1,2,3].map(i=>`<i data-i="${i}"></i>`).join('')+'</div>';
+    for(let i=0;i<4;i++){await _sl(550);pz.querySelectorAll('i')[i].classList.add('on')}await _sl(1500);pz.classList.add('hidden')}
+  }finally{R.innerHTML=save;R.classList.remove('xRows');tb.textContent=tbTxt;tb.classList.remove('demoOn');busy=false}
+}
+
 /* shared-scatter visual: a transparent icon travels from the player to each recipient seat (visual only, reward logic unchanged) */
 function flyShare(src,fromEl,toEls){
   if(!fromEl||!toEls||!toEls.length)return Promise.resolve();
@@ -2010,7 +2082,7 @@ const GSTAGE={"Candy Works":{"img": "cw-room", "ar": 0.5128498001142204, "ca": "
 let gMoved=[];
 function fitText(el){fitOne(el)}
 function unstageGame(){}
-const SRTHEME={'Summer Paradise':{t:'sp',logo:'sp-logo'},'Candy Works':{t:'cw',logo:'logo'},'Tulip Fields':{t:'tf'},'Cosmic Voyage':{t:'cv'},'Neon Fruit':{t:'nf'},'Pearl Lagoon':{t:'pl'},'Lantern Festival':{t:'lf'},'Arctic Aurora':{t:'aa'},'Steam & Brass':{t:'sb'},'Safari Expedition':{t:'se'},'Enchanted Bakery':{t:'eb'},'Moonlit Masquerade':{t:'mm'},'Emerald Sanctuary':{t:'es'},'Dragon Forge':{t:'df'},'Clockwork Cairo':{t:'cc'}};
+const SRTHEME={'Summer Paradise':{t:'sp',logo:'sp-logo'},'Candy Works':{t:'cw',logo:'logo'},'Tulip Fields':{t:'tf'},'Cosmic Voyage':{t:'cv'},'Neon Fruit':{t:'nf'},'Pearl Lagoon':{t:'pl'},'Lantern Festival':{t:'lf'},'Arctic Aurora':{t:'aa'},'Steam & Brass':{t:'sb'},'Safari Expedition':{t:'se'},'Enchanted Bakery':{t:'eb'},'Moonlit Masquerade':{t:'mm'},'Emerald Sanctuary':{t:'es'},'Dragon Forge':{t:'df'},'Clockwork Cairo':{t:'cc'},'Hollywood Stars':{t:'hs'},'Wild West Express':{t:'ww'},'Dinosaur Dynasty':{t:'dd'},'Haunted Manor':{t:'hm'},'Grand Prix':{t:'gp'},'Masterpiece':{t:'mp'},'Sky Kingdom':{t:'sk'},'Royal Orchestra':{t:'ro'},'Olympus Rising':{t:'or'},'Carnival of Wonders':{t:'cf'}};
 function srFitWatch(root){root.querySelectorAll('.sr-fit,.sr-win>*').forEach(el=>{if(el._fit)return;el._fit=1;new MutationObserver(()=>requestAnimationFrame(()=>fitOne(el))).observe(el,{childList:true,characterData:true,subtree:true})});requestAnimationFrame(()=>root.querySelectorAll('.sr-fit,.sr-win>*').forEach(fitOne))}
 
 /* ===== Motion system: ambient layers, pause, calm setting ===== */
@@ -2792,7 +2864,7 @@ const freeChips=()=>{if(S.lastBonus+BONUS_MS>Date.now()){toast('Next free chips 
 $('cShop').onclick=()=>openShop();$('addBtn').onclick=freeChips;
 $('seats').onclick=e=>{if(e.target.closest('[data-inv]'))toast('Invites work once rooms go online')};
 $('menuBtn').onclick=()=>{{const w=$('winBig');w&&w.classList.remove('show')}
-  openOv(`<h2>Menu</h2><div class="menuL"><button class="cb gold" id="mLobby">Back to lobby</button><button class="cb" id="mPay">Paytable &amp; rules</button><button class="cb" id="mMax">Max bet</button><button class="cb" id="mProf">My profile</button><button class="cb" id="mHelp">Help center</button><button class="cb" id="mSnd">Sound: ${S.muted?'off':'on'}</button><button class="cb" id="mMot">Animations: ${motionCalm()?'reduced':'full'}</button></div><button class="ok" id="ovOk">Close</button>`);
+  openOv(`<h2>Menu</h2><div class="menuL"><button class="cb gold" id="mLobby">Back to lobby</button><button class="cb" id="mPay">Paytable &amp; rules</button><button class="cb" id="mMax">Max bet</button><button class="cb" id="mProf">My profile</button><button class="cb" id="mHelp">Help center</button><button class="cb" id="mSnd">Sound: ${S.muted?'off':'on'}</button>${M[mi].demo?'<button class="cb" id="mDemo">Feature demo (no payout)</button>':''}<button class="cb" id="mMot">Animations: ${motionCalm()?'reduced':'full'}</button></div><button class="ok" id="ovOk">Close</button>`);
   $('ovOk').onclick=closeOv;
   $('mLobby').onclick=()=>{closeOv();toLobby()};
   $('mPay').onclick=()=>{closeOv();showPay()};
@@ -2800,6 +2872,7 @@ $('menuBtn').onclick=()=>{{const w=$('winBig');w&&w.classList.remove('show')}
   $('mProf').onclick=()=>{closeOv();openProfile()};
   $('mHelp').onclick=()=>{closeOv();openHelp()};
   $('mSnd').onclick=()=>{S.muted=!S.muted;muteIcon();save();$('mSnd').textContent='Sound: '+(S.muted?'off':'on')};
+  if($('mDemo'))$('mDemo').onclick=()=>{closeOv();setTimeout(featureDemo,250)};
   $('mMot').onclick=()=>{setCalm(!motionCalm());$('mMot').textContent='Animations: '+(motionCalm()?'reduced':'full')};
 };
 $('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);S.photo=c.toDataURL('image/jpeg',.8);save();seats();$('lFace').innerHTML=faceHTML();const pa=document.querySelector('.pfOv #pfAv');if(pa)pa.innerHTML=faceHTML();URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);e.target.value=''};
