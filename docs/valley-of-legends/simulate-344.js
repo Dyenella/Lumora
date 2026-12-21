@@ -3,7 +3,7 @@ global.window={};const fs=require('fs');
 let eng=fs.readFileSync('/home/claude/vl_engine.js','utf8').split('const vlLocked')[0];
 eval(eng+';global.VLT=VLT;global.VL=VL;global.vlGrid=vlGrid;global.vlEval=vlEval;global.vlWeighted=vlWeighted;global.vlCoinFx=vlCoinFx;global.VLINES=VLINES;');
 const N=+process.argv[2]||1e6,ms=(process.argv[3]||'1,2,3,4,5,6,7,8,9,10').split(',').map(Number),lb=1/VLINES.length,out=[];
-for(const m of ms){VL.m=m;let bet=0,win=0,trig=0,fsWin=0,maxW=0,hits=0,fsSpins=0,coinsT=0;
+for(const m of ms){let bet=0,win=0,trig=0,fsWin=0,maxW=0,hits=0,fsSpins=0,coinsT=0;
   for(let i=0;i<N;i++){bet+=1;VL.fs=false;VL.fsW=[];let r=vlEval(vlGrid(),lb);win+=r.total;if(r.total>0)hits++;let tot=r.total;
     if(r.free){trig++;let f=vlWeighted(VLT.fsClock);const w=vlWeighted(VLT.wildClock);VL.fs=true;VL.fsW=w<0?[]:[w];
       while(f>0){f--;fsSpins++;const q=vlEval(vlGrid(),lb);win+=q.total;fsWin+=q.total;tot+=q.total;

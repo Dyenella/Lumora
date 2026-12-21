@@ -139,3 +139,10 @@ Besluit van Alejandro: alle spellen rond 95%. Daarom:
 - Expedition Crew (kaartkeuze) verwijderd.
 - Paytable ×1.083; prijs per stand ×1..×10 = 1 / 1.74 / 2.49 / 3.23 / 3.97 / 4.71 / 5.45 / 6.2 / 6.94 / 7.68 → elke stand ≈95% (1M spins per stand, `simulation-344-1M.json`).
 - Alles testwaarden; niet goedgekeurd voor productie.
+
+## Update 21 dec (3) — multiplier-rol per spin
+- Speler kiest geen multiplier meer. Bij elke spin draait links een multiplier-rol mee (stopt vóór de symbolen): ×1 30% · ×2 22% · ×3 15% · ×4 10% · ×5 8% · ×6 5% · ×7 4% · ×8 3% · ×9 2% · ×10 1% (gemiddeld ×3,09).
+- De multiplier geldt voor elke lijnwinst van die spin (niet voor de scatterprijs). Ook in free spins.
+- Elke spin kost gewoon de inzet; prijzen per stand vervallen. Paytable ×0,3245 → RTP ≈95% (2M-runs: 94,6 / 94,7 / 95,4%).
+- Klok: antieke messing klok (SVG), tikt per vak, loopt uit met kleine terugvering; vakken = echte kansen.
+- Meer kleur rond de rollen (jade/turquoise/goud, gekleurde rand en scheidingslijnen, gloed achter Wild/Scatter/Coin). Symbolen ongewijzigd.
