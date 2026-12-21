@@ -1,0 +1,122 @@
+[
+ {
+  "mult": "x1",
+  "spins": 1000000,
+  "RTP": "94.67%",
+  "bonusShare": "9.8%",
+  "trigger": "1 in 156",
+  "avgFreeSpins": "9.69",
+  "coinFlipsPerBonus": "0.83",
+  "hitRate": "29.5%",
+  "maxWinXbet": 251,
+  "costFactorFor95": "0.997"
+ },
+ {
+  "mult": "x2",
+  "spins": 1000000,
+  "RTP": "164.84%",
+  "bonusShare": "10.4%",
+  "trigger": "1 in 160",
+  "avgFreeSpins": "9.64",
+  "coinFlipsPerBonus": "0.83",
+  "hitRate": "29.6%",
+  "maxWinXbet": 820,
+  "costFactorFor95": "1.735"
+ },
+ {
+  "mult": "x3",
+  "spins": 1000000,
+  "RTP": "237.97%",
+  "bonusShare": "10.5%",
+  "trigger": "1 in 159",
+  "avgFreeSpins": "9.66",
+  "coinFlipsPerBonus": "0.82",
+  "hitRate": "29.7%",
+  "maxWinXbet": 937,
+  "costFactorFor95": "2.505"
+ },
+ {
+  "mult": "x4",
+  "spins": 1000000,
+  "RTP": "310.27%",
+  "bonusShare": "10.9%",
+  "trigger": "1 in 156",
+  "avgFreeSpins": "9.69",
+  "coinFlipsPerBonus": "0.84",
+  "hitRate": "29.6%",
+  "maxWinXbet": 852,
+  "costFactorFor95": "3.266"
+ },
+ {
+  "mult": "x5",
+  "spins": 1000000,
+  "RTP": "379.48%",
+  "bonusShare": "10.7%",
+  "trigger": "1 in 160",
+  "avgFreeSpins": "9.73",
+  "coinFlipsPerBonus": "0.85",
+  "hitRate": "29.6%",
+  "maxWinXbet": 1666,
+  "costFactorFor95": "3.995"
+ },
+ {
+  "mult": "x6",
+  "spins": 1000000,
+  "RTP": "446.93%",
+  "bonusShare": "11.0%",
+  "trigger": "1 in 160",
+  "avgFreeSpins": "9.67",
+  "coinFlipsPerBonus": "0.85",
+  "hitRate": "29.6%",
+  "maxWinXbet": 1621,
+  "costFactorFor95": "4.705"
+ },
+ {
+  "mult": "x7",
+  "spins": 1000000,
+  "RTP": "516.38%",
+  "bonusShare": "11.4%",
+  "trigger": "1 in 155",
+  "avgFreeSpins": "9.63",
+  "coinFlipsPerBonus": "0.82",
+  "hitRate": "29.5%",
+  "maxWinXbet": 1294,
+  "costFactorFor95": "5.436"
+ },
+ {
+  "mult": "x8",
+  "spins": 1000000,
+  "RTP": "591.53%",
+  "bonusShare": "11.2%",
+  "trigger": "1 in 156",
+  "avgFreeSpins": "9.69",
+  "coinFlipsPerBonus": "0.83",
+  "hitRate": "29.6%",
+  "maxWinXbet": 1538,
+  "costFactorFor95": "6.227"
+ },
+ {
+  "mult": "x9",
+  "spins": 1000000,
+  "RTP": "659.43%",
+  "bonusShare": "11.0%",
+  "trigger": "1 in 157",
+  "avgFreeSpins": "9.67",
+  "coinFlipsPerBonus": "0.82",
+  "hitRate": "29.6%",
+  "maxWinXbet": 2066,
+  "costFactorFor95": "6.941"
+ },
+ {
+  "mult": "x10",
+  "spins": 1000000,
+  "RTP": "730.83%",
+  "bonusShare": "10.9%",
+  "trigger": "1 in 161",
+  "avgFreeSpins": "9.64",
+  "coinFlipsPerBonus": "0.83",
+  "hitRate": "29.6%",
+  "maxWinXbet": 2437,
+  "costFactorFor95": "7.693"
+ }
+]

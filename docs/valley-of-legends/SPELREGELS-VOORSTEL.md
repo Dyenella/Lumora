@@ -130,3 +130,12 @@ Besluit van Alejandro: alle spellen rond 95%. Daarom:
 - Paytable ×1.368 zodat ×1 op ≈95% uitkomt.
 - Crew-perk The Photographer: was "minimaal ×2", nu "+1 op je gekozen multiplier (max ×10)" — voorstel, nog niet goedgekeurd.
 - Keuze zit vast tijdens spin en free spins. Nog steeds alleen testmodus.
+
+## Update 21 dec (2) — nieuw speelveld en nieuwe bonus (op aanwijzing van Alejandro)
+- Rollen 3-4-4-4-3 (18 posities), 40 vaste winlijnen (`VLINES`, rij-index binnen elke rol).
+- Scatter alleen op rol 2, 3 en 4, max één per rol. 3 scatters = 2× totale inzet + bonus. Bonus ≈ 1 op 157 spins.
+- Bonus: klok 1 bepaalt 7–11 free spins (30/25/20/15/10%), klok 2 bepaalt welk poppetje (Photographer, Archaeologist, Mountain Guide) wild is, of geen (elk 25%). Klokvakken zijn even groot als de echte kansen.
+- Free spins: elke Wild (Eagle én wild-poppetje) gebruikt de gekozen multiplier ×1–×10. Coins (3% per positie, alleen free spins): bij 2 of 3 coins één omdraaien → +1 spin 45% / +2 spins 30% / extra poppetje wild 25%. Niet-gekozen coins worden niet onthuld (geen near-miss).
+- Expedition Crew (kaartkeuze) verwijderd.
+- Paytable ×1.083; prijs per stand ×1..×10 = 1 / 1.74 / 2.49 / 3.23 / 3.97 / 4.71 / 5.45 / 6.2 / 6.94 / 7.68 → elke stand ≈95% (1M spins per stand, `simulation-344-1M.json`).
+- Alles testwaarden; niet goedgekeurd voor productie.
