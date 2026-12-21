@@ -1,0 +1,38 @@
+[
+ {
+  "range": "×1–2",
+  "spins": 2000000,
+  "RTP": "92.41%",
+  "trigger": "1 in 160",
+  "hitRate": "35.4%",
+  "maxWinXbet": 449,
+  "costFactorFor95": "0.97"
+ },
+ {
+  "range": "×2–4",
+  "spins": 2000000,
+  "RTP": "161.31%",
+  "trigger": "1 in 158",
+  "hitRate": "35.5%",
+  "maxWinXbet": 1016,
+  "costFactorFor95": "1.70"
+ },
+ {
+  "range": "×3–6",
+  "spins": 2000000,
+  "RTP": "230.16%",
+  "trigger": "1 in 159",
+  "hitRate": "35.5%",
+  "maxWinXbet": 1218,
+  "costFactorFor95": "2.42"
+ },
+ {
+  "range": "×4–10",
+  "spins": 2000000,
+  "RTP": "329.54%",
+  "trigger": "1 in 159",
+  "hitRate": "35.5%",
+  "maxWinXbet": 1777,
+  "costFactorFor95": "3.47"
+ }
+]

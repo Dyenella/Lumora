@@ -1531,6 +1531,20 @@ html body .sr.isTest .sr-bal::after{content:"TEST CHIPS";position:absolute;left:
 .vlCard .vlFace img{width:86%;border-radius:8px}.vlCard .vlFace b{font:800 clamp(9px,2.6vw,12px)/1.1 var(--lm-font);color:#f3e7c9}.vlCard .vlFace small{font:600 clamp(8px,2.2vw,10px)/1.15 var(--lm-font);color:#e7c47a}
 .vlCard.open .vlBack{transform:rotateY(-180deg)}.vlCard.open .vlFace{transform:rotateY(0)}
 html body #ov .box:has(.vlCrew){background:linear-gradient(#24211e,#121110)!important;border:1px solid #c9a55a!important}html body #ov .box:has(.vlCrew) h2{color:#e7c47a!important;font-family:Georgia,serif!important;text-shadow:none!important}
+
+html body #game.sr.vlOn{--vlPW:clamp(56px,15cqw,78px)}
+html body #game.sr.vlOn .sr-reels{display:flex!important;flex-direction:row;align-items:center;justify-content:center;gap:clamp(4px,1.4cqw,8px)}
+html body #game.sr.vlOn .sr-frame{width:min(calc(100cqw - var(--vlPW) - 8px),calc(var(--avail)*5/3))!important;height:min(var(--avail),calc(min(calc(100cqw - var(--vlPW) - 8px),calc(var(--avail)*5/3))*.96))!important}
+.vlPanel{flex:none;width:var(--vlPW);display:flex;flex-direction:column;gap:5px;padding:6px 5px;border-radius:12px;background:linear-gradient(#123a33,#08201c);border:1px solid #c9a55a;box-shadow:0 6px 16px #000a;align-self:center}
+.vlPanel small{font:800 clamp(8px,2.2cqw,10px)/1.1 var(--lm-font);letter-spacing:.06em;color:#e7c47a;text-align:center}
+.vlPanel button{min-height:44px;border-radius:9px;background:#0b1512;color:#f3e7c9;border:1px solid #c9a55a55;font:800 clamp(11px,3.3cqw,15px)/1 var(--lm-font);padding:0 2px;white-space:nowrap}
+.vlPanel button.on{border:2px solid #f3d98f;background:linear-gradient(#3a2f12,#1a150a);color:#ffe7a8;box-shadow:0 0 10px #f3d98f55}
+.vlPanel em{font:700 8px/1 var(--lm-font);color:#c9a55a;text-align:center;font-style:normal;letter-spacing:.08em;text-transform:uppercase}
+.vlPanel.locked button{opacity:.55}.vlPanel.locked button.on{opacity:1}
+body.vlRoom #ov .box{background:linear-gradient(#1a2a26,#0b1512)!important;border:1px solid #c9a55a!important;box-shadow:0 14px 34px #000c!important}
+body.vlRoom #ov .box h2{color:#e7c47a!important;font-family:Georgia,"Times New Roman",serif!important;text-shadow:none!important}
+body.vlRoom #ov .box .big{color:#f6dc95!important;text-shadow:0 2px 0 #6b4a12!important;-webkit-text-stroke:0!important}
+body.vlRoom #ov .box .ok{background:linear-gradient(#f3d98f,#c99a3c)!important;color:#2a1c05!important;border:1px solid #e7c47a!important;box-shadow:0 3px 10px #0008!important;text-shadow:none!important}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
@@ -1630,19 +1644,20 @@ M.push(
 );
 /* ===== Valley of Legends — functional TEST prototype. Every number below is a TEST VALUE awaiting approval. ===== */
 const VLT={
-  pay:[[0,0,0,19,57,190],[0,0,0,19,57,190],[0,0,0,24,71,238],[0,0,0,6,14,48],[0,0,0,6,14,48],[0,0,0,4,10,28],[0,0,0,4,10,28],[0,0,0,3,8,24],[0,0,0,3,8,24],[0,0,0,28,95,380]],
+  pay:[[0,0,0,38,114,380],[0,0,0,38,114,380],[0,0,0,48,142,476],[0,0,0,12,28,96],[0,0,0,12,28,96],[0,0,0,8,20,56],[0,0,0,8,20,56],[0,0,0,6,16,48],[0,0,0,6,16,48],[0,0,0,56,190,760]],
   w:[3,3,2.5,7,7,9,9,10,10],scatW:1.7,
   wildReels:[1,2,3],wildChance:.14,stackChance:.45,
   mult:[[1,30],[2,25],[3,15],[4,10],[5,8],[6,5],[7,3],[8,2],[9,1],[10,1]],
+  ranges:[{lab:'×1–2',v:[[1,60],[2,40]]},{lab:'×2–4',v:[[2,50],[3,30],[4,20]]},{lab:'×3–6',v:[[3,40],[4,28],[5,20],[6,12]]},{lab:'×4–10',v:[[4,30],[5,22],[6,16],[7,12],[8,9],[9,6],[10,5]]}],
   scatPay:{3:2,4:10,5:50},retrigger:5,
   crew:{photographer:{n:0,name:'The Photographer',fs:10,minMult:2,txt:'10 free spins · every Wild is at least ×2'},
         archaeologist:{n:1,name:'The Archaeologist',fs:8,wildBoost:2,txt:'8 free spins · Wilds land twice as often'},
         guide:{n:2,name:'The Mountain Guide',fs:12,txt:'12 free spins · the longest expedition'}}
 };
-const VL={mult:[0,0,0,0,0],perk:null};window.__lmQA={VL};
+const VL={mult:[0,0,0,0,0],perk:null,range:0};window.__lmQA={VL};
 const _vlw=()=>VLT.w.concat([VLT.scatW]),_vlwt=()=>_vlw().reduce((a,b)=>a+b,0);
 function _vlPick(){let x=Math.random()*_vlwt();const w=_vlw();for(let i=0;i<w.length;i++){x-=w[i];if(x<0)return i===9?10:i}return 0}
-function _vlMult(){const t=VLT.mult.reduce((a,b)=>a+b[1],0);let x=Math.random()*t;for(const [m,w] of VLT.mult){x-=w;if(x<0)return m}return 1}
+function _vlMult(){const T=(VLT.ranges[VL.range]||VLT.ranges[0]).v,t=T.reduce((a,b)=>a+b[1],0);let x=Math.random()*t;for(const [m,w] of T){x-=w;if(x<0)return m}return T[0][0]}
 function vlGrid(){
   const q=window.__lmQA&&__lmQA.next;if(q&&q.length){const x=q.shift();VL.mult=x.m.slice();return x.g.map(c=>c.slice())} /* QA harness: scripted grids for tests only */
   const p=VL.perk&&VLT.crew[VL.perk]||{},g=[0,1,2,3,4].map(()=>[_vlPick(),_vlPick(),_vlPick()]);VL.mult=[0,0,0,0,0];
@@ -1663,6 +1678,12 @@ function vlEval(grid,lineBet){
   if(k>=3){const amt=VLT.scatPay[k]*lineBet*LINES.length;total+=amt;free=-1;wins.push({scatter:true,cells:sc,n:k,amt})}
   return {total,wins,free};
 }
+const vlLocked=()=>busy||fsLeft>0||auto>0;
+function vlPanel(on){const rs=document.querySelector('#game .sr-reels');if(!rs)return;let p=rs.querySelector('.vlPanel');if(!on){p&&p.remove();return}
+  if(!p){p=document.createElement('div');p.className='vlPanel';p.setAttribute('role','radiogroup');p.setAttribute('aria-label','Wild multiplier range');rs.prepend(p)}
+  p.innerHTML='<small>WILD<br>RANGE</small>'+VLT.ranges.map((r,i)=>`<button type="button" role="radio" aria-checked="${i===VL.range}" class="${i===VL.range?'on':''}" data-r="${i}">${r.lab}</button>`).join('')+'<em>test</em>';
+  p.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;if(vlLocked()){toast('Range is locked during a spin or bonus');return}VL.range=+b.dataset.r;snd(660);vlPanel(true)};
+  p.classList.toggle('locked',vlLocked())}
 function vlBadges(grid){grid.forEach((col,c)=>{if(!VL.mult[c])return;col.forEach((v,r)=>{if(v!==9)return;const el=cellAt(c,r);if(!el.querySelector('.wm')){const b=document.createElement('b');b.className='wm'+(VL.mult[c]>=5?' hi':'');b.textContent='×'+VL.mult[c];el.appendChild(b)}})})}
 function vlCrew(){
   return new Promise(res=>{
@@ -1675,6 +1696,7 @@ function vlCrew(){
   });
 }
 async function vlMultDemo(){ /* shows every ×1..×10 label on our own Wild, visual only */
+  if(vlLocked()){toast('Demo is available when no spin or bonus is running');return}
   const R=$('reels'),save=R.innerHTML,tb=$('testBadge'),txt=tb.textContent;busy=true;tb.classList.add('demoOn');tb.textContent='DEMO · Wild multipliers ×1–×10 · no payout';
   try{for(let r=0;r<3;r++)cellAt(2,r).innerHTML='<img src="assets/vl-s9.webp" alt="" draggable="false">';
     for(let m=1;m<=10;m++){VL.mult=[0,0,m,0,0];cellAt(2,1).querySelectorAll('.wm').forEach(x=>x.remove());vlBadges([[0,0,0],[0,0,0],[9,9,9],[0,0,0],[0,0,0]]);
@@ -1688,7 +1710,7 @@ const _sl=ms=>new Promise(r=>setTimeout(r,document.documentElement.classList.con
 const _img=(k,n)=>`<img src="assets/${k}-s${n}.webp" alt="" draggable="false">`;
 const _rnd=n=>Math.floor(Math.random()*n);
 async function featureDemo(){
-  const m=M[mi];if(!m.demo||busy)return;busy=true;const R=$('reels'),save=R.innerHTML,k=m.key;
+  const m=M[mi];if(!m.demo||busy||fsLeft>0||auto>0)return;busy=true;const R=$('reels'),save=R.innerHTML,k=m.key;
   
   const tb=$('testBadge'),tbTxt=tb.textContent;tb.classList.add('demoOn');tb.textContent='DEMO · '+m.tag.split(' · ')[0]+' · no payout';const C=(c,r)=>cellAt(c,r),set=(c,r,n)=>{C(c,r).innerHTML=_img(k,n)};
   try{
@@ -1838,7 +1860,8 @@ function hud(){
   sp.classList.toggle('fs',fsLeft>0);sp.innerHTML=auto>0?'STOP<small>auto</small>':fsLeft>0?'FREE<small>'+fsLeft+' left</small>':'SPIN<small>hold = auto</small>';
   const dd=DS[slotKey()],dn=fsLeft<=0&&dd&&dd.spins>0;
   $('fsBar').classList.toggle('hidden',fsLeft<=0&&!dn);
-  $('fsBar').textContent=fsLeft>0?'Free spins: '+fsLeft+'  ·  wins x2  ·  '+short(fsWin):dn?'Deal spins: '+dd.spins:'';$('msg').style.visibility=(fsLeft>0||dn)&&$('game').classList.contains('staged')?'hidden':'';
+  if(M[mi]&&M[mi].vl)vlPanel(true);
+  $('fsBar').textContent=fsLeft>0?'Free spins: '+fsLeft+(M[mi]&&M[mi].vl?'  ·  ':'  ·  wins x2  ·  ')+short(fsWin):dn?'Deal spins: '+dd.spins:'';$('msg').style.visibility=(fsLeft>0||dn)&&$('game').classList.contains('staged')?'hidden':'';
   if(dn&&!auto){sp.classList.add('fs');sp.innerHTML='<span style="font-size:.82em">DEAL</span><small>'+dd.spins+' left</small>';$('betTxt').textContent=fmt(dd.bet)}
   const cm=isCandy();
   $('cFeat').classList.toggle('hidden',!cm);
@@ -2182,7 +2205,7 @@ setCalm(motionCalm());
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('lm-paused',document.hidden));
 function stageGame(m){const g=$('game'),th=SRTHEME[m.name]||{t:'cv'};g.dataset.theme=th.t;srAmb(g);$('testBadge').classList.toggle('hidden',!m.test);$('testBadge').textContent=m.shared?'TEST · placeholder payouts · sharing = demo':'TEST MODE · placeholder payouts';g.classList.toggle('isTest',!!m.test);const lg=$('gLogo');if(th.logo){lg.src='assets/'+th.logo+'.webp';lg.alt=m.name;lg.style.display='';$('gName').style.display='none'}else{lg.style.display='none';$('gName').style.display=''}srFitWatch(g)}
 function openMachine(i,r='n'){
-  mi=i;room=r;BETS=ROOMS[r].bets;S.betIdx=0;const m=M[i],g=$('game');setEng(m);if(m.test)twEnter();else twLeave();
+  mi=i;room=r;BETS=ROOMS[r].bets;S.betIdx=0;const m=M[i],g=$('game');setEng(m);if(m.test)twEnter();else twLeave();document.body.classList.toggle('vlRoom',!!m.vl);g.classList.toggle('vlOn',!!m.vl);
   g.style.setProperty('--mbg',m.bg);g.style.setProperty('--win',m.win);g.style.setProperty('--acc',m.acc);
   $('gName').textContent=m.name;
   g.classList.toggle('candy',!!m.special);g.classList.toggle('hasbg',!!m.bgimg);$('gbg').style.backgroundImage=m.bgimg?`url(assets/${m.bgimg}.webp)`:'';$('gbg').classList.toggle('on',!!m.special||!!m.bgimg);
@@ -2193,7 +2216,7 @@ function openMachine(i,r='n'){
   $('lobby').classList.add('hidden');g.classList.remove('hidden');stageGame(m);seats();
   scrollTo(0,0);hud();if(!TW)loadDeals().then(hud);
 }
-function toLobby(){if(busy||fsLeft>0||auto>0)return;twLeave();unstageGame();clearWins();document.body.classList.remove('ingame');$('gbg').classList.remove('on');$('game').classList.add('hidden');$('lobby').classList.remove('hidden');lobby();hud()}
+function toLobby(){if(busy||fsLeft>0||auto>0)return;twLeave();vlPanel(false);document.body.classList.remove('vlRoom');$('game').classList.remove('vlOn');unstageGame();clearWins();document.body.classList.remove('ingame');$('gbg').classList.remove('on');$('game').classList.add('hidden');$('lobby').classList.remove('hidden');lobby();hud()}
 const setMsg=h=>{$('msg').innerHTML=h;const b=$('testBadge');if(b&&!b.classList.contains('hidden'))requestAnimationFrame(()=>{b.style.fontSize='';fitOne(b)})};
 const reelEls=()=>[...$('reels').querySelectorAll('.reel')];
 const cellAt=(c,r)=>reelEls()[c].firstElementChild.children[r];
@@ -2237,7 +2260,7 @@ function drawWin(w,i){
 function winLabel(w,mult){
   if(w.scatter)return w.n+'x Bonus = '+fmt(w.amt*(mult?2:1));
   if(w.jackpot)return '5x Factory Boss = FACTORY POT';
-  return w.n+'x '+M[mi].names[w.sym]+' = '+short(w.amt*(mult?2:1));
+  return w.n+'x '+M[mi].names[w.sym]+(w.mult>1?' · Wild ×'+w.mult:'')+' = '+short(w.amt*(mult?2:1));
 }
 function showWins(ws,total,mult){
   ws.forEach(drawWin);
@@ -2912,7 +2935,7 @@ async function doSpin(){
   if(free)fsWin+=win;
   const shown=res.wins.slice();if(res.trail)shown.push({cells:res.trail,trail:true,n:res.trail.length,amt:0});
   if(win>0)showWinBig(win,bet);if(!T&&win>=bet*100)S.stats.big=(S.stats.big||0)+1;
-  if(win>0||shown.length){credit(win);if(win>=bet*5)say('<b>You</b> won '+short(win)+'!');hud();showWins(shown.map(w=>w.trail?{...w,scatter:false,cells:w.cells}:w),win,free);if(win>=bet*15)await bigWin(win,bet);else if(win>0)chime()}
+  if(win>0||shown.length){credit(win);if(win>=bet*5)say('<b>You</b> won '+short(win)+'!');hud();showWins(shown.map(w=>w.trail?{...w,scatter:false,cells:w.cells}:w),win,free&&!vl);if(win>=bet*15)await bigWin(win,bet);else if(win>0)chime()}
   else setMsg('<span>No win – spin again</span>');
   if(!T&&!free&&!deal)await addXP(5+5*S.betIdx+(room==='u'?20:room==='v'?10:0));
   if(res.jackpot){const p=C.pots[room];C.pots[room]=ROOMS[room].seed;credit(p);S.stats.pot=(S.stats.pot||0)+1;say('<b>You</b> hit the FACTORY POT: '+short(p)+'!');hud();fanfare();coins(70);await modal('FACTORY POT!',`<p>5 Factory Bosses on a line!</p><div class="big">+${fmt(p)}</div>`,'Collect')}
@@ -2946,11 +2969,11 @@ $('menuBtn').onclick=()=>{{const w=$('winBig');w&&w.classList.remove('show')}
   $('ovOk').onclick=closeOv;
   $('mLobby').onclick=()=>{closeOv();toLobby()};
   $('mPay').onclick=()=>{closeOv();showPay()};
-  $('mMax').onclick=()=>{let i=maxBetIdx();while(i>0&&BETS[i]>S.chips)i--;S.betIdx=i;snd(880);hud();save();closeOv()};
+  $('mMax').onclick=()=>{if(busy||fsLeft>0||auto>0){toast('Max bet is locked during a spin or bonus');return}let i=maxBetIdx();while(i>0&&BETS[i]>S.chips)i--;S.betIdx=i;snd(880);hud();save();closeOv()};
   $('mProf').onclick=()=>{closeOv();openProfile()};
   $('mHelp').onclick=()=>{closeOv();openHelp()};
   $('mSnd').onclick=()=>{S.muted=!S.muted;muteIcon();save();$('mSnd').textContent='Sound: '+(S.muted?'off':'on')};
-  if($('mDemo'))$('mDemo').onclick=()=>{closeOv();setTimeout(M[mi].vl?vlMultDemo:featureDemo,250)};
+  if($('mDemo'))$('mDemo').onclick=()=>{if(busy||fsLeft>0||auto>0){toast('Demo is available when no spin or bonus is running');return}closeOv();setTimeout(M[mi].vl?vlMultDemo:featureDemo,250)};
   $('mMot').onclick=()=>{setCalm(!motionCalm());$('mMot').textContent='Animations: '+(motionCalm()?'reduced':'full')};
 };
 $('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);S.photo=c.toDataURL('image/jpeg',.8);save();seats();$('lFace').innerHTML=faceHTML();const pa=document.querySelector('.pfOv #pfAv');if(pa)pa.innerHTML=faceHTML();URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);e.target.value=''};
@@ -2963,6 +2986,13 @@ $('trailBtn').onclick=()=>{
   $('ovOk').onclick=closeOv;
 };
 function showPay(){
+  if(M[mi]&&M[mi].vl){const lb=BETS[S.betIdx]/LINES.length,P=VLT.pay,mm=M[mi];
+    const rows=[9,2,1,0,4,3,5,6,7,8].map(i=>`<div>${svg(mm.syms[i])}<div><b>${mm.names[i]}</b><small>3x ${short(P[i][3]*lb)} · 4x ${short(P[i][4]*lb)} · 5x ${short(P[i][5]*lb)}</small></div></div>`).join('');
+    modal('Valley of Legends',`<p class="ptTest"><b>TEST VALUES — not approved</b><br>Every number here is a prototype value played with test chips.</p>
+    <p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins count from the left reel to the right.</p>
+    <div class="pt"><div>${svg(mm.syms[9])}<div><b>Eagle Wild</b><small>Lands on reels 2–4, single or stacked. Each Wild reel gets a multiplier from your chosen range (${VLT.ranges.map(r=>r.lab).join(', ')}). The highest Wild multiplier on a winning combination applies. The range does not change your bet.</small></div></div>
+    <div>${svg(mm.syms[10])}<div><b>Valley Gate Scatter</b><small>3, 4 or 5 anywhere pays ${VLT.scatPay[3]}×, ${VLT.scatPay[4]}× or ${VLT.scatPay[5]}× your total bet and starts the Expedition Crew.</small></div></div>
+    <div><img src="assets/vl-s11.webp" alt=""><div><b>Expedition Crew</b><small>Pick a traveller: ${Object.values(VLT.crew).map(c=>c.name.replace('The ','')+' — '+c.txt).join('; ')}. 3+ Scatters during free spins add ${VLT.retrigger} spins. Free-spin wins are not doubled.</small></div></div>${rows}</div>`,'Close');return}
   const m=M[mi],nl=lines().length,lb=BETS[S.betIdx]/nl;
   if(m.special){
     const rows=[7,6,5,4,3,2,1,0].map(s=>`<div>${svg(m.syms[s])}<div><b>${m.names[s]}</b><small>3x ${short(CPAY[s][3]*lb)} · 4x ${short(CPAY[s][4]*lb)} · 5x ${s===C_BOSS?'FACTORY POT':short(CPAY[s][5]*lb)}</small></div></div>`).join('');

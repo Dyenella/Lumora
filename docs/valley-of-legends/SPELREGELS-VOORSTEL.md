@@ -70,3 +70,49 @@ Ter vergelijking: de bestaande rooms zitten rond 94,6–95,5%. De maximale winst
   - `playtest-390.png`: rust, ×7-winst, Crew-onthulling en multiplierdemo.
   - `contact-sheet-390-320.png`
   - `lobby-and-room-390.png`
+
+
+---
+
+## Update 21 december — multiplier-bereikpaneel + correcties
+
+### Bereikpaneel (links naast de reels)
+- Er zijn vier keuzes: **×1–2, ×2–4, ×3–6, ×4–10**, in een eigen zwart-goud/donkergroen paneel. De actieve keuze heeft een gouden rand, met het label "test" eronder.
+- De knoppen zijn minstens 44 px hoog. Gemeten op 320, 390 en 430 px: geen overlap met het reelframe, geen afgekapte tekst en geen horizontale scroll.
+- Het paneel toont het gekozen **bereik**. De badge op de adelaar-Wild toont de **echt toegewezen** waarde. Getest met ×4–10: alleen badges ×4 t/m ×9 gezien.
+- **Vergrendeld** tijdens een spin, autoplay en free spins (de bonus): een klik geeft "Range is locked…". Getest.
+- Kiezen kost niets. Er is geen extra debitering; de bestaande inzetniveaus zijn onveranderd.
+
+### Verdeling per bereik (testwaarden)
+| Bereik | Gewichten |
+|---|---|
+| ×1–2 | ×1 60, ×2 40 |
+| ×2–4 | ×2 50, ×3 30, ×4 20 |
+| ×3–6 | ×3 40, ×4 28, ×5 20, ×6 12 |
+| ×4–10 | ×4 30, ×5 22, ×6 16, ×7 12, ×8 9, ×9 6, ×10 5 |
+
+De basispaytable is ×2 opgeschaald, zodat het laagste bereik rond 95% uitkomt.
+
+### Simulatie per bereik (2.000.000 spins per bereik, `simulate-ranges.js`)
+| Bereik | RTP zonder meerkosten | Max waargenomen | Inzetfactor nodig voor ~95% |
+|---|---|---|---|
+| ×1–2 | 92,4% | ~449× | 1,0× |
+| ×2–4 | 161,3% | ~1.016× | ~1,7× |
+| ×3–6 | 230,2% | ~1.218× | ~2,4× |
+| ×4–10 | 329,5% | ~1.777× | ~3,5× |
+
+**Conclusie ter besluit:** zonder meerkosten zijn de hogere bereiken extreem gunstig. Dat is acceptabel met testchips, maar niet voor de echte economie. De opties zijn:
+- a) een hoger bereik kost extra, bijvoorbeeld 1× / 1,75× / 2,5× / 3,5× de gekozen inzet;
+- b) een vast bereik zonder keuze;
+- c) het bereik als beloning van de Crew-bonus.
+
+Er wordt niets gekoppeld aan echte uitbetalingen voordat Jennifer/Alejandro hebben gekozen.
+
+### Correcties (QA ChatGPT)
+- **P0:**
+  - De free-spinsbalk toont in Valley geen "wins x2" meer.
+  - De winlabels gebruiken in Valley geen ×2 meer; ze tonen de toegepaste Wild-multiplier ("· Wild ×7"). Alle getoonde bedragen = het werkelijk gecrediteerde testbedrag.
+  - Er is een eigen Valley-paytable met testwaarden, Wild-bereiken, Scatter, Crew en retrigger, zonder paylines-tekst (`paytable-390.png`).
+  - Max Bet, de multiplierdemo en de featuredemo zijn geblokkeerd tijdens spin/autoplay/free spins. Getest: er komt een melding en er gebeurt niets.
+- **P1:** de bonusvensters (Crew-uitkomst, Big win, Free spins over) zijn in Valley zwart-goud/donkergroen, met gouden knoppen in plaats van rood/groen.
+- **Nog open:** gelijktijdige spelers, refresh tijdens de bonus en reconnect. Die zijn pas te testen met de server-implementatie na goedkeuring.
