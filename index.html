@@ -814,8 +814,8 @@ body.ingame .top{display:none}
     <div class="sr-board cw-vault"><div class="keyRow"><b>VAULT <span id="keyTxt">0/20</span></b><div class="slots" id="slots"></div></div></div>
   </section>
   <div class="sr-play">
-  <section class="sr-reels"><div class="sr-frame reelWrap"><div class="reels" id="reels"></div></div></section>
-  <section class="sr-win"><div class="msg" id="msg"><span>Good luck!</span></div><div class="fsBar hidden" id="fsBar"></div><b class="testBadge hidden" id="testBadge">TEST MODE · placeholder payouts</b></section>
+  <section class="sr-reels"><div class="sr-frame reelWrap"><div class="reels" id="reels"></div><b class="testBadge hidden" id="testBadge">TEST MODE · placeholder payouts</b></div></section>
+  <section class="sr-win"><div class="msg" id="msg"><span>Good luck!</span></div><div class="fsBar hidden" id="fsBar"></div></section>
   <section class="sr-chat"><div class="sr-chatbar chat"><div class="chatIco"><svg viewBox="0 0 24 20"><path d="M3 2h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="7" cy="8.5" r="1.6" fill="#e4589a"/><circle cx="12" cy="8.5" r="1.6" fill="#e4589a"/><circle cx="17" cy="8.5" r="1.6" fill="#e4589a"/></svg>Room</div><div id="chatLog"></div></div></section>
   </div>
   <footer class="sr-ctrl bottom">
@@ -1478,13 +1478,16 @@ html body #ov .box:has(#mSnd) .ok,html body #ov .box:has(#mSnd) button.x{backgro
 
 /* ChatGPT QA 21-12: rooms 1-10 */
 html body .sr .sr-win{display:flex!important;justify-content:center;align-items:center;gap:clamp(4px,1.6cqw,10px)}
-html body .sr .testBadge{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;font:700 clamp(8px,2.3cqw,11px)/1 var(--lm-font);letter-spacing:.03em;color:#ffe7a8;background:#2a1f08e6;border:1px solid #d8b25a;border-radius:999px;padding:.4em .8em}
+html body .sr .testBadge{position:absolute;left:50%;top:0;translate:-50% -50%;z-index:5;max-width:92%;box-shadow:0 2px 8px #000a;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;font:700 clamp(8px,2.3cqw,11px)/1 var(--lm-font);letter-spacing:.03em;color:#ffe7a8;background:#2a1f08e6;border:1px solid #d8b25a;border-radius:999px;padding:.4em .8em}
 html body .sr.isTest .sr-win .msg{flex:none}
 .mcard .tmB{position:absolute;left:6%;top:4%;z-index:3;font:800 clamp(8px,2.4vw,11px)/1 var(--lm-font,sans-serif);letter-spacing:.06em;color:#2a1c05;background:linear-gradient(#f3d98f,#c99a3c);border-radius:999px;padding:.35em .7em;box-shadow:0 2px 6px #0008}
 html body .sr .sr-frame .cell{padding:6% 6%!important}
 html body .sr .sr-frame .cell>*{max-width:96%!important;max-height:94%!important}
 html body #game.sr .sr-frame{height:min(var(--avail),calc(min(100cqw,var(--avail)*5/3)*.96))!important}
 html body #game.sr .sr-play{justify-content:space-evenly!important}
+
+html body .sr.isTest .sr-bal{position:relative}
+html body .sr.isTest .sr-bal::after{content:"TEST CHIPS";position:absolute;left:50%;top:-.75em;translate:-50% 0;font:800 clamp(7px,1.9cqw,9px)/1 var(--lm-font);letter-spacing:.06em;color:#2a1c05;background:linear-gradient(#f3d98f,#c99a3c);border-radius:999px;padding:.2em .6em;pointer-events:none}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
@@ -1653,7 +1656,13 @@ const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const sig=v=>+v.toPrecision(3);
 const short=n=>n>=1e12?sig(n/1e12)+'T':n>=1e9?sig(n/1e9)+'B':n>=1e6?sig(n/1e6)+'M':n>=1e4?sig(n/1e3)+'K':fmt(n);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* test rooms play on a separate local test wallet; the real balance is never touched or saved with test chips */
+let TW=null;const TW_KEY='lumora-testchips',TW_START=10e6;
+const twLoad=()=>{try{const v=+localStorage.getItem(TW_KEY);return v>0?v:TW_START}catch(e){return TW_START}};
+const twSave=v=>{try{localStorage.setItem(TW_KEY,String(Math.max(0,Math.round(v))))}catch(e){}};
+function twEnter(){if(TW)return;TW={real:S.chips};S.chips=twLoad()}
+function twLeave(){if(!TW)return;twSave(S.chips);S.chips=TW.real;TW=null}
+const save=()=>{try{if(TW)twSave(S.chips);localStorage.setItem(KEY,JSON.stringify(TW?{...S,chips:TW.real}:S))}catch(e){}};
 const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const xpNeed=l=>300*l;
 const xpPct=()=>Math.max(0,Math.min(100,(S.xp||0)/xpNeed(S.level)*100));
@@ -1697,7 +1706,7 @@ function hud(){
     $('slots').innerHTML=Array.from({length:KEY_NEED},(_,i)=>`<img src="assets/key.webp" alt="" class="${i<C.keys?'on':''}">`).join('')}
 }
 function today(){const d=dstr(new Date());if(!S.today||S.today.d!==d)S.today={d,won:0};return S.today}
-function credit(x){x=Math.round(x);if(x<=0)return;S.chips+=x;today().won+=x}
+function credit(x){x=Math.round(x);if(x<=0)return;S.chips+=x;if(!TW)today().won+=x}
 function say(html){const l=$('chatLog');const p=document.createElement('p');p.innerHTML=html;l.appendChild(p);while(l.children.length>20)l.firstChild.remove()}
 function faceHTML(){return S.photo?`<img src="${S.photo}" alt="">`:svg('@lolly')}
 function seats(){
@@ -2031,21 +2040,21 @@ const motionCalm=()=>{try{return localStorage.getItem('lm-calm')==='1'}catch(e){
 function setCalm(v){document.documentElement.classList.toggle('lm-calm',v);try{localStorage.setItem('lm-calm',v?'1':'0')}catch(e){}}
 setCalm(motionCalm());
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('lm-paused',document.hidden));
-function stageGame(m){const g=$('game'),th=SRTHEME[m.name]||{t:'cv'};g.dataset.theme=th.t;srAmb(g);$('testBadge').classList.toggle('hidden',!m.test);g.classList.toggle('isTest',!!m.test);const lg=$('gLogo');if(th.logo){lg.src='assets/'+th.logo+'.webp';lg.alt=m.name;lg.style.display='';$('gName').style.display='none'}else{lg.style.display='none';$('gName').style.display=''}srFitWatch(g)}
+function stageGame(m){const g=$('game'),th=SRTHEME[m.name]||{t:'cv'};g.dataset.theme=th.t;srAmb(g);$('testBadge').classList.toggle('hidden',!m.test);$('testBadge').textContent=m.shared?'TEST · placeholder payouts · sharing = demo':'TEST MODE · placeholder payouts';g.classList.toggle('isTest',!!m.test);const lg=$('gLogo');if(th.logo){lg.src='assets/'+th.logo+'.webp';lg.alt=m.name;lg.style.display='';$('gName').style.display='none'}else{lg.style.display='none';$('gName').style.display=''}srFitWatch(g)}
 function openMachine(i,r='n'){
-  mi=i;room=r;BETS=ROOMS[r].bets;S.betIdx=0;const m=M[i],g=$('game');setEng(m);
+  mi=i;room=r;BETS=ROOMS[r].bets;S.betIdx=0;const m=M[i],g=$('game');setEng(m);if(m.test)twEnter();else twLeave();
   g.style.setProperty('--mbg',m.bg);g.style.setProperty('--win',m.win);g.style.setProperty('--acc',m.acc);
   $('gName').textContent=m.name;
   g.classList.toggle('candy',!!m.special);g.classList.toggle('hasbg',!!m.bgimg);$('gbg').style.backgroundImage=m.bgimg?`url(assets/${m.bgimg}.webp)`:'';$('gbg').classList.toggle('on',!!m.special||!!m.bgimg);
   curGrid=isCandy()?cSpinGrid():spinGrid();
   $('reels').innerHTML=curGrid.map(col=>`<div class="reel"><div class="strip">${col.map(cellHTML).join('')}</div></div>`).join('')+'<svg class="lines" id="lines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="winBig"></div>';
   setMsg('<span>Good luck!</span>');
-  document.body.classList.add('ingame');seats();$('chatLog').innerHTML='';say('Welcome to <b>'+m.name+'</b> · '+ROOMS[r].name+' room! Seats fill up when rooms go online.');
+  document.body.classList.add('ingame');seats();$('chatLog').innerHTML='';say(m.test?'Welcome to <b>'+m.name+'</b> · test chips':'Welcome to <b>'+m.name+'</b> · '+ROOMS[r].name+' room');
   $('lobby').classList.add('hidden');g.classList.remove('hidden');stageGame(m);seats();
-  scrollTo(0,0);hud();loadDeals().then(hud);
+  scrollTo(0,0);hud();if(!TW)loadDeals().then(hud);
 }
-function toLobby(){if(busy||fsLeft>0||auto>0)return;unstageGame();clearWins();document.body.classList.remove('ingame');$('gbg').classList.remove('on');$('game').classList.add('hidden');$('lobby').classList.remove('hidden');lobby();hud()}
-const setMsg=h=>$('msg').innerHTML=h;
+function toLobby(){if(busy||fsLeft>0||auto>0)return;twLeave();unstageGame();clearWins();document.body.classList.remove('ingame');$('gbg').classList.remove('on');$('game').classList.add('hidden');$('lobby').classList.remove('hidden');lobby();hud()}
+const setMsg=h=>{$('msg').innerHTML=h;const b=$('testBadge');if(b&&!b.classList.contains('hidden'))requestAnimationFrame(()=>{b.style.fontSize='';fitOne(b)})};
 const reelEls=()=>[...$('reels').querySelectorAll('.reel')];
 const cellAt=(c,r)=>reelEls()[c].firstElementChild.children[r];
 
@@ -2746,11 +2755,11 @@ async function leaveOnline(){if(OL&&OL.busy)return;try{await rpc('lumora_leave',
 /* ---------- spin ---------- */
 async function doSpin(){
   if(busy)return;
-  const sk=slotKey(),dl=DS[sk],cm=isCandy(),free=fsLeft>0,deal=!free&&!!dl&&dl.spins>0,bet=deal?dl.bet:BETS[S.betIdx],nl=lines().length;
+  const T=!!TW,sk=slotKey(),dl=DS[sk],cm=isCandy(),free=fsLeft>0,deal=!T&&!free&&!!dl&&dl.spins>0,bet=deal?dl.bet:BETS[S.betIdx],nl=lines().length;
   if(deal){dl.spins--;useDeal(sk)}
   else if(!free){
     if(S.chips<bet){auto=0;hud();if(S.chips<BETS[0])rescue();else toast('Not enough chips for this bet');return}
-    S.chips-=bet;S.wagered=(S.wagered||0)+bet;addLumens(bet);trackBet(sk,bet);
+    S.chips-=bet;if(!T){S.wagered=(S.wagered||0)+bet;addLumens(bet);trackBet(sk,bet)}
   }else fsLeft--;
   busy=true;clearWins();
   if(cm){C.avgs[room]=C.avgs[room]?C.avgs[room]*.9+bet*.1:bet;C.pots[room]+=Math.round(bet*.03)}
@@ -2759,13 +2768,13 @@ async function doSpin(){
   const grid=cm?cSpinGrid():spinGrid(),res=cm?cEvaluate(grid,bet/nl):evaluate(grid,bet/nl),nk=cm?cKeys():0;
   await animateReels(grid,auto>0||free);
   if(nk)await placeKeys(nk);
-  const win=Math.round(res.total*(free?2:1));clubReport(win);try{rwEvent({bet,win,scat:(res.wins.find(w=>w.scatter)||{}).n||0,slot:M[mi].name})}catch(e){}
+  const win=Math.round(res.total*(free?2:1));if(!T){clubReport(win);try{rwEvent({bet,win,scat:(res.wins.find(w=>w.scatter)||{}).n||0,slot:M[mi].name})}catch(e){}}
   if(free)fsWin+=win;
   const shown=res.wins.slice();if(res.trail)shown.push({cells:res.trail,trail:true,n:res.trail.length,amt:0});
-  if(win>0)showWinBig(win,bet);if(win>=bet*100)S.stats.big=(S.stats.big||0)+1;
+  if(win>0)showWinBig(win,bet);if(!T&&win>=bet*100)S.stats.big=(S.stats.big||0)+1;
   if(win>0||shown.length){credit(win);if(win>=bet*5)say('<b>You</b> won '+short(win)+'!');hud();showWins(shown.map(w=>w.trail?{...w,scatter:false,cells:w.cells}:w),win,free);if(win>=bet*15)await bigWin(win,bet);else if(win>0)chime()}
   else setMsg('<span>No win – spin again</span>');
-  if(!free&&!deal)await addXP(5+5*S.betIdx+(room==='u'?20:room==='v'?10:0));
+  if(!T&&!free&&!deal)await addXP(5+5*S.betIdx+(room==='u'?20:room==='v'?10:0));
   if(res.jackpot){const p=C.pots[room];C.pots[room]=ROOMS[room].seed;credit(p);S.stats.pot=(S.stats.pot||0)+1;say('<b>You</b> hit the FACTORY POT: '+short(p)+'!');hud();fanfare();coins(70);await modal('FACTORY POT!',`<p>5 Factory Bosses on a line!</p><div class="big">+${fmt(p)}</div>`,'Collect')}
   if(cm&&res.trail){await sleep(500);clearWins();await runTrail()}
   if(cm&&C.keys>=KEY_NEED){C.keys-=KEY_NEED;hud();await modal('Vault Deal!','<p>You collected '+KEY_NEED+' keys. Time to crack some vaults.</p>','Start');await runVault()}
@@ -2776,7 +2785,7 @@ async function doSpin(){
   if(fsLeft>0)setTimeout(doSpin,800);
   else if(auto>0){auto--;hud();if(auto>0)setTimeout(doSpin,700)}
 }
-async function rescue(){S.chips+=25e3;save();hud();chime();await modal('Running low','<p>Here are <b>'+short(25e3)+'</b> free chips to keep playing.</p>','Thanks')}
+async function rescue(){if(TW){S.chips=TW_START;save();hud();toast('Test chips refilled');return}S.chips+=25e3;save();hud();chime();await modal('Running low','<p>Here are <b>'+short(25e3)+'</b> free chips to keep playing.</p>','Thanks')}
 {
   const sp=$('spinBtn');let ht=null,held=false;
   sp.addEventListener('pointerdown',e=>{if(sp.disabled)return;held=false;if(auto>0){auto=0;hud();return}ht=setTimeout(()=>{held=true;auto=Infinity;hud();doSpin()},600)});
@@ -2788,8 +2797,8 @@ async function rescue(){S.chips+=25e3;save();hud();chime();await modal('Running 
 $('betDown').onclick=()=>{if(S.betIdx>0){S.betIdx--;snd(440);hud();save()}};
 $('betUp').onclick=()=>{if(S.betIdx<maxBetIdx()){S.betIdx++;snd(660);hud();save()}};
 $('muteBtn').onclick=()=>{S.muted=!S.muted;muteIcon();save()};
-const freeChips=()=>{if(S.lastBonus+BONUS_MS>Date.now()){toast('Next free chips in '+Math.ceil((S.lastBonus+BONUS_MS-Date.now())/60e3)+' min');return}const amt=freeAmt();S.chips+=amt;S.lastBonus=Date.now();chime();coins(20);save();hud();toast('+'+short(amt)+' chips');say('<b>You</b> collected '+short(amt)+' free chips')};
-$('cShop').onclick=()=>openShop();$('addBtn').onclick=freeChips;
+const freeChips=()=>{if(TW){toast('Test room: playing with test chips only');return}if(S.lastBonus+BONUS_MS>Date.now()){toast('Next free chips in '+Math.ceil((S.lastBonus+BONUS_MS-Date.now())/60e3)+' min');return}const amt=freeAmt();S.chips+=amt;S.lastBonus=Date.now();chime();coins(20);save();hud();toast('+'+short(amt)+' chips');say('<b>You</b> collected '+short(amt)+' free chips')};
+$('cShop').onclick=()=>{if(TW){toast('Shop is closed in test rooms');return}openShop()};$('addBtn').onclick=freeChips;
 $('seats').onclick=e=>{if(e.target.closest('[data-inv]'))toast('Invites work once rooms go online')};
 $('menuBtn').onclick=()=>{{const w=$('winBig');w&&w.classList.remove('show')}
   openOv(`<h2>Menu</h2><div class="menuL"><button class="cb gold" id="mLobby">Back to lobby</button><button class="cb" id="mPay">Paytable &amp; rules</button><button class="cb" id="mMax">Max bet</button><button class="cb" id="mProf">My profile</button><button class="cb" id="mHelp">Help center</button><button class="cb" id="mSnd">Sound: ${S.muted?'off':'on'}</button><button class="cb" id="mMot">Animations: ${motionCalm()?'reduced':'full'}</button></div><button class="ok" id="ovOk">Close</button>`);
