@@ -1403,7 +1403,10 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.onl::-webkit-scrollbar,.sr::-we
 :where(.rwOv,.clOv,.shopOv,.fov,.pfOv){animation:moFade var(--mo-med) var(--ease-out)}
 :where(.onMenu:not(.hidden),.chatPop:not(.hidden)){animation:moRise var(--mo-fast) var(--ease-out);transform-origin:top left}
 /* win: short pop, then a calm glow (only on real wins) */
-html body .cell.win img,html body .cell.win svg{animation:moPop .5s var(--ease-out) 2,moGlow 1.6s ease-in-out 1s infinite alternate!important}
+html body .cell.win img,html body .cell.win svg{animation:moPop .5s var(--ease-out) 2,moGlow .8s ease-in-out 1s 4 alternate!important}
+html.lm-calm body .cell.win img,html.lm-calm body .cell.win svg{animation:none!important;filter:drop-shadow(0 0 6px #fff6a8aa)!important}
+@media (prefers-reduced-motion:reduce){html body .cell.win img,html body .cell.win svg{animation:none!important;filter:drop-shadow(0 0 6px #fff6a8aa)!important}html body .winBig{transition:none!important}}
+html body .lineAmt{display:none!important}
 /* ambient layer behind room content */
 html body .sr{isolation:isolate}
 .sr>.amb{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;container-type:size}
@@ -1991,13 +1994,12 @@ function drawWin(w,i){
   if(w.cells){w.cells.forEach(([c,r])=>cellAt(c,r).classList.add('win'));return}
   const ln=lines()[w.line];
   for(let c=0;c<w.n;c++)cellAt(c,ln[c]).classList.add('win');
-  if(w.amt>0){const t=document.createElement('span');t.className='lineAmt';t.style.background=LCOL[i%5];t.textContent=short(w.amt*(fsLeft>0?2:1));cellAt(w.n-1,ln[w.n-1]).appendChild(t)}
   $('lines').innerHTML+=`<polyline points="${ln.map((r,c)=>(c*100+50)+','+(r*100+50)).join(' ')}" fill="none" stroke="${LCOL[i%5]}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".9"/>`;
 }
 function winLabel(w,mult){
   if(w.scatter)return w.n+'x Bonus = '+fmt(w.amt*(mult?2:1));
-  if(w.jackpot)return 'Line '+(w.line+1)+': 5x Factory Boss = FACTORY POT';
-  return 'Line '+(w.line+1)+': '+w.n+'x '+M[mi].names[w.sym]+' = '+short(w.amt*(mult?2:1));
+  if(w.jackpot)return '5x Factory Boss = FACTORY POT';
+  return w.n+'x '+M[mi].names[w.sym]+' = '+short(w.amt*(mult?2:1));
 }
 function showWins(ws,total,mult){
   ws.forEach(drawWin);
@@ -2699,7 +2701,7 @@ $('muteBtn').onclick=()=>{S.muted=!S.muted;muteIcon();save()};
 const freeChips=()=>{if(S.lastBonus+BONUS_MS>Date.now()){toast('Next free chips in '+Math.ceil((S.lastBonus+BONUS_MS-Date.now())/60e3)+' min');return}const amt=freeAmt();S.chips+=amt;S.lastBonus=Date.now();chime();coins(20);save();hud();toast('+'+short(amt)+' chips');say('<b>You</b> collected '+short(amt)+' free chips')};
 $('cShop').onclick=()=>openShop();$('addBtn').onclick=freeChips;
 $('seats').onclick=e=>{if(e.target.closest('[data-inv]'))toast('Invites work once rooms go online')};
-$('menuBtn').onclick=()=>{
+$('menuBtn').onclick=()=>{{const w=$('winBig');w&&w.classList.remove('show')}
   openOv(`<h2>Menu</h2><div class="menuL"><button class="cb gold" id="mLobby">Back to lobby</button><button class="cb" id="mPay">Paytable &amp; rules</button><button class="cb" id="mMax">Max bet</button><button class="cb" id="mProf">My profile</button><button class="cb" id="mHelp">Help center</button><button class="cb" id="mSnd">Sound: ${S.muted?'off':'on'}</button><button class="cb" id="mMot">Animations: ${motionCalm()?'reduced':'full'}</button></div><button class="ok" id="ovOk">Close</button>`);
   $('ovOk').onclick=closeOv;
   $('mLobby').onclick=()=>{closeOv();toLobby()};
