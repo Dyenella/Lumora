@@ -1822,7 +1822,7 @@ async function vlBonusStart(){
   const w=vlWeighted(VLT.wildClock);
   await vlClock('Expedition Wild','The clock decides which traveller becomes Wild.',VLT.wildClock.map(([v,ww])=>({v,w:ww,lab:v<0?'No Wild':nm[v].replace('The ',''),img:v<0?'':'assets/vl-s'+v+'.webp'})),w);
   VL.fs=true;VL.fsW=w<0?[]:[w];fsLeft+=n;hud();
-  await modal(n+' free spins',`<p>${w<0?'No traveller Wild this time. Eagle Wilds still count.':'<b>'+nm[w]+'</b> is Wild during your free spins.'}</p><p>The multiplier reel spins on every free spin. Land 2 or 3 Coins to flip one.</p><p class="vlTest">TEST VALUES · not approved</p>`,'Start');
+  await modal(n+' free spins',`<p>${w<0?'No traveller Wild this time. Eagle Wilds still count.':'<b>'+nm[w]+'</b> is Wild during your free spins.'}</p><p>The multiplier reel spins on every free spin. Land 2 or more Coins to flip one.</p><p class="vlTest">TEST VALUES · not approved</p>`,'Start');
 }
 function vlCoinFlip(n){
   return new Promise(res=>{
@@ -2002,7 +2002,7 @@ function hud(){
   sp.classList.toggle('fs',fsLeft>0);sp.innerHTML=auto>0?'STOP<small>auto</small>':fsLeft>0?'FREE<small>'+fsLeft+' left</small>':'SPIN<small>hold = auto</small>';
   const dd=DS[slotKey()],dn=fsLeft<=0&&dd&&dd.spins>0;
   $('fsBar').classList.toggle('hidden',fsLeft<=0&&!dn);
-  if(M[mi]&&M[mi].vl)vlPanel(true);
+  vlPanel(!!(M[mi]&&M[mi].vl&&document.body.classList.contains('ingame')));
   $('fsBar').textContent=fsLeft>0?'Free spins: '+fsLeft+(M[mi]&&M[mi].vl?'  ·  ':'  ·  wins x2  ·  ')+short(fsWin):dn?'Deal spins: '+dd.spins:'';$('msg').style.visibility=(fsLeft>0||dn)&&$('game').classList.contains('staged')?'hidden':'';
   if(dn&&!auto){sp.classList.add('fs');sp.innerHTML='<span style="font-size:.82em">DEAL</span><small>'+dd.spins+' left</small>';$('betTxt').textContent=fmt(dd.bet)}
   const cm=isCandy();
@@ -3177,14 +3177,14 @@ $('trailBtn').onclick=()=>{
   $('ovOk').onclick=closeOv;
 };
 function showPay(){
-  if(M[mi]&&M[mi].vl){const lb=BETS[S.betIdx]/LINES.length,P=VLT.pay,mm=M[mi];
+  if(M[mi]&&M[mi].vl){const lb=BETS[S.betIdx]/VLINES.length,P=VLT.pay,mm=M[mi];
     const rows=[9,2,1,0,4,3,5,6,7,8].map(i=>`<div>${svg(mm.syms[i])}<div><b>${mm.names[i]}</b><small>3x ${short(P[i][3]*lb)} · 4x ${short(P[i][4]*lb)} · 5x ${short(P[i][5]*lb)}</small></div></div>`).join('');
     modal('Valley of Legends',`<p class="ptTest"><b>TEST VALUES — not approved</b><br>Every number here is a prototype value played with test chips.</p>
     <p>5 reels (3-4-4-4-3, 18 positions) and 40 fixed lines. Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins count from the left reel to the right.</p>
     <div class="pt"><div>${svg(mm.syms[9])}<div><b>Eagle Wild</b><small>Lands on reels 2–4, single or stacked, and replaces every symbol except Scatter and Coin. Multiplier reel: every spin draws ×1 to ×10 (${VLT.mult.map(([v,w])=>'×'+v+' '+Math.round(w/VLT.mult.reduce((t,x)=>t+x[1],0)*100)+'%').join(', ')}). It multiplies every line win of that spin.</small></div></div>
     <div>${svg(mm.syms[10])}<div><b>Valley Gate Scatter</b><small>Lands only on reels 2, 3 and 4 (one per reel). 3 Scatters pay ${VLT.scatPay[3]}× your total bet and start free spins. 3 Scatters during free spins add ${VLT.retrigger} spins.</small></div></div>
     <div><img src="assets/vl-s0.webp" alt=""><div><b>Two clocks</b><small>Clock 1 gives ${VLT.fsClock.map(x=>x[0]+' ('+Math.round(x[1]/VLT.fsClock.reduce((t,y)=>t+y[1],0)*100)+'%)').join(', ')} free spins. Clock 2 makes one traveller Wild during free spins, or none (25% each). The multiplier reel keeps spinning in free spins.</small></div></div>
-    <div><img src="assets/vl-s11.webp" alt=""><div><b>Coins</b><small>Only in free spins. Land 2 or 3 and flip one: +1 free spin (45%), +2 free spins (30%) or one more traveller Wild (25%). Free-spin wins are not doubled.</small></div></div>
+    <div><img src="assets/vl-s11.webp" alt=""><div><b>Coins</b><small>Only in free spins. Land 2 or more and flip one: +1 free spin (45%), +2 free spins (30%) or one more traveller Wild (25%). Free-spin wins are not doubled.</small></div></div>
 ${rows}</div>`,'Close');return}
   const m=M[mi],nl=lines().length,lb=BETS[S.betIdx]/nl;
   if(m.special){
