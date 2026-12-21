@@ -34,7 +34,8 @@ Voor elke room in batch 1 moet worden besloten:
 Nu draait alleen Summer Paradise op de server. Voorstel, alleen toevoegend, zonder bestaande tabellen te wijzigen:
 
 - `lumora_spin` krijgt een `slot`-parameter met per slot een eigen server-paytable (een nieuwe tabel `lumora_slot_def`).
-- Rooms en zitplaatsen gebruiken de bestaande room- en seatlogica met `slot`-kolom, plus een nieuwe tabel `lumora_share_grant(id, room, from_player, to_player, spin_id unique)` zodat delen na een reconnect niet dubbel uitkeert.
+- Rooms en zitplaatsen gebruiken de bestaande room- en seatlogica met `slot`-kolom, plus een nieuwe tabel `lumora_share_grant(id, room, spin_id, from_player, to_player, amount, created_at)` met **`UNIQUE(spin_id, to_player)`** (gecorrigeerd op 21 dec n.a.v. ChatGPT: alleen `spin_id UNIQUE` zou een tweede ontvanger blokkeren). Toekennen gebeurt in één transactie met `INSERT … ON CONFLICT (spin_id, to_player) DO NOTHING`, zodat een reconnect of herhaald verzoek nooit dubbel uitkeert en elke ontvanger precies één keer krijgt.
+- Voor invoering: tests voor (a) 1 trigger → 4 ontvangers, (b) dezelfde spin twee keer verwerken → geen extra grants, (c) ontvanger reconnect tijdens toekenning, (d) ontvanger verlaat de room vóór commit.
 - Het saldo komt alleen uit de server; er is geen lokale bron van waarheid.
 
 ## QA

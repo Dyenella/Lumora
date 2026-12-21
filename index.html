@@ -815,7 +815,7 @@ body.ingame .top{display:none}
   </section>
   <div class="sr-play">
   <section class="sr-reels"><div class="sr-frame reelWrap"><div class="reels" id="reels"></div></div></section>
-  <section class="sr-win"><div class="msg" id="msg"><span>Good luck!</span></div><div class="fsBar hidden" id="fsBar"></div></section>
+  <section class="sr-win"><div class="msg" id="msg"><span>Good luck!</span></div><div class="fsBar hidden" id="fsBar"></div><b class="testBadge hidden" id="testBadge">TEST MODE · placeholder payouts</b></section>
   <section class="sr-chat"><div class="sr-chatbar chat"><div class="chatIco"><svg viewBox="0 0 24 20"><path d="M3 2h18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="7" cy="8.5" r="1.6" fill="#e4589a"/><circle cx="12" cy="8.5" r="1.6" fill="#e4589a"/><circle cx="17" cy="8.5" r="1.6" fill="#e4589a"/></svg>Room</div><div id="chatLog"></div></div></section>
   </div>
   <footer class="sr-ctrl bottom">
@@ -1454,6 +1454,34 @@ html.lm-calm *,html.lm-calm *::before,html.lm-calm *::after{animation-duration:1
 .amb .ember{width:.9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff3c0,#ff8a2a 55%,#0000 72%);animation:moRiseE 7s linear infinite;opacity:0}
 .amb .steam{width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#ffffff55,#fff0);filter:blur(4px);animation:moRiseE 12s ease-out infinite;opacity:0}
 .amb .dot{width:.9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--c,#fffbe8),#0000 70%);animation:moMote 13s linear infinite;opacity:0}
+
+/* ChatGPT review 21-12: no win lines anywhere; short calm win overlay; neutral menu */
+html body svg.lines,html body #lines,html body #onLines{display:none!important}
+html body .winBig{transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)!important}
+html body .winBig small{text-shadow:0 2px 6px #000a!important;color:#f3e7c9!important}
+html body .winBig b{-webkit-text-stroke:0!important;color:#f6dc95!important;text-shadow:0 2px 0 #6b4a12,0 0 18px #e7c47a88!important}
+html body .winBig.huge b{animation:none!important}
+html body .winBig.show::before{background:radial-gradient(circle,#0008 25%,#0000 62%)!important}
+html body .onMenu{background:linear-gradient(#24211e,#121110)!important;border:1px solid #c9a55a!important;box-shadow:0 12px 28px #000c,inset 0 1px 0 #ffffff14!important}
+html body .onMenu button{background:#ffffff08!important;color:#f3e7c9!important;font-weight:700!important;border:1px solid #ffffff0d}
+html body .onMenu button:active{background:#ffffff16!important}
+html body .iIc{background:radial-gradient(circle at 35% 30%,#3a342d,#1a1714)!important;color:#e7c47a!important;border:1px solid #c9a55a;font-size:16px!important}
+
+html body #ov .box:has(#mSnd){background:linear-gradient(#24211e,#121110)!important;border:1px solid #c9a55a!important;box-shadow:0 14px 34px #000c!important}
+html body #ov .box:has(#mSnd) h2{color:#e7c47a!important;font-family:Georgia,"Times New Roman",serif!important;font-weight:700!important;text-shadow:none!important}
+html body #ov .box:has(#mSnd) .cb{background:#ffffff0a!important;color:#f3e7c9!important;border:1px solid #c9a55a55!important;box-shadow:none!important;text-shadow:none!important;font-weight:700!important}
+html body #ov .box:has(#mSnd) .cb:first-child{background:linear-gradient(#f3d98f,#c99a3c)!important;color:#2a1c05!important;border-color:#e7c47a!important}
+html body #ov .box:has(#mSnd) .ok,html body #ov .box:has(#mSnd) button.x{background:#2a2622!important;color:#e7c47a!important;border:1px solid #c9a55a!important;box-shadow:none!important}
+
+/* ChatGPT QA 21-12: rooms 1-10 */
+html body .sr .sr-win{display:flex!important;justify-content:center;align-items:center;gap:clamp(4px,1.6cqw,10px)}
+html body .sr .testBadge{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;font:700 clamp(8px,2.3cqw,11px)/1 var(--lm-font);letter-spacing:.03em;color:#ffe7a8;background:#2a1f08e6;border:1px solid #d8b25a;border-radius:999px;padding:.4em .8em}
+html body .sr.isTest .sr-win .msg{flex:none}
+.mcard .tmB{position:absolute;left:6%;top:4%;z-index:3;font:800 clamp(8px,2.4vw,11px)/1 var(--lm-font,sans-serif);letter-spacing:.06em;color:#2a1c05;background:linear-gradient(#f3d98f,#c99a3c);border-radius:999px;padding:.35em .7em;box-shadow:0 2px 6px #0008}
+html body .sr .sr-frame .cell{padding:6% 6%!important}
+html body .sr .sr-frame .cell>*{max-width:96%!important;max-height:94%!important}
+html body #game.sr .sr-frame{height:min(var(--avail),calc(min(100cqw,var(--avail)*5/3)*.96))!important}
+html body #game.sr .sr-play{justify-content:space-evenly!important}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
@@ -1716,7 +1744,7 @@ function lobby(){
   const fav=S.favs||[];
   const list=M.map((m,i)=>({m,i})).filter(x=>lTab==='all'||fav.includes(x.i));
   $('machines').innerHTML=list.length?list.map(({m,i})=>{
-    const locked=S.level<m.lvl,art=m.special==='online'?`<div class="gen" style="background:radial-gradient(circle at 50% 35%,#2b4fd1,#0b1a5c)">${coinmanSvg}<span class="live">LIVE</span></div>`:m.card?`<img class="art" src="assets/${m.card}.webp" alt="">`:`<div class="gen" style="background:radial-gradient(circle at 50% 35%,${m.bg},#0b1a5c)">${m.eng?svg(m.syms[9])+svg(m.syms[10]):svg(m.syms[6])+svg(m.syms[5])}</div>`;
+    const locked=S.level<m.lvl,art=m.special==='online'?`<div class="gen" style="background:radial-gradient(circle at 50% 35%,#2b4fd1,#0b1a5c)">${coinmanSvg}<span class="live">LIVE</span></div>`:m.card?`<img class="art" src="assets/${m.card}.webp" alt="">${m.test?'<span class="tmB">TEST MODE</span>':''}`:`<div class="gen" style="background:radial-gradient(circle at 50% 35%,${m.bg},#0b1a5c)">${m.eng?svg(m.syms[9])+svg(m.syms[10]):svg(m.syms[6])+svg(m.syms[5])}</div>`;
     if(m.lcard)return `<button class="mcard lc" data-i="${i}" ${locked?'disabled':''}><img class="lcimg" src="assets/${m.lcard}.webp" alt="${m.name}">${m.special==='online'?'<span class="live lcLive">LIVE</span>':''}<span class="fav lfav ${fav.includes(i)?'on':''}" data-f="${i}" role="button" aria-label="Favorite"></span>${locked?`<div class="lock">Level ${m.lvl}</div>`:''}</button>`;
     return `<button class="mcard" data-i="${i}" ${locked?'disabled':''}>${art}<span class="fav ${fav.includes(i)?'on':''}" data-f="${i}" role="button" aria-label="Favorite"><img src="assets/ic-heart.webp" alt=""></span><div class="ttl"><b>${m.name}</b><small>${m.tag}</small></div>${locked?`<div class="lock">Level ${m.lvl}</div>`:''}</button>`;
   }).join(''):'<p class="lNote" style="width:100%">Tap the heart on a slot to add it to your favorites.</p>';
@@ -2000,7 +2028,7 @@ const motionCalm=()=>{try{return localStorage.getItem('lm-calm')==='1'}catch(e){
 function setCalm(v){document.documentElement.classList.toggle('lm-calm',v);try{localStorage.setItem('lm-calm',v?'1':'0')}catch(e){}}
 setCalm(motionCalm());
 document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('lm-paused',document.hidden));
-function stageGame(m){const g=$('game'),th=SRTHEME[m.name]||{t:'cv'};g.dataset.theme=th.t;srAmb(g);const lg=$('gLogo');if(th.logo){lg.src='assets/'+th.logo+'.webp';lg.alt=m.name;lg.style.display='';$('gName').style.display='none'}else{lg.style.display='none';$('gName').style.display=''}srFitWatch(g)}
+function stageGame(m){const g=$('game'),th=SRTHEME[m.name]||{t:'cv'};g.dataset.theme=th.t;srAmb(g);$('testBadge').classList.toggle('hidden',!m.test);g.classList.toggle('isTest',!!m.test);const lg=$('gLogo');if(th.logo){lg.src='assets/'+th.logo+'.webp';lg.alt=m.name;lg.style.display='';$('gName').style.display='none'}else{lg.style.display='none';$('gName').style.display=''}srFitWatch(g)}
 function openMachine(i,r='n'){
   mi=i;room=r;BETS=ROOMS[r].bets;S.betIdx=0;const m=M[i],g=$('game');setEng(m);
   g.style.setProperty('--mbg',m.bg);g.style.setProperty('--win',m.win);g.style.setProperty('--acc',m.acc);
@@ -2009,7 +2037,7 @@ function openMachine(i,r='n'){
   curGrid=isCandy()?cSpinGrid():spinGrid();
   $('reels').innerHTML=curGrid.map(col=>`<div class="reel"><div class="strip">${col.map(cellHTML).join('')}</div></div>`).join('')+'<svg class="lines" id="lines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="winBig"></div>';
   setMsg('<span>Good luck!</span>');
-  document.body.classList.add('ingame');seats();$('chatLog').innerHTML='';say('Welcome to <b>'+m.name+'</b> · '+ROOMS[r].name+' room! Seats fill up when rooms go online.');if(m.test)say('<b>Test mode:</b> payouts in this room are placeholders and not final.');
+  document.body.classList.add('ingame');seats();$('chatLog').innerHTML='';say('Welcome to <b>'+m.name+'</b> · '+ROOMS[r].name+' room! Seats fill up when rooms go online.');
   $('lobby').classList.add('hidden');g.classList.remove('hidden');stageGame(m);seats();
   scrollTo(0,0);hud();loadDeals().then(hud);
 }
@@ -2047,7 +2075,7 @@ function animateReels(grid,quick){
 const LCOL=['#ffd23d','#4fc1ff','#ff5fa2','#2fd27a','#ff8a2c'];
 function clearWinsKeep(){const l=$('lines');if(l)l.innerHTML='';document.querySelectorAll('.lineAmt').forEach(x=>x.remove());document.querySelectorAll('.cell.win,.cell.dim').forEach(c=>c.classList.remove('win','dim'))}
 function clearWins(){clearInterval(cycleT);cycleT=null;clearWinsKeep();const wb=$('winBig');if(wb)wb.className='winBig'}
-function showWinBig(x,bet){const wb=$('winBig');if(!wb)return;const lv=x>=bet*15?'huge':x>=bet*3?'mid':'';wb.className='winBig show '+lv;wb.innerHTML='<small>'+(x>=bet*15?'BIG WIN':x>=bet*3?'NICE WIN':'WIN')+'</small><b>0</b>';const b=wb.querySelector('b'),t0=performance.now(),D=x>=bet*3?1400:700;const st=t=>{const p=Math.min(1,(t-t0)/D);b.textContent=short(x*(1-(1-p)**3));if(p<1)requestAnimationFrame(st);else b.textContent=fmt(x)};requestAnimationFrame(st);for(let i=0;i<(lv==='huge'?3:lv?2:1);i++)setTimeout(()=>snd(1568,.1,'triangle',.06),i*150)}
+function showWinBig(x,bet){const wb=$('winBig');if(!wb)return;const lv=x>=bet*15?'huge':x>=bet*3?'mid':'';wb.className='winBig show '+lv;wb.innerHTML='<small>'+(x>=bet*15?'BIG WIN':x>=bet*3?'NICE WIN':'WIN')+'</small><b>0</b>';const b=wb.querySelector('b'),t0=performance.now(),D=x>=bet*3?1400:700;const st=t=>{const p=Math.min(1,(t-t0)/D);b.textContent=short(x*(1-(1-p)**3));if(p<1)requestAnimationFrame(st);else b.textContent=fmt(x)};requestAnimationFrame(st);clearTimeout(wb._t);wb._t=setTimeout(()=>wb.classList.remove('show'),D+(lv==='huge'?1600:900));for(let i=0;i<(lv==='huge'?3:lv?2:1);i++)setTimeout(()=>snd(1568,.1,'triangle',.06),i*150)}
 function drawWin(w,i){
   if(w.cells){w.cells.forEach(([c,r])=>cellAt(c,r).classList.add('win'));return}
   const ln=lines()[w.line];
@@ -2475,7 +2503,7 @@ function renderOnline(){
   </footer>
   </div>`;
   srFitWatch(ov);srAmb(ov.querySelector('#stage'));
-  const mL=ov.querySelector('#onMenuL'),mB=ov.querySelector('#onMenu'),mClose=()=>{mL.classList.add('hidden');mB.setAttribute('aria-expanded','false')};
+  {const mB0=ov.querySelector('#onMenu');mB0&&mB0.addEventListener('click',()=>{const w=ov.querySelector('.winBig');w&&w.classList.remove('show')})}const mL=ov.querySelector('#onMenuL'),mB=ov.querySelector('#onMenu'),mClose=()=>{mL.classList.add('hidden');mB.setAttribute('aria-expanded','false')};
   mB.onclick=e=>{e.stopPropagation();const h=mL.classList.toggle('hidden');mB.setAttribute('aria-expanded',String(!h))};
   ov.addEventListener('click',e=>{if(!e.target.closest('.onMenuW'))mClose()});
   ov.querySelector('#onBack').onclick=()=>{mClose();leaveOnline()};
@@ -2650,7 +2678,7 @@ async function onSpin(){
   const cellAt2=(c,row)=>$('onReels').children[c].firstElementChild.children[row];
   r.wins.forEach((w,i)=>{const ln=OLINES[w.line];for(let c=0;c<w.n;c++)cellAt2(c,ln[c]).classList.add('win');$('onLines').innerHTML+=`<polyline points="${ln.map((row,c)=>(c*100+50)+','+(row*100+50)).join(' ')}" fill="none" stroke="${LCOL[i%5]}" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`});
   if(r.scatters>=3)r.grid.forEach((v,i)=>{if(v===10)cellAt2(Math.floor(i/3),i%3).classList.add('win')});
-  if(r.total>0){const wb=$('onWin');wb.className='winBig show '+(r.total>=bet*15?'huge':r.total>=bet*3?'mid':'');wb.innerHTML='<small>'+(r.scatter_prize?r.scatters+' SCATTERS':'WIN')+'</small><b>'+short(r.total)+'</b>';chime()}
+  if(r.total>0){const wb=$('onWin');wb.className='winBig show '+(r.total>=bet*15?'huge':r.total>=bet*3?'mid':'');wb.innerHTML='<small>'+(r.scatter_prize?r.scatters+' SCATTERS':'WIN')+'</small><b>'+short(r.total)+'</b>';clearTimeout(wb._t);wb._t=setTimeout(()=>wb.classList.remove('show'),r.total>=bet*15?2600:1700);chime()}
   if($('onWinTxt')){$('onWinTxt').textContent=fmt(r.total||0);fitOne(document.querySelector('.sWin'))}$('onMsg').innerHTML=r.scatter_prize?`<b>+${short(r.scatter_prize)}</b><span>everyone else gets ${short(r.share)}</span>`:r.total>0?`<b>+${short(r.total)}</b>`:'<span>No win – spin again</span>';
   glow(OL.seat,r.coinman||r.scatter_prize||r.total>=bet*15?'big':r.total>0?'small':'');
   if(r.coin_cell>=0){await coinFly(cellAt2(Math.floor(r.coin_cell/3),r.coin_cell%3));OL.coins=r.coins;OL.cheques=r.cheques;onHud();if(r.cheque){fanfare();coins(30);onLog('You earned a <b>'+short(r.cheque)+' cheque</b>!');await modal('Cheque earned!',chequeArt(r.cheque)+'<p>3 gold coins collected. Find it under Cheques: cash it in or give it away.</p>','Great')}}
@@ -2739,7 +2767,7 @@ async function doSpin(){
   if(res.jackpot){const p=C.pots[room];C.pots[room]=ROOMS[room].seed;credit(p);S.stats.pot=(S.stats.pot||0)+1;say('<b>You</b> hit the FACTORY POT: '+short(p)+'!');hud();fanfare();coins(70);await modal('FACTORY POT!',`<p>5 Factory Bosses on a line!</p><div class="big">+${fmt(p)}</div>`,'Collect')}
   if(cm&&res.trail){await sleep(500);clearWins();await runTrail()}
   if(cm&&C.keys>=KEY_NEED){C.keys-=KEY_NEED;hud();await modal('Vault Deal!','<p>You collected '+KEY_NEED+' keys. Time to crack some vaults.</p>','Start');await runVault()}
-  if(res.free&&M[mi].shared){const occ=[...document.querySelectorAll('#seats .seat:not(.empty)')];if(occ.length)await flyShare('assets/'+M[mi].syms[10].slice(1)+'.webp',$('meFace'),occ)}
+  if(res.free&&M[mi].shared){const occ=[...document.querySelectorAll('#seats .seat:not(.empty)')];if(occ.length){say('<i>Shared-scatter <b>demo</b> · no reward is shared yet.</i>');await flyShare('assets/'+M[mi].syms[10].slice(1)+'.webp',$('meFace'),occ)}}
   if(res.free){fsLeft+=res.free;fanfare();hud();await modal(res.free+' free spins!','<p>All wins during free spins are doubled.</p>','Start')}
   else if(free&&fsLeft===0){await modal('Free spins over',`<div class="big">+${fmt(fsWin)}</div>`,'Continue');fsWin=0}
   busy=false;save();hud();
@@ -2793,7 +2821,7 @@ function showPay(){
     return;
   }
   const rows=E.pay.map((_,i)=>E.pay.length-1-i).map(s=>`<div>${svg(m.syms[s])}<div><b>${m.names[s]}</b><small>3x ${short(E.pay[s][3]*lb)} · 4x ${short(E.pay[s][4]*lb)} · 5x ${short(E.pay[s][5]*lb)}</small></div></div>`).join('');
-  modal('Paytable',`${E.test?'<p class="ptTest"><b>Test mode</b> · these payouts are placeholders until the paytable is approved.</p>':''}<p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins pay left to right on the paylines. Wild replaces every symbol except Bonus.</p><div class="pt"><div>${svg(m.eng?m.syms[E.scat]:scatter)}<div><b>${m.eng?esc(m.names[E.scat]):'Bonus'}</b><small>3, 4 or 5 anywhere: 10, 15 or 20 free spins (wins x2) plus 2x, 10x or 50x your bet</small></div></div>${rows}</div>`,'Close');
+  modal('Paytable',`${E.test?'<p class="ptTest"><b>TEST MODE — placeholder payouts</b><br>Not final. These values only exist for testing until the paytable is approved.</p>':''}<p>Amounts at your current bet of ${short(BETS[S.betIdx])}. Wins pay left to right on the paylines. Wild replaces every symbol except Bonus.</p><div class="pt"><div>${svg(m.eng?m.syms[E.scat]:scatter)}<div><b>${m.eng?esc(m.names[E.scat]):'Bonus'}</b><small>3, 4 or 5 anywhere: 10, 15 or 20 free spins (wins x2) plus 2x, 10x or 50x your bet</small></div></div>${rows}</div>`,'Close');
 }
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&!$('game').classList.contains('hidden')&&$('ov').classList.contains('hidden')){e.preventDefault();if(!$('spinBtn').disabled)doSpin()}});
 
