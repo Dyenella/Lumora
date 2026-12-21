@@ -1618,6 +1618,7 @@ html body #game.sr.vlOn .sr-frame .cell:has(img[src*="vl-s11"]){background:radia
 .seat.aiS .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seat.aiS .wt:not([hidden]){display:block;position:absolute;left:50%;top:-14%;transform:translateX(-50%);z-index:4;font:900 clamp(9px,2.6vw,12px)/1 var(--lm-font);color:#2a1c05;background:linear-gradient(#fff1c2,#e2b24f);border-radius:999px;padding:.25em .5em;white-space:nowrap}
 .lNote.aiNote{opacity:.7;font-size:.8em;text-align:center}
+.rpAi{margin:.5em 0 0;text-align:center;font:600 clamp(10px,2.8vw,12px)/1.3 var(--lm-font);color:#e7d6a8;opacity:.75}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
@@ -2565,7 +2566,7 @@ function roomPick(i){
   openOv(`<div class="rp2"><img class="rpImg" src="assets/rp-panel.webp" alt=""><b class="rpTitle" style="left:13.006%;top:3.747%;width:74.094%;height:8.493%">${m.name}</b>
     <button class="rpX" id="rpX" aria-label="Close" style="left:90.085%;top:2.082%;width:6.823%;height:5.329%"></button>
     ${['n','v','u'].map(k=>{const R=ROOMS[k],ok=canRoom(k),p=RP[k];return `<button class="rpRow room ${ok?'':'locked'}" data-k="${k}" aria-label="${R.name}" style="${p[0]}"></button><span class="rpL3" style="${p[1]}">${ok?'Pot from '+short(R.seed):'Members only'}</span><i class="rpIc" style="${p[2]}">${ok?arrow:lock}</i>`}).join('')}
-    <button class="rpClose" id="ovOk" aria-label="Close" style="left:30.917%;top:88.260%;width:38.060%;height:7.494%"></button></div>`);
+    <button class="rpClose" id="ovOk" aria-label="Close" style="left:30.917%;top:88.260%;width:38.060%;height:7.494%"></button></div>${m.test?'<p class="rpAi">Some seats may be filled by AI players.</p>':''}`);
   box.classList.add('rp2box');
   $('ovOk').onclick=closeOv;$('rpX').onclick=closeOv;
   box.querySelector('.rp2').onclick=e=>{const b=e.target.closest('.rpRow');if(!b)return;const k=b.dataset.k;if(!canRoom(k)){closeOv();memberModal(k);return}closeOv();if(m.special==='online')openOnline(i,k);else openMachine(i,k)};
