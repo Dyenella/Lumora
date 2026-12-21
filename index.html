@@ -1564,10 +1564,10 @@ body.vlRoom #ov .box .ok{background:linear-gradient(#f3d98f,#c99a3c)!important;c
 .vlRes{text-align:center;min-height:1.3em;font-size:1.1em}
 .vlCoins{display:flex;gap:12px;justify-content:center;margin:12px 0;perspective:600px}
 .vlCoin{width:min(26vw,104px);aspect-ratio:1;border:0;background:none;padding:0;position:relative;transform-style:preserve-3d;transition:transform .7s;cursor:pointer;min-height:44px}
-.vlCoin .cb,.vlCoin .cf{position:absolute;inset:0;backface-visibility:hidden;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.vlCoin .cb img{width:100%}
-.vlCoin .cf{transform:rotateY(180deg);background:radial-gradient(#3a7a63,#123a30);border:4px solid #e0b95a;color:#fff;font:800 12px/1.15 var(--lm-font);text-align:center;padding:6px}
-.vlCoin .cf img{width:46%;border-radius:50%}
+.vlCoin .vlCb,.vlCoin .vlCf{position:absolute;inset:0;backface-visibility:hidden;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vlCoin .vlCb img{width:100%}
+.vlCoin .vlCf{transform:rotateY(180deg);background:radial-gradient(#3a7a63,#123a30);border:4px solid #e0b95a;color:#fff;font:800 12px/1.15 var(--lm-font);text-align:center;padding:6px}
+.vlCoin .vlCf img{width:46%;border-radius:50%}
 .vlCoin.open{transform:rotateY(180deg)}
 .vlCoin:disabled{opacity:.55}
 html.lm-calm .vlCoin{transition:none}
@@ -1577,7 +1577,7 @@ html body #game.sr.vlOn .sr-frame .reel.h3{height:75%!important;align-self:cente
 html body #game.sr.vlOn .sr-frame .cell{height:calc(100cqh/4)!important;padding:min(7cqw,10%)!important}
 html body #game.sr.vlOn .sr-frame .reels{align-items:center}
 html body #ov .box:has(.vlClock) h2,html body #ov .box:has(.vlCoins) h2{color:#e7c47a!important;font-family:Georgia,serif!important;text-shadow:none!important}
-html body #ov .vlCoin{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;border-radius:50%!important;min-width:0!important}
+html body #ov .box button.vlCoin,html body #ov .box button.vlCoin:disabled{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;border-radius:50%!important;min-width:0!important;filter:none!important}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
@@ -1753,7 +1753,7 @@ function vlCoinFlip(n){
   return new Promise(res=>{
     const fx=vlCoinFx(),nm=M[mi].names;let lab=fx==='fs1'?'+1 free spin':fx==='fs2'?'+2 free spins':'',nw=-1;
     if(fx==='wild'){const left=[0,1,2].filter(x=>!VL.fsW.includes(x));nw=left[Math.floor(Math.random()*left.length)];lab=nm[nw].replace('The ','')+' is Wild too'}
-    openOv(`<h2>${n} Coins!</h2><p class="vlLead">Pick one coin to flip.</p><div class="vlCoins">${Array.from({length:n},(_,i)=>`<button type="button" class="vlCoin" aria-label="Coin ${i+1}"><span class="cb"><img src="assets/vl-s11.webp" alt=""></span><span class="cf">${nw>=0?`<img src="assets/vl-s${nw}.webp" alt="">`:''}<b>${lab}</b></span></button>`).join('')}</div><p class="vlTest">TEST VALUES · not approved</p>`);
+    openOv(`<h2>${n} Coins!</h2><p class="vlLead">Pick one coin to flip.</p><div class="vlCoins">${Array.from({length:n},(_,i)=>`<button type="button" class="vlCoin" aria-label="Coin ${i+1}"><span class="vlCb"><img src="assets/vl-s11.webp" alt=""></span><span class="vlCf">${nw>=0?`<img src="assets/vl-s${nw}.webp" alt="">`:''}<b>${lab}</b></span></button>`).join('')}</div><p class="vlTest">TEST VALUES · not approved</p>`);
     const bx=document.querySelector('#ov .box');let done=false;
     bx.querySelectorAll('.vlCoin').forEach(b=>b.onclick=async()=>{if(done)return;done=true;b.classList.add('open');chime();
       bx.querySelectorAll('.vlCoin').forEach(x=>{if(x!==b)x.disabled=true});
