@@ -1582,7 +1582,8 @@ const M=[
 ];
 
 /* ===== New rooms (batch 1) — TEST MODE: placeholder engine = Tulip Fields table, not approved ===== */
-const testEng=()=>{const t=M[2].eng;return{pay:[...t.pay.slice(0,9),t.pay[10]],w:[...t.w.slice(0,9),t.w[10],t.w[11]],wild:9,scat:10,test:true}};
+const TEST_PAY_SCALE=0.938; /* calibrates the shared test engine to ~95% RTP (see docs/rtp) */
+const testEng=()=>{const t=M[2].eng;return{pay:[...t.pay.slice(0,9),t.pay[10]].map(r=>r.map(x=>x*TEST_PAY_SCALE)),w:[...t.w.slice(0,9),t.w[10],t.w[11]],wild:9,scat:10,test:true}};
 const NEWROOM=(name,key,tag,names)=>({name,key,card:key+'-cover',bgimg:key+'-bg',lvl:1,bg:'#0b1a3a',win:'#06101f',acc:'#ffd23d',tag,shared:true,test:true,
   syms:Array.from({length:11},(_,i)=>'@'+key+'-s'+i),feat:'@'+key+'-s11',names,eng:testEng()});
 M.push(
