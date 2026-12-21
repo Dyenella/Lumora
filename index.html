@@ -1518,6 +1518,19 @@ html body .sr .puzDemo{position:absolute;left:50%;top:38%;translate:-50% 0;z-ind
 
 html body .sr.isTest .sr-bal{position:relative}
 html body .sr.isTest .sr-bal::after{content:"TEST CHIPS";position:absolute;left:50%;top:-.75em;translate:-50% 0;font:800 clamp(7px,1.9cqw,9px)/1 var(--lm-font);letter-spacing:.06em;color:#2a1c05;background:linear-gradient(#f3d98f,#c99a3c);border-radius:999px;padding:.2em .6em;pointer-events:none}
+
+.sr[data-theme="vl"]{--sr-bg:url(assets/vl-bg.webp);--reelBg1:#0f3a34;--reelBg2:#07211d}
+#reels .cell{position:relative}
+#reels .cell .wm{position:absolute;right:4%;bottom:4%;z-index:3;font:900 clamp(11px,3.6cqw,17px)/1 var(--lm-font);color:#2a1c05;background:linear-gradient(#fff1c2,#e2b24f);border:1px solid #7a5310;border-radius:999px;padding:.2em .45em;box-shadow:0 2px 6px #000a;animation:moRise .3s var(--ease-out)}
+#reels .cell .wm.hi{background:linear-gradient(#ffe0a8,#ff9f3a);color:#3a1200}
+.vlLead{margin:0 0 10px;color:#f3e7c9}.vlTest{font:700 11px/1.2 var(--lm-font);letter-spacing:.05em;color:#e7c47a;margin-top:10px}
+.vlCrew{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vlCard{position:relative;aspect-ratio:3/4.2;border-radius:12px;border:1px solid #c9a55a;background:linear-gradient(#24211e,#121110);perspective:600px;padding:0;overflow:hidden}
+.vlCard .vlBack,.vlCard .vlFace{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;transition:transform .5s var(--ease-out)}
+.vlCard .vlBack img{width:72%}.vlCard .vlFace{transform:rotateY(180deg);align-content:start;gap:3px;padding:6px 4px;text-align:center}
+.vlCard .vlFace img{width:86%;border-radius:8px}.vlCard .vlFace b{font:800 clamp(9px,2.6vw,12px)/1.1 var(--lm-font);color:#f3e7c9}.vlCard .vlFace small{font:600 clamp(8px,2.2vw,10px)/1.15 var(--lm-font);color:#e7c47a}
+.vlCard.open .vlBack{transform:rotateY(-180deg)}.vlCard.open .vlFace{transform:rotateY(0)}
+html body #ov .box:has(.vlCrew){background:linear-gradient(#24211e,#121110)!important;border:1px solid #c9a55a!important}html body #ov .box:has(.vlCrew) h2{color:#e7c47a!important;font-family:Georgia,serif!important;text-shadow:none!important}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
 .sr[data-theme="cw"]{--sr-bg:url(assets/candy-bg.webp);--reelBg1:#8e1d48;--reelBg2:#5c0f2e}
@@ -1615,6 +1628,61 @@ M.push(
  NEWROOM2('Olympus Rising','or','Expanding wild · test mode','xwild',['Laurel','Amphora','Owl Shield','Olive Branch','Column','Winged Sandal','Goddess','Temple','Sky Father','Lightning Wild','Winged Bolt Scatter']),
  NEWROOM2('Carnival of Wonders','cf','Community puzzle · test mode','puzzle',['Carousel Horse','Jester Hat','Magic Hat','Balloon','Ticket','Ferris Wheel','Juggling Pins','Trumpet','Ringmaster','Star Wand Wild','Carousel Scatter'])
 );
+/* ===== Valley of Legends — functional TEST prototype. Every number below is a TEST VALUE awaiting approval. ===== */
+const VLT={
+  pay:[[0,0,0,19,57,190],[0,0,0,19,57,190],[0,0,0,24,71,238],[0,0,0,6,14,48],[0,0,0,6,14,48],[0,0,0,4,10,28],[0,0,0,4,10,28],[0,0,0,3,8,24],[0,0,0,3,8,24],[0,0,0,28,95,380]],
+  w:[3,3,2.5,7,7,9,9,10,10],scatW:1.7,
+  wildReels:[1,2,3],wildChance:.14,stackChance:.45,
+  mult:[[1,30],[2,25],[3,15],[4,10],[5,8],[6,5],[7,3],[8,2],[9,1],[10,1]],
+  scatPay:{3:2,4:10,5:50},retrigger:5,
+  crew:{photographer:{n:0,name:'The Photographer',fs:10,minMult:2,txt:'10 free spins · every Wild is at least ×2'},
+        archaeologist:{n:1,name:'The Archaeologist',fs:8,wildBoost:2,txt:'8 free spins · Wilds land twice as often'},
+        guide:{n:2,name:'The Mountain Guide',fs:12,txt:'12 free spins · the longest expedition'}}
+};
+const VL={mult:[0,0,0,0,0],perk:null};window.__lmQA={VL};
+const _vlw=()=>VLT.w.concat([VLT.scatW]),_vlwt=()=>_vlw().reduce((a,b)=>a+b,0);
+function _vlPick(){let x=Math.random()*_vlwt();const w=_vlw();for(let i=0;i<w.length;i++){x-=w[i];if(x<0)return i===9?10:i}return 0}
+function _vlMult(){const t=VLT.mult.reduce((a,b)=>a+b[1],0);let x=Math.random()*t;for(const [m,w] of VLT.mult){x-=w;if(x<0)return m}return 1}
+function vlGrid(){
+  const q=window.__lmQA&&__lmQA.next;if(q&&q.length){const x=q.shift();VL.mult=x.m.slice();return x.g.map(c=>c.slice())} /* QA harness: scripted grids for tests only */
+  const p=VL.perk&&VLT.crew[VL.perk]||{},g=[0,1,2,3,4].map(()=>[_vlPick(),_vlPick(),_vlPick()]);VL.mult=[0,0,0,0,0];
+  for(const c of VLT.wildReels){if(Math.random()<VLT.wildChance*(p.wildBoost||1)){
+    if(Math.random()<VLT.stackChance)g[c]=[9,9,9];else g[c][Math.floor(Math.random()*3)]=9;
+    VL.mult[c]=Math.max(p.minMult||1,_vlMult())}}
+  return g}
+function vlEval(grid,lineBet){
+  const wins=[];let total=0;
+  LINES.forEach((ln,li)=>{
+    const s=ln.map((row,c)=>grid[c][row]);let base=-1;for(const v of s){if(v===10)break;if(v!==9){base=v;break}}
+    let wn=0;while(wn<5&&s[wn]===9)wn++;let n=0;if(base>=0){while(n<5&&(s[n]===base||s[n]===9))n++}
+    const pb=base>=0&&n>=3?VLT.pay[base][n]:0,pw=wn>=3?VLT.pay[9][wn]:0;if(!pb&&!pw)return;
+    const best=pb>=pw?{sym:base,n}:{sym:9,n:wn};
+    let m=1;for(let c=0;c<best.n;c++)if(s[c]===9)m=Math.max(m,VL.mult[c]||1);   // TEST rule: highest Wild multiplier on the line applies
+    const amt=Math.max(pb,pw)*lineBet*m;total+=amt;wins.push({line:li,sym:best.sym,n:best.n,amt,mult:m})});
+  const sc=[];grid.forEach((col,c)=>col.forEach((v,r)=>{if(v===10)sc.push([c,r])}));const k=Math.min(sc.length,5);let free=0;
+  if(k>=3){const amt=VLT.scatPay[k]*lineBet*LINES.length;total+=amt;free=-1;wins.push({scatter:true,cells:sc,n:k,amt})}
+  return {total,wins,free};
+}
+function vlBadges(grid){grid.forEach((col,c)=>{if(!VL.mult[c])return;col.forEach((v,r)=>{if(v!==9)return;const el=cellAt(c,r);if(!el.querySelector('.wm')){const b=document.createElement('b');b.className='wm'+(VL.mult[c]>=5?' hi':'');b.textContent='×'+VL.mult[c];el.appendChild(b)}})})}
+function vlCrew(){
+  return new Promise(res=>{
+    const keys=Object.keys(VLT.crew).sort(()=>Math.random()-.5);
+    openOv(`<h2>Expedition Crew</h2><p class="vlLead">Choose a traveller to lead your free spins.</p><div class="vlCrew">${keys.map((k,i)=>`<button class="vlCard" data-k="${k}" aria-label="Traveller ${i+1}"><span class="vlBack"><img src="assets/vl-s11.webp" alt=""></span><span class="vlFace"><img src="assets/vl-s${VLT.crew[k].n}.webp" alt=""><b>${VLT.crew[k].name}</b><small>${VLT.crew[k].txt}</small></span></button>`).join('')}</div><p class="vlTest">TEST VALUES · not approved</p>`);
+    const box=document.querySelector('#ov .box');let done=false;
+    box.querySelectorAll('.vlCard').forEach(b=>b.onclick=async()=>{if(done)return;done=true;b.classList.add('open');chime();
+      await sleep(400);box.querySelectorAll('.vlCard').forEach(x=>x.classList.add('open'));await sleep(1400);
+      const k=b.dataset.k;closeOv();res(k)});
+  });
+}
+async function vlMultDemo(){ /* shows every ×1..×10 label on our own Wild, visual only */
+  const R=$('reels'),save=R.innerHTML,tb=$('testBadge'),txt=tb.textContent;busy=true;tb.classList.add('demoOn');tb.textContent='DEMO · Wild multipliers ×1–×10 · no payout';
+  try{for(let r=0;r<3;r++)cellAt(2,r).innerHTML='<img src="assets/vl-s9.webp" alt="" draggable="false">';
+    for(let m=1;m<=10;m++){VL.mult=[0,0,m,0,0];cellAt(2,1).querySelectorAll('.wm').forEach(x=>x.remove());vlBadges([[0,0,0],[0,0,0],[9,9,9],[0,0,0],[0,0,0]]);
+      [0,2].forEach(r=>cellAt(2,r).querySelectorAll('.wm').forEach(x=>x.remove()));await _sl(650)}
+    await _sl(600)}finally{R.innerHTML=save;tb.textContent=txt;tb.classList.remove('demoOn');busy=false;VL.mult=[0,0,0,0,0]}
+}
+
+M.push({...NEWROOM2('Valley of Legends','vl','Stacked Wilds ×1–×10 · test mode','vlmult',['The Photographer','The Archaeologist','The Mountain Guide','Compass','Jade Snow Leopard','Mountain Lantern','Alpine Bloom','Expedition Map','Turquoise Relic','Eagle Wild','Valley Gate Scatter']),vl:true,eng:{pay:VLT.pay,w:VLT.w.concat([.0001,VLT.scatW]),wild:9,scat:10,test:true}});
 /* ---- feature demo engine: visual only, restores the grid afterwards, never touches chips or results ---- */
 const _sl=ms=>new Promise(r=>setTimeout(r,document.documentElement.classList.contains('lm-calm')?Math.min(ms,250):ms));
 const _img=(k,n)=>`<img src="assets/${k}-s${n}.webp" alt="" draggable="false">`;
@@ -2091,7 +2159,7 @@ const GSTAGE={"Candy Works":{"img": "cw-room", "ar": 0.5128498001142204, "ca": "
 let gMoved=[];
 function fitText(el){fitOne(el)}
 function unstageGame(){}
-const SRTHEME={'Summer Paradise':{t:'sp',logo:'sp-logo'},'Candy Works':{t:'cw',logo:'logo'},'Tulip Fields':{t:'tf'},'Cosmic Voyage':{t:'cv'},'Neon Fruit':{t:'nf'},'Pearl Lagoon':{t:'pl'},'Lantern Festival':{t:'lf'},'Arctic Aurora':{t:'aa'},'Steam & Brass':{t:'sb'},'Safari Expedition':{t:'se'},'Enchanted Bakery':{t:'eb'},'Moonlit Masquerade':{t:'mm'},'Emerald Sanctuary':{t:'es'},'Dragon Forge':{t:'df'},'Clockwork Cairo':{t:'cc'},'Hollywood Stars':{t:'hs'},'Wild West Express':{t:'ww'},'Dinosaur Dynasty':{t:'dd'},'Haunted Manor':{t:'hm'},'Grand Prix':{t:'gp'},'Masterpiece':{t:'mp'},'Sky Kingdom':{t:'sk'},'Royal Orchestra':{t:'ro'},'Olympus Rising':{t:'or'},'Carnival of Wonders':{t:'cf'}};
+const SRTHEME={'Summer Paradise':{t:'sp',logo:'sp-logo'},'Candy Works':{t:'cw',logo:'logo'},'Tulip Fields':{t:'tf'},'Cosmic Voyage':{t:'cv'},'Neon Fruit':{t:'nf'},'Pearl Lagoon':{t:'pl'},'Lantern Festival':{t:'lf'},'Arctic Aurora':{t:'aa'},'Steam & Brass':{t:'sb'},'Safari Expedition':{t:'se'},'Enchanted Bakery':{t:'eb'},'Moonlit Masquerade':{t:'mm'},'Emerald Sanctuary':{t:'es'},'Dragon Forge':{t:'df'},'Clockwork Cairo':{t:'cc'},'Hollywood Stars':{t:'hs'},'Wild West Express':{t:'ww'},'Dinosaur Dynasty':{t:'dd'},'Haunted Manor':{t:'hm'},'Grand Prix':{t:'gp'},'Masterpiece':{t:'mp'},'Sky Kingdom':{t:'sk'},'Royal Orchestra':{t:'ro'},'Olympus Rising':{t:'or'},'Carnival of Wonders':{t:'cf'},'Valley of Legends':{t:'vl'}};
 function srFitWatch(root){root.querySelectorAll('.sr-fit,.sr-win>*').forEach(el=>{if(el._fit)return;el._fit=1;new MutationObserver(()=>requestAnimationFrame(()=>fitOne(el))).observe(el,{childList:true,characterData:true,subtree:true})});requestAnimationFrame(()=>root.querySelectorAll('.sr-fit,.sr-win>*').forEach(fitOne))}
 
 /* ===== Motion system: ambient layers, pause, calm setting ===== */
@@ -2837,10 +2905,10 @@ async function doSpin(){
   if(cm){C.avgs[room]=C.avgs[room]?C.avgs[room]*.9+bet*.1:bet;C.pots[room]+=Math.round(bet*.03)}
   hud();snd(220,.12,'sawtooth',.03);
   setMsg(free?'<span>Free spin…</span>':deal?'<span>Deal spin…</span>':'<span>Good luck!</span>');
-  const grid=cm?cSpinGrid():spinGrid(),res=cm?cEvaluate(grid,bet/nl):evaluate(grid,bet/nl),nk=cm?cKeys():0;
+  const vl=!!M[mi].vl,grid=cm?cSpinGrid():vl?vlGrid():spinGrid(),res=cm?cEvaluate(grid,bet/nl):vl?vlEval(grid,bet/nl):evaluate(grid,bet/nl),nk=cm?cKeys():0;
   await animateReels(grid,auto>0||free);
   if(nk)await placeKeys(nk);
-  const win=Math.round(res.total*(free?2:1));if(!T){clubReport(win);try{rwEvent({bet,win,scat:(res.wins.find(w=>w.scatter)||{}).n||0,slot:M[mi].name})}catch(e){}}
+  if(vl)vlBadges(grid);const win=Math.round(res.total*(free&&!vl?2:1));if(!T){clubReport(win);try{rwEvent({bet,win,scat:(res.wins.find(w=>w.scatter)||{}).n||0,slot:M[mi].name})}catch(e){}}
   if(free)fsWin+=win;
   const shown=res.wins.slice();if(res.trail)shown.push({cells:res.trail,trail:true,n:res.trail.length,amt:0});
   if(win>0)showWinBig(win,bet);if(!T&&win>=bet*100)S.stats.big=(S.stats.big||0)+1;
@@ -2851,8 +2919,9 @@ async function doSpin(){
   if(cm&&res.trail){await sleep(500);clearWins();await runTrail()}
   if(cm&&C.keys>=KEY_NEED){C.keys-=KEY_NEED;hud();await modal('Vault Deal!','<p>You collected '+KEY_NEED+' keys. Time to crack some vaults.</p>','Start');await runVault()}
   if(res.free&&M[mi].shared){const occ=[...document.querySelectorAll('#seats .seat:not(.empty)')];if(occ.length){say('<i>Shared-scatter <b>demo</b> · no reward is shared yet.</i>');await flyShare('assets/'+M[mi].syms[10].slice(1)+'.webp',$('meFace'),occ)}}
-  if(res.free){fsLeft+=res.free;fanfare();hud();await modal(res.free+' free spins!','<p>All wins during free spins are doubled.</p>','Start')}
-  else if(free&&fsLeft===0){await modal('Free spins over',`<div class="big">+${fmt(fsWin)}</div>`,'Continue');fsWin=0}
+  if(vl&&res.free){fanfare();hud();if(free){fsLeft+=VLT.retrigger;await modal('+'+VLT.retrigger+' free spins','<p>The expedition continues.</p><p class="vlTest">TEST VALUES · not approved</p>','Continue')}else{const k=await vlCrew();VL.perk=k;fsLeft+=VLT.crew[k].fs;await modal(VLT.crew[k].name,'<p>'+VLT.crew[k].txt+'.</p><p class="vlTest">TEST VALUES · not approved</p>','Start')}}
+  else if(res.free){fsLeft+=res.free;fanfare();hud();await modal(res.free+' free spins!','<p>All wins during free spins are doubled.</p>','Start')}
+  else if(free&&fsLeft===0){VL.perk=null;await modal('Free spins over',`<div class="big">+${fmt(fsWin)}</div>`,'Continue');fsWin=0}
   busy=false;save();hud();
   if(fsLeft>0)setTimeout(doSpin,800);
   else if(auto>0){auto--;hud();if(auto>0)setTimeout(doSpin,700)}
@@ -2881,7 +2950,7 @@ $('menuBtn').onclick=()=>{{const w=$('winBig');w&&w.classList.remove('show')}
   $('mProf').onclick=()=>{closeOv();openProfile()};
   $('mHelp').onclick=()=>{closeOv();openHelp()};
   $('mSnd').onclick=()=>{S.muted=!S.muted;muteIcon();save();$('mSnd').textContent='Sound: '+(S.muted?'off':'on')};
-  if($('mDemo'))$('mDemo').onclick=()=>{closeOv();setTimeout(featureDemo,250)};
+  if($('mDemo'))$('mDemo').onclick=()=>{closeOv();setTimeout(M[mi].vl?vlMultDemo:featureDemo,250)};
   $('mMot').onclick=()=>{setCalm(!motionCalm());$('mMot').textContent='Animations: '+(motionCalm()?'reduced':'full')};
 };
 $('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);S.photo=c.toDataURL('image/jpeg',.8);save();seats();$('lFace').innerHTML=faceHTML();const pa=document.querySelector('.pfOv #pfAv');if(pa)pa.innerHTML=faceHTML();URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);e.target.value=''};
