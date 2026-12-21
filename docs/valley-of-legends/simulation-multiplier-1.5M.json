@@ -1,0 +1,92 @@
+[
+ {
+  "mult": "x1",
+  "spins": 1500000,
+  "RTP": "94.22%",
+  "trigger": "1 in 157",
+  "hitRate": "35.5%",
+  "maxWinXbet": 523,
+  "costFactorFor95": "0.99"
+ },
+ {
+  "mult": "x2",
+  "spins": 1500000,
+  "RTP": "164.65%",
+  "trigger": "1 in 155",
+  "hitRate": "35.5%",
+  "maxWinXbet": 581,
+  "costFactorFor95": "1.73"
+ },
+ {
+  "mult": "x3",
+  "spins": 1500000,
+  "RTP": "233.75%",
+  "trigger": "1 in 160",
+  "hitRate": "35.5%",
+  "maxWinXbet": 871,
+  "costFactorFor95": "2.46"
+ },
+ {
+  "mult": "x4",
+  "spins": 1500000,
+  "RTP": "304.54%",
+  "trigger": "1 in 161",
+  "hitRate": "35.5%",
+  "maxWinXbet": 1107,
+  "costFactorFor95": "3.21"
+ },
+ {
+  "mult": "x5",
+  "spins": 1500000,
+  "RTP": "374.00%",
+  "trigger": "1 in 159",
+  "hitRate": "35.5%",
+  "maxWinXbet": 1251,
+  "costFactorFor95": "3.94"
+ },
+ {
+  "mult": "x6",
+  "spins": 1500000,
+  "RTP": "442.31%",
+  "trigger": "1 in 157",
+  "hitRate": "35.4%",
+  "maxWinXbet": 1474,
+  "costFactorFor95": "4.66"
+ },
+ {
+  "mult": "x7",
+  "spins": 1500000,
+  "RTP": "513.55%",
+  "trigger": "1 in 161",
+  "hitRate": "35.5%",
+  "maxWinXbet": 2165,
+  "costFactorFor95": "5.41"
+ },
+ {
+  "mult": "x8",
+  "spins": 1500000,
+  "RTP": "581.45%",
+  "trigger": "1 in 155",
+  "hitRate": "35.5%",
+  "maxWinXbet": 1680,
+  "costFactorFor95": "6.12"
+ },
+ {
+  "mult": "x9",
+  "spins": 1500000,
+  "RTP": "650.15%",
+  "trigger": "1 in 158",
+  "hitRate": "35.5%",
+  "maxWinXbet": 1974,
+  "costFactorFor95": "6.84"
+ },
+ {
+  "mult": "x10",
+  "spins": 1500000,
+  "RTP": "720.15%",
+  "trigger": "1 in 155",
+  "hitRate": "35.5%",
+  "maxWinXbet": 2668,
+  "costFactorFor95": "7.58"
+ }
+]

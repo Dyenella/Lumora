@@ -123,3 +123,10 @@ Besluit van Alejandro: alle spellen rond 95%. Daarom:
 - is de basistabel ×1,028 aangepast, zodat ×1–2 = 95,3%;
 - kost elk bereik nu meer per spin: ×1–2 = 1×, ×2–4 = 1,74×, ×3–6 = 2,5×, ×4–10 = 3,58× de inzet. Het paneel en TOTAL BET tonen het echte bedrag. Getest: afgeschreven = getoond (1.000 / 1.740 / 2.500 / 3.580).
 - Resultaat per bereik: 95,3% / 95,0% / 94,9% / 95,0%. Zie `docs/rtp/RTP-RAPPORT.md`.
+
+## Update 21 dec — één multiplier ×1 t/m ×10 (vervangt de bereik-knoppen)
+- Speler kiest zelf één multiplier (▲/▼ links naast de rollen). Elke Wild krijgt precies die waarde; geen toeval binnen een bereik meer.
+- Prijs per spin (× inzet): ×1=1 · ×2=1.73 · ×3=2.46 · ×4=3.2 · ×5=3.93 · ×6=4.66 · ×7=5.4 · ×8=6.12 · ×9=6.85 · ×10=7.58 → elke stand ≈95% RTP (simulatie 1,5M spins per stand, `simulation-multiplier-1.5M.json`).
+- Paytable ×1.368 zodat ×1 op ≈95% uitkomt.
+- Crew-perk The Photographer: was "minimaal ×2", nu "+1 op je gekozen multiplier (max ×10)" — voorstel, nog niet goedgekeurd.
+- Keuze zit vast tijdens spin en free spins. Nog steeds alleen testmodus.
