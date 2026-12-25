@@ -808,7 +808,7 @@ body.ingame .top{display:none}
     <div class="sr-title"><img class="logo" id="gLogo" src="assets/logo.webp" alt=""><h2 id="gName">Candy Works</h2></div>
     <button class="sr-btn shopImg" id="cShop" aria-label="Shop"><img src="assets/sp-shop.webp" alt="Shop"></button>
   </header>
-  <section class="sr-seats"><div class="seats" id="seats"></div></section>
+  <section class="sr-seats"><div class="seats" id="seats"></div><p class="aiTag" id="aiTag" hidden>Test room · some seats are AI players</p></section>
   <section class="sr-feature feat" id="cFeat">
     <div class="sr-board cw-pot pot" id="potBar"><small class="sr-fit" id="potLbl">FACTORY POT</small><b class="sr-fit" id="potTxt">0</b><button class="trailOrb" id="trailBtn" aria-label="Open Candy Trail board"><img src="assets/trail.webp" alt=""><span class="sr-fit" id="trailTxt">Board</span></button></div>
     <div class="sr-board cw-vault"><div class="keyRow"><b>VAULT <span id="keyTxt">0/20</span></b><div class="slots" id="slots"></div></div></div>
@@ -1618,6 +1618,9 @@ html body #game.sr.vlOn .sr-frame .cell:has(img[src*="vl-s11"]){background:radia
 .seat.aiS .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seat.aiS .wt:not([hidden]){display:block;position:absolute;left:50%;top:-14%;transform:translateX(-50%);z-index:4;font:900 clamp(9px,2.6vw,12px)/1 var(--lm-font);color:#2a1c05;background:linear-gradient(#fff1c2,#e2b24f);border-radius:999px;padding:.25em .5em;white-space:nowrap}
 .lNote.aiNote{opacity:.7;font-size:.8em;text-align:center}
+html body .sr .aiTag{margin:2px auto 0;text-align:center;font:700 clamp(10px,2.8vw,12px)/1.2 var(--lm-font);color:var(--lm-ink-2,#e9dcc0);opacity:.85;white-space:normal;max-width:100%;padding:0 6px}
+html body .sr .aiTag[hidden]{display:none}
+html body .sr .seats>.seat.sClosed{opacity:.35;pointer-events:none}
 .rpAi{margin:.5em 0 0;text-align:center;font:600 clamp(10px,2.8vw,12px)/1.3 var(--lm-font);color:#e7d6a8;opacity:.75}
 /* themes */
 .sr[data-theme="sp"]{--sr-bg:url(assets/sp-bg.webp);--reelBg1:#0c3b38;--reelBg2:#062523}
@@ -2265,7 +2268,7 @@ const RANKS=['Bronze','Silver','Gold','Platinum','Diamond'],RCOL=['#c9874a','#cf
 const tierName=t=>RANKS[Math.min(4,t/5|0)]+' '+ROM[t%5];
 const tierTag=t=>`<span class="rkTag" style="--rc:${RCOL[Math.min(4,t/5|0)]}">${tierName(t)}</span>`;
 let CL={tok:null,info:null,tab:'home',sub:null},clubIn=null,clubMarked=false;
-async function clubReport(win){try{if(!SB)return;let t=null;try{t=localStorage.getItem('lumora.token')}catch(e){}if(!t)return;
+async function clubReport(win){try{if(!SB)return;let t=null;try{t=localStorage.getItem(TOKK)}catch(e){}if(!t)return;
   if(clubIn===false)return;if(win<=5e6&&clubMarked)return;clubMarked=true;
   const cut=await rpc('lumora_club_report',{p_token:t,p_win:Math.round(win)});
   if(cut>0){S.chips-=cut;save();hud();say('<b>'+short(cut)+'</b> (0.3%) went to your club pot')}}catch(e){}}
@@ -2354,7 +2357,7 @@ function openMachine(i,r='n'){
   curGrid=isCandy()?cSpinGrid():m.vl?(()=>{const f=VL.fs;VL.fs=false;const g=vlGrid().map(c=>c.map(v=>v===9?3:v));VL.mult=[0,0,0,0,0];VL.fs=f;return g})():spinGrid();
   $('reels').innerHTML=curGrid.map(col=>`<div class="reel h${col.length}"><div class="strip">${col.map(cellHTML).join('')}</div></div>`).join('')+'<svg class="lines" id="lines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg><div class="winBig" id="winBig"></div>';
   setMsg('<span>Good luck!</span>');
-  document.body.classList.add('ingame');seats();$('chatLog').innerHTML='';say(m.test?'Welcome to <b>'+m.name+'</b> · test chips. Some seats here may be AI players.':'Welcome to <b>'+m.name+'</b> · '+ROOMS[r].name+' room');
+  document.body.classList.add('ingame');seats();$('aiTag').hidden=!m.test;$('chatLog').innerHTML='';say(m.test?'Welcome to <b>'+m.name+'</b> · test chips. Some seats here may be AI players.':'Welcome to <b>'+m.name+'</b> · '+ROOMS[r].name+' room');
   $('lobby').classList.add('hidden');g.classList.remove('hidden');stageGame(m);seats();
   scrollTo(0,0);hud();if(!TW)loadDeals().then(hud);
 }
@@ -2665,7 +2668,7 @@ function fitOne(el){if(!el||!el.isConnected)return;el.style.removeProperty('font
 
 /* ---------- help center (original Lumora text) ---------- */
 const HELP=[
-  ['Rooms & other players',[['Are all players at my table real people?','Not always. In the test rooms some seats can be filled by AI players: computer players with their own fictional names and avatars. They play by exactly the same odds as you, use play chips only and never affect your balance, rewards, jackpots or stats. A real player always gets priority: if a table is full, an AI player gives up its seat.']]],
+  ['Rooms & other players',[['Are all players at my table real people?','Not always. In the test rooms some seats can be filled by AI players: computer players with their own fictional names and avatars. They spin on a test engine with play chips only and never affect your balance, rewards, jackpots or stats. A real player always gets priority: if a table is full, an AI player gives up its seat.']]],
  ['Getting started',[
   ['What is Lumora?','Lumora is a social casino game with slot machines. You play with free virtual chips only. Chips have no money value, can never be cashed out and cannot be exchanged for prizes.'],
   ['How do I play a slot?','Pick a slot in the lobby, choose a room, set your total bet with − and + and tap SPIN. Hold SPIN to start 25 automatic spins; tap again to stop.'],
@@ -2734,7 +2737,16 @@ function breakScreen(){
 setInterval(()=>{if(!S.reality)return;S.playStart=S.playStart||Date.now();if(Date.now()-S.playStart>=S.reality*60e3){S.playStart=Date.now();save();if($('ov').classList.contains('hidden'))modal('Time check','<p>You have been playing for '+S.reality+' minutes. Take a moment to decide if you want to keep going.</p>','OK')}},30e3);
 
 /* ---------- Coinman's Fortune: live 5-player rooms ---------- */
-const SB_URL='https://swgtpamnbpcdtsdikzeb.supabase.co',SB_KEY='sb_publishable_xoDSUazc3N5W2Kx_1h40lg_FArR_TC4';
+/* Backend isolation (fail closed): only the production hosts below talk to the live project.
+   Every other host (Vercel previews, unique deployment URLs, localhost, file://) uses the separate TEST project,
+   with its own token key. If no test project is configured, online calls are refused instead of falling back to live.
+   Adding a custom production domain? Add it to LIVE_HOSTS. */
+const LIVE_HOSTS=['lumora-tan-eight.vercel.app','lumora-dyen1.vercel.app','lumora-git-main-dyen1.vercel.app'];
+const IS_LIVE=LIVE_HOSTS.includes(location.hostname);
+const SB_CFG=IS_LIVE?{url:'https://swgtpamnbpcdtsdikzeb.supabase.co',key:'sb_publishable_xoDSUazc3N5W2Kx_1h40lg_FArR_TC4'}
+  :{url:'',key:''}; /* TEST project: filled in once lumora-test exists */
+const SB_URL=SB_CFG.url,SB_KEY=SB_CFG.key,TOKK=IS_LIVE?'lumora.token':'lumora.test.token';
+async function sbInit(){if(SB)return SB;if(!SB_URL||!SB_KEY)throw new Error('backend_off');await loadSB();return SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}})}
 const letter=(t,c1,c2)=>`<defs><linearGradient id="lg${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><text x="32" y="50" text-anchor="middle" font-size="46" font-family="Lilita One,Arial Black,sans-serif" fill="url(#lg${t})" stroke="#fff" stroke-width="3" paint-order="stroke">${t}</text>`;
 const clover=`<path d="M32 36v22" stroke="#1f8a3a" stroke-width="4"/>${[[32,18],[46,32],[32,46],[18,32]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="#2fd27a" stroke="#1f8a3a" stroke-width="2"/>`).join('')}<circle cx="32" cy="32" r="5" fill="#1f8a3a"/>`;
 const crown=`<path d="M8 46l4-28 12 12 8-18 8 18 12-12 4 28z" fill="#f4c542" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><rect x="8" y="46" width="48" height="8" rx="3" fill="#d99a1c"/><circle cx="32" cy="38" r="5" fill="#e0303b"/><circle cx="19" cy="40" r="3.5" fill="#4fc1ff"/><circle cx="45" cy="40" r="3.5" fill="#4fc1ff"/>`;
@@ -2772,9 +2784,9 @@ function aiAvatar(sig,name){
 }
 async function aiToken(){
   if(AIR.tok)return AIR.tok;
-  if(!SB){await loadSB();SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}})}
-  let t=null;try{t=localStorage.getItem('lumora.token')||localStorage.getItem('lumora.ttoken')}catch(e){}
-  if(!t){const r=await rpc('lumora_t_guest',{p_name:S.pname||'Player'});t=r.token;try{localStorage.setItem('lumora.ttoken',t)}catch(e){}}
+  if(IS_LIVE)throw new Error('ai_test_only');await sbInit();
+  let t=null;try{t=localStorage.getItem(TOKK)}catch(e){}
+  if(!t){const r=await rpc('lumora_t_guest',{p_name:S.pname||'Player'});t=r.token;try{localStorage.setItem(TOKK,t)}catch(e){}}
   return AIR.tok=t;
 }
 async function aiEnter(slot){
@@ -2791,9 +2803,9 @@ async function aiTick(){
 function aiRender(st){
   const el=$('seats');if(!el||!M[mi]||M[mi].key!==AIR.slot)return;
   const others=st.seats.filter(s=>!s.me);const by=new Map(others.map(s=>[s.id,s]));
-  const cells=[...others];while(cells.length<5)cells.push(null);
-  el.innerHTML=cells.slice(0,5).map(s=>!s?`<button class="seat empty st" data-inv="1"><span class="invT"><b>+</b><small>Invite</small></span></button>`
-    :`<button class="seat st aiS" data-pid="${s.id}" aria-label="${esc(s.name)}"><div class="glow"></div><div class="sf">${s.avatar?aiAvatar(s.avatar,s.name):`<b class="ini">${esc(s.name.slice(0,1).toUpperCase())}</b>`}</div>${s.level?`<span class="aiLv">${s.level}</span>`:''}<small class="nm">${esc(s.name)}</small><small class="wt" hidden></small></button>`).join('');
+  const MAXO=Math.max(0,(st.room&&st.room.max_seats||5)-1),cells=others.slice(0,MAXO);while(cells.length<MAXO)cells.push(null);while(cells.length<5)cells.push('x');
+  el.innerHTML=cells.slice(0,5).map(s=>s==='x'?`<span class="seat empty st sClosed" aria-hidden="true"><span class="invT"></span></span>`:!s?`<button class="seat empty st" data-inv="1"><span class="invT"><b>+</b><small>Invite</small></span></button>`
+    :`<button class="seat st aiS" data-pid="${s.id}" aria-label="${esc(s.name)}, AI player" title="${esc(s.name)} · AI player"><div class="glow"></div><div class="sf">${s.avatar?aiAvatar(s.avatar,s.name):`<b class="ini">${esc(s.name.slice(0,1).toUpperCase())}</b>`}</div>${s.level?`<span class="aiLv">${s.level}</span>`:''}<small class="nm">${esc(s.name)}</small><small class="wt" hidden></small></button>`).join('');
   for(const e of st.events){if(e.id<=AIR.seen)continue;AIR.seen=Math.max(AIR.seen,e.id);
     const p=by.get(e.player_id);if(!p)continue;
     if(e.kind==='spin'&&e.win>0){const b=el.querySelector(`[data-pid="${e.player_id}"] .wt`);if(b){b.hidden=false;b.textContent='+'+short(e.win);setTimeout(()=>{b.hidden=true},2400)}
@@ -2807,11 +2819,11 @@ function aiLeave(silent){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AIR.slot)aiTick()});
 
-async function rpc(fn,args){const {data,error}=await SB.rpc(fn,args);if(error)throw new Error(error.message);return data}
+async function rpc(fn,args){if(!SB)throw new Error('backend_off');const {data,error}=await SB.rpc(fn,args);if(error)throw new Error(error.message);return data}
 async function ensureAuth(){
-  if(!SB){await loadSB();SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false}})}
-  let tok=null;try{tok=localStorage.getItem('lumora.token')}catch(e){}
-  if(!tok){const r=await rpc('lumora_register',{p_name:S.pname||'Player'});tok=r.token;try{localStorage.setItem('lumora.token',tok)}catch(e){}}
+  await sbInit();
+  let tok=null;try{tok=localStorage.getItem(TOKK)}catch(e){}
+  if(!tok){const r=await rpc('lumora_register',{p_name:S.pname||'Player'});tok=r.token;try{localStorage.setItem(TOKK,tok)}catch(e){}}
   await rpc('lumora_profile',{p_token:tok,p_name:S.pname||'Player',p_member:S.member||'none'});
   return tok;
 }
